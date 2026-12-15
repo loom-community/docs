@@ -1,8 +1,8 @@
 site_name: LOOM
 site_description: LOOM tools for governed agents — loom-runtime, loom-code, and loom-agent — replayable, gated, budgeted
 site_url: https://loom-community.github.io/docs/
-repo_url: https://github.com/loom-community/docs
-repo_name: loom-community/docs
+repo_url: https://github.com/loom-community
+repo_name: loom-community
 docs_dir: docs
 theme:
   name: material
@@ -48,6 +48,7 @@ plugins:
             loom-code: loom-code
             loom-agent: loom-agent
             Extensions: 扩展
+            RSI extension: RSI 扩展
           theme:
             language: zh
 nav:
@@ -61,7 +62,13 @@ nav:
       - Examples: en/examples.md
   - loom-code: en/loom-code.md
   - loom-agent: en/loom-agent.md
-  - Extensions: extensions/rsi.md
+  - Extensions:
+      - RSI extension: en/extensions/rsi.md
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/loom-community/docs
+      name: loom-community/docs source
 markdown_extensions:
   - admonition
   - pymdownx.highlight
