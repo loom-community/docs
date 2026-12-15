@@ -1,6 +1,8 @@
 # LOOM
 
-**LOOM is a minimal, extensible agent runtime that weaves agents into workflows.**
+**Governed agents you can replay, gate, and budget.**
+
+LOOM is a minimal, extensible agent runtime that weaves agents into workflows.
 
 Like a loom weaving weft through warp, LOOM weaves agent runs through deterministic workflow structure: a tiny core loop, composable orchestration, ready-made harness presets, MCP/Skills extensions, and a visual studio. Every run is **replayable, gated, and budgeted**.
 
@@ -16,9 +18,13 @@ The hard part of production agents is not one model call, but everything around 
 - **Minimal core, layered growth** — Core stays under 3,000 lines with one runtime dependency (Pydantic).
 - **One IR, three entrances** — Builder code, visual canvas, and presets produce the same WorkflowSpec.
 
-## Status
+## Tool overview
 
-Current release: `loom-runtime` 0.0.5. Start with the [Quickstart](quickstart.md), then read [Concepts](concepts.md). Benchmark reports are available in the runtime repository: [external harness results](https://github.com/loom-community/loom/blob/main/bench/EXTERNAL-RESULTS.md) and [adversarial governance results](https://github.com/loom-community/loom/blob/main/bench/ADVERSARIAL-RESULTS.md).
+- [`loom-runtime`](quickstart.md) — minimal extensible agent runtime, version `0.0.5` released on PyPI. Install with `pip install loom-runtime` and import `loom`.
+- [`loom-code`](loom-code.md) — governed Rust coding agent, `v0.1.0 Release` available for darwin-arm64 and linux-x64.
+- [`loom-agent`](loom-agent.md) — multi-endpoint personal agent with a LOOM governance kernel, in development and not published.
+
+Start with the [loom-runtime Quickstart](quickstart.md). The runtime benchmark reports are [external harness results](https://github.com/loom-community/loom/blob/main/bench/EXTERNAL-RESULTS.md) and [adversarial governance results](https://github.com/loom-community/loom/blob/main/bench/ADVERSARIAL-RESULTS.md).
 
 ## LOOM tools
 

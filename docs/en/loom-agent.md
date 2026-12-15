@@ -17,3 +17,7 @@ loom-agent run
 ```
 
 The project is licensed under GPL-3.0. nanoMuse is a selective base choice, not a requirement for every deployment. Follow the upstream README for the current setup details.
+
+## Status
+
+`loom-agent` is in development and has not been published to npm or PyPI. P2 governance injection is in progress. The page does not claim that every designed control is already enforced in a released product.

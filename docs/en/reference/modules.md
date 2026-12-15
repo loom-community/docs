@@ -14,4 +14,4 @@
 | `loom.models.openai_compat` | OpenAI-compatible model adapter (optional extra; core stays dependency-light). |
 | `loom.workflow` | WorkflowSpec IR, expression language, canonical hash, static validation, deterministic Runner, Builder, code export. |
 
-Planned layers: `loom.harness` (presets + middleware), `loom.extensions` (MCP/Skills), and the Studio visual editor. See the roadmap in the README.
+Completed layers include `loom.harness` (presets + middleware), `loom.extensions` (MCP/Skills), the Studio visual editor, and the optional RSI extension. These layers sit above the minimal core and keep the runtime loop small.

@@ -14,3 +14,10 @@ LOOM's guarantees are enforced by acceptance gates, not slogans. A phase is done
 ## Benchmark discipline
 
 Comparison against mainstream harnesses follows a pre-registered methodology (`bench/PREREGISTRATION.md` in the repository): same model, same tool semantics, same budget; at least three runs per task with mean and variance; solve-rate differences under 2 points are not claimed as wins; raw trajectories and costs are published, including dimensions where LOOM loses.
+
+## Current status
+
+- P1 harnesses and extensions are complete, including `loom.harness`, MCP/Skills trust controls, deep-research and medical demos, and human-confirmed outreach validation.
+- Studio is complete for AST import, WorkflowSpec editing, script export, and round-trip execution.
+- The external comparison report is available in the runtime repository at [`bench/EXTERNAL-RESULTS.md`](https://github.com/loom-community/loom/blob/main/bench/EXTERNAL-RESULTS.md).
+- The deterministic adversarial benchmark reports LOOM controls at **0/0/0** for unapproved writes, duplicate side effects, and budget overruns, versus **3/3/2** for a bare loop baseline. It is a controller simulation, not a model or framework ranking. See [`bench/ADVERSARIAL-RESULTS.md`](https://github.com/loom-community/loom/blob/main/bench/ADVERSARIAL-RESULTS.md).

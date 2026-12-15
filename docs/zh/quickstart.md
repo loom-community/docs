@@ -1,6 +1,6 @@
 # 快速开始
 
-需要 Python 3.11 或更新。首个版本发布后，可从 PyPI 安装：
+需要 Python 3.11 或更新。`loom-runtime` 0.0.5 已发布到 PyPI，可直接安装：
 
 ```bash
 pip install loom-runtime==0.0.5
@@ -9,7 +9,7 @@ pip install loom-runtime==0.0.5
 从源码开发时：
 
 ```bash
-git clone https://github.com/chengyingshe/loom.git
+git clone https://github.com/loom-community/loom.git
 cd loom
 uv sync --extra dev
 ```

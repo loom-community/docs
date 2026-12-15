@@ -1,6 +1,8 @@
 # LOOM
 
-**LOOM 是一个极简可扩展的 Agent 运行时，像织机一样把 Agent 编织进工作流。**
+**可重放、可门禁、有预算的治理型 Agent。**
+
+LOOM 是一个极简可扩展的 Agent 运行时，像织机一样把 Agent 编织进工作流。
 
 经线是确定性的 workflow 结构，纬线是 Agent 运行：极小核心 loop、可编排的确定性流程、开箱即用的 harness 预设、MCP/Skills 扩展与可视化 Studio。每一次运行都**可重放、可门禁、有预算**。
 
@@ -16,9 +18,13 @@
 - **极小核心、分层生长**：Core 控制在 3000 行内，运行时仅依赖 Pydantic。
 - **一个 IR、三个入口**：Builder 代码、可视化画布、预设产出同一份 WorkflowSpec。
 
-## 状态
+## 工具总览
 
-当前发布版本：`loom-runtime` 0.0.5。从[快速开始](quickstart.md)入手，再读[核心概念](concepts.md)。评测报告见运行时仓库：[外部 harness 结果](https://github.com/loom-community/loom/blob/main/bench/EXTERNAL-RESULTS.md)和[对抗治理结果](https://github.com/loom-community/loom/blob/main/bench/ADVERSARIAL-RESULTS.md)。
+- [`loom-runtime`](quickstart.md) —— 极简可扩展 Agent 运行时，`0.0.5` 已发布到 PyPI。安装 `pip install loom-runtime`，导入名为 `loom`。
+- [`loom-code`](loom-code.md) —— 治理型 Rust coding agent，`v0.1.0 Release` 已提供 darwin-arm64 和 linux-x64 构建包。
+- [`loom-agent`](loom-agent.md) —— 带 LOOM 治理内核的多端 personal agent，开发中且尚未发布。
+
+从 [loom-runtime 快速开始](quickstart.md)入手。运行时评测报告见：[外部 harness 结果](https://github.com/loom-community/loom/blob/main/bench/EXTERNAL-RESULTS.md)和[对抗治理结果](https://github.com/loom-community/loom/blob/main/bench/ADVERSARIAL-RESULTS.md)。
 
 ## LOOM 工具
 

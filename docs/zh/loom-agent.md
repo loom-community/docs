@@ -17,3 +17,7 @@ loom-agent run
 ```
 
 项目采用 GPL-3.0 许可证。nanoMuse 是可选择的基座，不是每种部署的强制要求。当前安装细节以上游 README 为准。
+
+## 状态
+
+`loom-agent` 仍在开发中，尚未发布到 npm 或 PyPI。P2 治理注入正在进行中。本页不把设计中的全部控制宣称为已经在发布产品中 enforced。

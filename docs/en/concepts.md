@@ -26,7 +26,7 @@ The journal is append-only and records tool intent before execution and outcome 
 
 Workflows are data: a versioned, hash-addressed spec with ten node types (`rule`, `skill`, `llm`, `agent`, `gate`, `human`, `branch`, `parallel`, `loop`, `subworkflow`), typed state with reducers, a whitelisted condition-expression language, and 17 static validation rules. `parallel` is a join marker — topology expresses fan-out; multiple incoming edges default to OR, AND joins are explicit. Layout (canvas coordinates) is a separate document and never affects `spec_hash`.
 
-The Builder API, the visual Studio canvas, and harness presets all produce this same spec, and code export round-trips back to the identical hash.
+The Builder API, the visual Studio canvas, and harness presets all produce this same spec, and code export round-trips back to the identical hash. Studio is the visual editor and debugger for WorkflowSpec. It can import Python agent code through AST, edit orchestration, and export a runnable script. The optional [RSI extension](../extensions/rsi.md) is a governed scaffold-evolution experiment. It is off by default and cannot alter Core policy, budgets, evaluators, journals, sealed tasks, or promotion gates.
 
 ## Harness presets and extensions
 

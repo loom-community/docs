@@ -14,4 +14,4 @@
 | `loom.models.openai_compat` | OpenAI 兼容模型适配（可选 extra；core 保持轻依赖）。 |
 | `loom.workflow` | WorkflowSpec IR、表达式语言、canonical hash、静态校验、确定性 Runner、Builder、代码导出。 |
 
-规划中的层：`loom.harness`（预设 + middleware）、`loom.extensions`（MCP/Skills）、Studio 可视化编辑器。路线图见 README。
+已完成的层包括 `loom.harness`（预设 + middleware）、`loom.extensions`（MCP/Skills）、Studio 可视化编辑器，以及可选的 RSI extension。这些层位于极小核心之上，保持 runtime loop 简洁。

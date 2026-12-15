@@ -1,11 +1,9 @@
 site_name: LOOM
-site_description: Minimal extensible agent runtime — replayable, gated, budgeted
+site_description: LOOM tools for governed agents — loom-runtime, loom-code, and loom-agent — replayable, gated, budgeted
 site_url: https://loom-community.github.io/docs/
 repo_url: https://github.com/loom-community/docs
 repo_name: loom-community/docs
 docs_dir: docs
-exclude_docs: |
-  design/
 theme:
   name: material
   language: en
@@ -40,6 +38,7 @@ plugins:
           build: true
           nav_translations:
             Home: 首页
+            loom-runtime: loom-runtime
             Quickstart: 快速开始
             Concepts: 核心概念
             Reference: 参考
@@ -48,16 +47,18 @@ plugins:
             Examples: 示例
             loom-code: loom-code
             loom-agent: loom-agent
+            Extensions: 扩展
           theme:
             language: zh
 nav:
   - Home: en/index.md
-  - Quickstart: en/quickstart.md
-  - Concepts: en/concepts.md
-  - Reference:
-      - Modules: en/reference/modules.md
-      - Gates: en/reference/gates.md
-  - Examples: en/examples.md
+  - loom-runtime:
+      - Quickstart: en/quickstart.md
+      - Concepts: en/concepts.md
+      - Reference:
+          - Modules: en/reference/modules.md
+          - Gates: en/reference/gates.md
+      - Examples: en/examples.md
   - loom-code: en/loom-code.md
   - loom-agent: en/loom-agent.md
   - Extensions: extensions/rsi.md

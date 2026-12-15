@@ -1,15 +1,61 @@
 # loom-code
 
-`loom-code` is a Rust coding assistant for the terminal. It keeps write operations behind approval gates and supports both an interactive TUI and headless use.
+`loom-code` is a governed Rust coding agent. It combines a model/tool loop, policy, budget, and session journal with a terminal TUI and a headless JSON mode. Write tools are approval-gated.
 
-## Quickstart
+## Status and installation
 
-1. Clone the [loom-code repository](https://github.com/loom-community/loom-code).
-2. Build the release binary with the locked dependency set.
-3. Run it in the TUI or headless mode, reviewing approval-gated writes before they execute.
+`v0.1.0` is the current GitHub Release. The preferred installation path is a release artifact for the matching platform:
+
+- [darwin-arm64](https://github.com/loom-community/loom-code/releases/download/v0.1.0/loom-code-darwin-arm64)
+- [linux-x64](https://github.com/loom-community/loom-code/releases/download/v0.1.0/loom-code-linux-x64)
+- [SHA256SUMS.txt](https://github.com/loom-community/loom-code/releases/download/v0.1.0/SHA256SUMS.txt) for verification
+
+Installation packages such as DMG, MSI, and DEB are in development and are not published. The project is licensed under Apache-2.0.
+
+## Build from source
 
 ```bash
 cargo build --release --locked
 ```
 
-The local profile is stored at `~/.loom/code/profile.json`. The repository currently identifies this line as the `v0.1.0 Release`. Refer to its README for the available command-line options and current build instructions.
+The binary is `target/release/loom-code`. Keep a trusted profile outside the project at `~/.loom/code/profile.json`, or pass `--profile FILE`.
+
+```json
+{
+  "provider": {
+    "base_url": "https://provider.example/v1",
+    "model": "your-model",
+    "key_env": "LOOM_CODE_API_KEY"
+  },
+  "limits": {
+    "steps": 32,
+    "tokens": 60000,
+    "wall_s": 120,
+    "per_tool": {"read_file": 12, "grep": 4}
+  }
+}
+```
+
+The credential comes from the named environment variable. Keep keys out of profile files, headers, and command arguments.
+
+## TUI and headless use
+
+```bash
+target/release/loom-code --version
+target/release/loom-code -p 'Which tests cover the journal?'
+target/release/loom-code --continue -p 'Explain the first one.'
+target/release/loom-code --fork -p 'Try a different approach.'
+target/release/loom-code --audit "$JOURNAL_FILE"
+```
+
+The TUI accepts Enter to submit, Ctrl+J or Alt+Enter for a newline, Up/Down for history, PgUp/PgDn to scroll, and Esc or Ctrl+C to exit. Headless output includes `session_id`, `stop_reason`, `answer`, and `detail`.
+
+## Approval, budget, journal, and undo
+
+The default permission mode asks in the TUI. Headless mode rejects writes unless a trusted invocation explicitly sets `--approval once` or `--approval standing`. `--permission-mode acceptEdits` allows file edits but not commands or commits. `plan` rejects writes and records a denied intent. `autonomous` refuses writes because sandbox isolation is not implemented. Approval is bound to the exact tool and canonical argument hash.
+
+Budgets are checked before each tool. Steps, tokens, wall time, cost, and per-tool limits can be configured. Once usage reaches 100%, no further tools execute, with best-effort limits for in-flight work.
+
+Sessions live under `~/.loom/code/projects/<path-hash>/sessions/<id>/`. `--continue` verifies the journal and restores completed exchanges. `--audit` verifies a journal without calling a provider. `/undo` restores the most recent write in the same running process when its output has not changed. It does not revert commits or commands.
+
+Commands are constrained in this release. `run_command` uses direct argv, a scrubbed environment, project-confined working directory, and output caps. Do not approve commands in untrusted workspaces because command sandboxing is not implemented.

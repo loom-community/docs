@@ -14,3 +14,10 @@ LOOM 的保证由验收门执法，不是口号。阶段完成以门禁真跑通
 ## 评测纪律
 
 与主流 harness 的对比遵循预注册方法（仓库 `bench/PREREGISTRATION.md`）：同模型、同工具语义、同预算；每题至少 3 跑，报均值与方差；解题率差 <2 个百分点不宣称胜利；原始轨迹与成本公开，包括 LOOM 输的维度。
+
+## 当前状态
+
+- P1 harness 和扩展已完成，包括 `loom.harness`、MCP/Skills 信任控制、深度研究和医疗 demo，以及人工确认发送验证。
+- Studio 已完成 AST 导入、WorkflowSpec 编辑、脚本导出和往返执行。
+- 外部对比报告见运行时仓库的 [`bench/EXTERNAL-RESULTS.md`](https://github.com/loom-community/loom/blob/main/bench/EXTERNAL-RESULTS.md)。
+- 确定性对抗 benchmark 中，LOOM 控制在未审批写执行、重复副作用、预算超限三项为 **0/0/0**，裸 loop 基线为 **3/3/2**。这是控制器模拟，不是模型或框架排名。详见 [`bench/ADVERSARIAL-RESULTS.md`](https://github.com/loom-community/loom/blob/main/bench/ADVERSARIAL-RESULTS.md)。

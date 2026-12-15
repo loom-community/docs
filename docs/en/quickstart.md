@@ -1,6 +1,6 @@
 # Quickstart
 
-Requires Python 3.11 or newer. Once the first release is published, install from PyPI:
+Requires Python 3.11 or newer. `loom-runtime` 0.0.5 is published on PyPI and can be installed directly:
 
 ```bash
 pip install loom-runtime==0.0.5
@@ -9,7 +9,7 @@ pip install loom-runtime==0.0.5
 For development from source:
 
 ```bash
-git clone https://github.com/chengyingshe/loom.git
+git clone https://github.com/loom-community/loom.git
 cd loom
 uv sync --extra dev
 ```

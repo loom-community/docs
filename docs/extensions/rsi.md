@@ -49,8 +49,7 @@ All three produce the same constrained patch representation and pass the same va
 The zero-key example exercises the proposal and evaluation path with deterministic fixtures:
 
 ```bash
-export PYTHONPATH=/path/to/loom-rsi/src
-python examples/rsi_spec_evolution.py
+uv run python examples/rsi_spec_evolution.py
 ```
 
 It creates temporary evidence and does not require an API key. The programmatic API is the supported scaffold interface; the module `run` CLI remains a skeleton. A real experiment runner must be configured explicitly with a sealed commitment, a frozen task/config protocol, a host-supplied credential, and the hard budget gates. Do not put keys in source, archives, journals, or reports. The M4 real runner and its protocol reports are operational experiment artifacts, not a promise of production deployment.
@@ -124,8 +123,7 @@ scaffold 提供三种提议模式：
 零 key 示例使用确定性 fixture 走通提议和评估路径：
 
 ```bash
-export PYTHONPATH=/path/to/loom-rsi/src
-python examples/rsi_spec_evolution.py
+uv run python examples/rsi_spec_evolution.py
 ```
 
 它会创建临时证据目录，不需要 API key。当前支持的 scaffold 接口是显式构造的 programmatic API；模块的 `run` CLI 仍是骨架。真实实验 runner 必须显式配置 sealed 承诺、冻结的任务/配置协议、由宿主提供的凭据以及硬预算门禁。不得把 key 写入源码、archive、journal 或报告。M4 真实 runner 及其协议报告是实验运行产物，不是生产部署承诺。
