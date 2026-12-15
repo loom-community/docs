@@ -13,5 +13,9 @@
 | `loom.core.journal` / `checkpoint` / `approval` / `replay` | append-only 轨迹、可恢复快照、签名 token 的 deferred 审批、replay/fork。 |
 | `loom.models.openai_compat` | OpenAI 兼容模型适配（可选 extra；core 保持轻依赖）。 |
 | `loom.workflow` | WorkflowSpec IR、表达式语言、canonical hash、静态校验、确定性 Runner、Builder、代码导出。 |
+| `loom.harness` | 已完成的预设层：`simple_agent`、`deep_agent`、`coding_agent`、`research_agent`，由 middleware 组装（规划、文件系统记忆、子 agent、摘要压缩）。 |
+| `loom.extensions` | 已完成的扩展层：MCP client/server、Skills（`SKILL.md`）加载、外部工具三级信任与 hash 锁定。 |
+| Studio | 已完成的可视化编辑/调试器：AST 导入 Python Agent 代码、WorkflowSpec 画布编辑、导出可运行脚本、往返 hash 不变。 |
+| RSI extension | 实验性受治理 scaffold 进化 harness；默认关闭、catalog 信任、需审批。真实模型结果为阴性，无候选晋升。见 [RSI 扩展](../extensions/rsi.md)。 |
 
-已完成的层包括 `loom.harness`（预设 + middleware）、`loom.extensions`（MCP/Skills）、Studio 可视化编辑器，以及可选的 RSI extension。这些层位于极小核心之上，保持 runtime loop 简洁。
+这些层位于极小核心之上，保持 runtime loop 简洁。

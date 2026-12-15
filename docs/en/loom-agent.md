@@ -1,23 +1,31 @@
 # loom-agent
 
-`loom-agent` is a multi-surface personal-agent governance kernel. It provides a journaled command-line workflow for selective personal automation, with nanoMuse as an optional foundation.
+`loom-agent` is a multi-endpoint personal agent with a LOOM governance kernel. This repository contains the Python governance kernel: an auditable memory ledger, local digest, plan-bound approvals, effect gates, capability grants, dual daily budgets, and a file-backed kill switch.
 
-## Quickstart
+The client base under `clients/loom-agent/` is selectively cloned from the nanoMuse multi-endpoint base at the commit recorded in `THIRD_PARTY_NOTICES.md`, with the upstream GPL-3.0-or-later notices retained. The selective maintenance policy freezes the imported client for use; incremental product work continues in the Python governance kernel and Chinese connectors. This Python package is the governance kernel, not the product UI.
 
-1. Use Python 3.12+ and install the project with `uv`.
-2. Initialize the local agent configuration.
-3. Inspect digests and verify the journal before running the agent.
-
-```bash
-uv sync
-loom-agent init
-loom-agent digest
-loom-agent journal verify
-loom-agent run
-```
-
-The project is licensed under GPL-3.0. nanoMuse is a selective base choice, not a requirement for every deployment. Follow the upstream README for the current setup details.
+The project is licensed under **GPL-3.0-only**.
 
 ## Status
 
-`loom-agent` is in development and has not been published to npm or PyPI. P2 governance injection is in progress. The page does not claim that every designed control is already enforced in a released product.
+`loom-agent` is in development and has not been published to npm or PyPI. No release is claimed.
+
+The P2 runtime boundary is enforced and covered by deterministic evidence: runtime source classification and quarantine of external material, tool pricing from the registered tool class, memory-id mapping into the kernel ledger, standing grants bound to tool, scope, target, conversation, and parameter hash, and journal verification and replay that detect tampering. The evidence is 67 P2/Sentinel tests, 106 kernel regression tests, and a reproducible journal replay command documented in the repository's `docs/p2-injection-report.md`. This does not claim that an unreleased product is enforced end to end.
+
+## Quickstart
+
+Requires Python 3.12+ and `uv`.
+
+```bash
+git clone https://github.com/loom-community/loom-agent.git
+cd loom-agent
+uv sync
+LOOM_AGENT_DATA_DIR=/tmp/my-agent uv run loom-agent init
+LOOM_AGENT_DATA_DIR=/tmp/my-agent uv run loom-agent digest
+LOOM_AGENT_DATA_DIR=/tmp/my-agent uv run loom-agent journal verify
+LOOM_AGENT_DATA_DIR=/tmp/my-agent uv run loom-agent run
+```
+
+`init` defaults to `~/.loom/agent/`, disables all three sources (`local_files`, `ics`, `web_search`), and configures a digest at 08:30 with at most three entries. Edit `config.toml` to enable sources. Sources are read-only; external material never becomes long-term memory automatically.
+
+`digest` prints JSON and journals outcomes. `journal verify` checks the hash-chained journal. `run` polls the configured daily time and local-file changes in the foreground; Ctrl-C stops it. The default model is a keyless `ScriptedModel` for an offline end-to-end demonstration, not a real-model evaluation.

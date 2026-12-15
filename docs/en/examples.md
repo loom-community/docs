@@ -11,6 +11,7 @@ uv run python examples/04_deep_agent_task.py
 uv run python examples/05_mcp_and_skills.py
 uv run python examples/06_studio_roundtrip.py
 uv run python examples/07_sell_outreach.py
+uv run python examples/rsi_spec_evolution.py
 uv run python examples/deep_research_agent/research.py
 uv run python examples/medical_assistant/medical_assistant.py
 ```
@@ -54,11 +55,18 @@ independently executes a WorkflowSpec while preserving its canonical hash.
 [`07_sell_outreach.py`](https://github.com/loom-community/loom/blob/main/examples/07_sell_outreach.py) demonstrates human-confirmed sending,
 suppression re-checks, and idempotent approved payloads.
 
+## 8. RSI scaffold evolution
+
+[`rsi_spec_evolution.py`](https://github.com/loom-community/loom/blob/main/examples/rsi_spec_evolution.py)
+walks the proposal and evaluation path of the experimental RSI extension with
+deterministic fixtures and no API key. See the [RSI extension](../extensions/rsi.md)
+for its status and hard gates.
+
 ## Demos
 
 The [`deep_research_agent`](https://github.com/loom-community/loom/blob/main/examples/deep_research_agent/) and
 [`medical_assistant`](https://github.com/loom-community/loom/blob/main/examples/medical_assistant/) directories contain deterministic,
 local-fixture demos that make no network or model calls.
 
-All seven examples and both demos are executable specifications; tests keep them runnable as
+All eight examples and both demos are executable specifications; tests keep them runnable as
 the public API changes.

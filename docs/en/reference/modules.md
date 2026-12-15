@@ -13,5 +13,9 @@
 | `loom.core.journal` / `checkpoint` / `approval` / `replay` | Append-only trajectory, resumable snapshots, deferred approval with signed tokens, replay/fork. |
 | `loom.models.openai_compat` | OpenAI-compatible model adapter (optional extra; core stays dependency-light). |
 | `loom.workflow` | WorkflowSpec IR, expression language, canonical hash, static validation, deterministic Runner, Builder, code export. |
+| `loom.harness` | Completed preset layer: `simple_agent`, `deep_agent`, `coding_agent`, `research_agent` assembled from middleware (planning, filesystem memory, subagents, summarization). |
+| `loom.extensions` | Completed extension layer: MCP client/server, Skills (`SKILL.md`) loading, three-tier trust with hash pinning for external tools. |
+| Studio | Completed visual editor/debugger: AST import of Python agent code, WorkflowSpec canvas editing, runnable script export, round-trip hash preservation. |
+| RSI extension | Experimental governed scaffold-evolution harness; off by default, catalog trust, approval required. Real-model result was negative; no candidate promoted. See [RSI extension](../extensions/rsi.md). |
 
-Completed layers include `loom.harness` (presets + middleware), `loom.extensions` (MCP/Skills), the Studio visual editor, and the optional RSI extension. These layers sit above the minimal core and keep the runtime loop small.
+These layers sit above the minimal core and keep the runtime loop small.

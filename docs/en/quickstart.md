@@ -1,20 +1,43 @@
 # Quickstart
 
-Requires Python 3.11 or newer. `loom-runtime` 0.0.5 is published on PyPI and can be installed directly:
+Requires Python 3.11 or newer. There are two paths: use the published package, or develop from source.
+
+## Use the published package
+
+`loom-runtime` 0.0.5 is published on PyPI:
 
 ```bash
 pip install loom-runtime==0.0.5
 ```
 
-For development from source:
+Then use it in your own project (the import name is `loom`):
+
+```python
+import asyncio
+from loom import Budget, ScriptedModel, simple_agent
+
+async def main():
+    agent = simple_agent(model=ScriptedModel([...]), tools=[],
+                         budget=Budget(tokens=20_000, steps=10))
+    result = await agent.run("Summarize the design of LOOM")
+    print(result.output, result.usage)
+
+asyncio.run(main())
+```
+
+## Develop from source
 
 ```bash
 git clone https://github.com/loom-community/loom.git
 cd loom
 uv sync --extra dev
+uv run python examples/01_hello_agent.py
+uv run --extra dev pytest -x -q
 ```
 
-## Hello agent (zero key)
+The examples below run from this source checkout with `uv run`.
+
+### Hello agent (zero key)
 
 ```bash
 uv run python examples/01_hello_agent.py
@@ -38,7 +61,7 @@ print(result.output, result.usage)
 
 Shrink the budget and the run terminates structurally with `budget_exceeded` instead of running away.
 
-## Approval agent
+### Approval agent
 
 ```bash
 uv run python examples/02_approval_agent.py
@@ -46,7 +69,7 @@ uv run python examples/02_approval_agent.py
 
 A write tool pauses the run with a `DeferredToolRequests` payload showing validated arguments. Approving resumes from that exact call — the model and completed tools do not rerun. Rejecting feeds a structured refusal back so the model can replan. In `EXPLORE` policy mode, write tools are denied outright.
 
-## Research workflow
+### Research workflow
 
 ```bash
 uv run python examples/03_research_workflow.py
@@ -54,7 +77,7 @@ uv run python examples/03_research_workflow.py
 
 Builder orchestration: plan → parallel search/fetch → join → write → gate retry → human approval → publish. The same workflow as JSON (`examples/03_research_workflow.json`) hashes to the identical `spec_hash`.
 
-## Tests
+### Tests
 
 ```bash
 uv run --extra dev pytest -x -q

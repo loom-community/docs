@@ -10,6 +10,7 @@ uv run python examples/04_deep_agent_task.py
 uv run python examples/05_mcp_and_skills.py
 uv run python examples/06_studio_roundtrip.py
 uv run python examples/07_sell_outreach.py
+uv run python examples/rsi_spec_evolution.py
 uv run python examples/deep_research_agent/research.py
 uv run python examples/medical_assistant/medical_assistant.py
 ```
@@ -48,8 +49,14 @@ uv run python examples/medical_assistant/medical_assistant.py
 
 [`07_sell_outreach.py`](https://github.com/loom-community/loom/blob/main/examples/07_sell_outreach.py) 展示人工确认发送、抑制列表复查和已批准载荷幂等性。
 
+## 8. RSI scaffold 进化
+
+[`rsi_spec_evolution.py`](https://github.com/loom-community/loom/blob/main/examples/rsi_spec_evolution.py)
+使用确定性 fixture、无需 API key 走通实验性 RSI 扩展的提议与评估路径。状态与硬门禁见
+[RSI 扩展](../extensions/rsi.md)。
+
 ## 演示
 
 [`deep_research_agent`](https://github.com/loom-community/loom/blob/main/examples/deep_research_agent/) 和 [`medical_assistant`](https://github.com/loom-community/loom/blob/main/examples/medical_assistant/) 提供仅使用本地 fixture、不会调用网络或模型的确定性演示。
 
-七个示例和两个 demo 都是可执行规范；测试会确保公共 API 变化后仍然可运行。
+八个示例和两个 demo 都是可执行规范；测试会确保公共 API 变化后仍然可运行。

@@ -1,20 +1,43 @@
 # 快速开始
 
-需要 Python 3.11 或更新。`loom-runtime` 0.0.5 已发布到 PyPI，可直接安装：
+需要 Python 3.11 或更新。有两条路径：使用已发布的包，或从源码开发。
+
+## 使用已发布的包
+
+`loom-runtime` 0.0.5 已发布到 PyPI：
 
 ```bash
 pip install loom-runtime==0.0.5
 ```
 
-从源码开发时：
+然后在自己的项目中使用（导入名为 `loom`）：
+
+```python
+import asyncio
+from loom import Budget, ScriptedModel, simple_agent
+
+async def main():
+    agent = simple_agent(model=ScriptedModel([...]), tools=[],
+                         budget=Budget(tokens=20_000, steps=10))
+    result = await agent.run("查一下 LOOM 框架的设计要点")
+    print(result.output, result.usage)
+
+asyncio.run(main())
+```
+
+## 从源码开发
 
 ```bash
 git clone https://github.com/loom-community/loom.git
 cd loom
 uv sync --extra dev
+uv run python examples/01_hello_agent.py
+uv run --extra dev pytest -x -q
 ```
 
-## Hello agent（零 key）
+下面的示例都在这个源码检出目录中用 `uv run` 运行。
+
+### Hello agent（零 key）
 
 ```bash
 uv run python examples/01_hello_agent.py
@@ -38,7 +61,7 @@ print(result.output, result.usage)
 
 调小预算，运行会以 `budget_exceeded` 结构化终止，而不是失控跑下去。
 
-## 审批 Agent
+### 审批 Agent
 
 ```bash
 uv run python examples/02_approval_agent.py
@@ -46,7 +69,7 @@ uv run python examples/02_approval_agent.py
 
 写工具会让运行停驻，返回携带已校验参数的 `DeferredToolRequests`。批准后从该调用处原地续跑——模型与已完成工具不重跑；拒绝则把结构化拒绝理由回喂模型改道。`EXPLORE` 策略模式下写工具直接被拒绝。
 
-## 研究工作流
+### 研究工作流
 
 ```bash
 uv run python examples/03_research_workflow.py
@@ -54,7 +77,7 @@ uv run python examples/03_research_workflow.py
 
 Builder 编排：plan → 并行 search/fetch → 汇聚 → write → gate 重试 → 人工确认 → publish。同一工作流的 JSON 形式（`examples/03_research_workflow.json`）hash 完全一致。
 
-## 测试
+### 测试
 
 ```bash
 uv run --extra dev pytest -x -q
