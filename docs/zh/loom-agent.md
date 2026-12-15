@@ -1,15 +1,19 @@
 # loom-agent
 
-`loom-agent` 是 LOOM 生态中面向 Agent 工作流的文档入口。本页是快速上手骨架，只描述当前已经发布的运行时。
+`loom-agent` 是面向多端 personal agent 的治理内核。它提供带 journal 的命令行工作流，用于选择性个人自动化，nanoMuse 是可选的基础选择。
 
 ## 快速开始
 
-1. 安装 `loom-runtime==0.0.5`。
-2. 从[运行时快速开始](quickstart.md)开始。
-3. 先添加只读工具，再参考已发布的审批和预算示例扩展 workflow。
+1. 使用 Python 3.12+，并用 `uv` 安装项目依赖。
+2. 初始化本地 Agent 配置。
+3. 查看 digest，并在运行 Agent 前验证 journal。
 
 ```bash
-pip install loom-runtime==0.0.5
+uv sync
+loom-agent init
+loom-agent digest
+loom-agent journal verify
+loom-agent run
 ```
 
-当前没有单独发布的 `loom-agent` 包，也不在此页编写未发布 API。
+项目采用 GPL-3.0 许可证。nanoMuse 是可选择的基座，不是每种部署的强制要求。当前安装细节以上游 README 为准。

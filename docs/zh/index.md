@@ -19,3 +19,9 @@
 ## 状态
 
 当前发布版本：`loom-runtime` 0.0.5。从[快速开始](quickstart.md)入手，再读[核心概念](concepts.md)。评测报告见运行时仓库：[外部 harness 结果](https://github.com/loom-community/loom/blob/main/bench/EXTERNAL-RESULTS.md)和[对抗治理结果](https://github.com/loom-community/loom/blob/main/bench/ADVERSARIAL-RESULTS.md)。
+
+## LOOM 工具
+
+- [`loom-runtime`](quickstart.md) —— 极简、可重放、可门禁、有预算的 Agent 运行时。
+- [`loom-code`](loom-code.md) —— 支持 TUI、headless 和审批门控写操作的 Rust coding assistant。
+- [`loom-agent`](loom-agent.md) —— 支持 journal 验证的多端 personal-agent 治理内核。

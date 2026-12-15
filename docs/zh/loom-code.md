@@ -1,15 +1,15 @@
 # loom-code
 
-`loom-code` 是 LOOM 生态的代码优先入口。本页是快速上手骨架，只记录当前已经发布的仓库能力。
+`loom-code` 是一个 Rust 编写的终端 coding assistant。它支持交互式 TUI 和 headless 使用，并把写操作放在审批门控之后。
 
 ## 快速开始
 
-1. 安装已发布的运行时。
-2. 按[运行时快速开始](quickstart.md)创建 `ScriptedModel` Agent。
-3. 将应用代码、工具和 workflow 配置放进自己的仓库。
+1. 克隆 [loom-code 仓库](https://github.com/loom-community/loom-code)。
+2. 使用锁定的依赖构建 release 二进制。
+3. 在 TUI 或 headless 模式运行，并在写操作执行前检查审批请求。
 
 ```bash
-pip install loom-runtime==0.0.5
+cargo build --release --locked
 ```
 
-当前公开实现来自 `loom-runtime` 仓库。等独立发布的 `loom-code` 包和 API 可用后，再补充对应内容。
+本地 profile 位于 `~/.loom/code/profile.json`。仓库当前标注为 `v0.1.0 Release`。命令行选项和当前构建方式以其 README 为准。

@@ -19,3 +19,9 @@ The hard part of production agents is not one model call, but everything around 
 ## Status
 
 Current release: `loom-runtime` 0.0.5. Start with the [Quickstart](quickstart.md), then read [Concepts](concepts.md). Benchmark reports are available in the runtime repository: [external harness results](https://github.com/loom-community/loom/blob/main/bench/EXTERNAL-RESULTS.md) and [adversarial governance results](https://github.com/loom-community/loom/blob/main/bench/ADVERSARIAL-RESULTS.md).
+
+## LOOM tools
+
+- [`loom-runtime`](quickstart.md) — the minimal replayable, gated, budgeted agent runtime.
+- [`loom-code`](loom-code.md) — a Rust coding assistant with TUI, headless operation, and approval-gated writes.
+- [`loom-agent`](loom-agent.md) — a multi-surface personal-agent governance kernel with journal verification.
