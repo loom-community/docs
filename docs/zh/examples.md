@@ -7,7 +7,7 @@
 | 示例 | 运行命令 | 源码 | 展示内容 |
 | --- | --- | --- | --- |
 | 01 | `uv run python examples/01_hello_agent.py` | [01_hello_agent.py](https://github.com/loom-community/loom/blob/main/examples/01_hello_agent.py) | `simple_agent`、只读工具、确定性模型和硬预算。 |
-| 02 | `uv run python examples/02_approval_agent.py` | [02_approval_agent.py](https://github.com/loom-community/loom/blob/main/examples/02_approval_agent.py) | 已校验写审批、续跑、拒绝和 `EXPLORE` 拒绝。 |
+| 02 | `uv run python examples/02_approval_agent.py` | [02_approval_agent.py](https://github.com/loom-community/loom/blob/main/examples/02_approval_agent.py) | 确定性的已校验写审批、续跑、拒绝和 `EXPLORE` 拒绝。 |
 | 03 | `uv run python examples/03_research_workflow.py` | [03_research_workflow.py](https://github.com/loom-community/loom/blob/main/examples/03_research_workflow.py) | Builder 的 plan → 并行 search/fetch → join → write → gate 重试 → 人工审批 → publish；JSON 的 `spec_hash` 一致。 |
 | 04 | `uv run python examples/04_deep_agent_task.py` | [04_deep_agent_task.py](https://github.com/loom-community/loom/blob/main/examples/04_deep_agent_task.py) | `deep_agent` 规划、文件系统记忆和子 Agent 委派。 |
 | 05 | `uv run python examples/05_mcp_and_skills.py` | [05_mcp_and_skills.py](https://github.com/loom-community/loom/blob/main/examples/05_mcp_and_skills.py) | MCP 发现、描述 hash 变化重新审批、`SKILL.md` 和沙箱脚本；不使用 LLM。 |

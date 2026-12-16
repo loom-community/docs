@@ -7,7 +7,7 @@ Run from the loom repository root with Python 3.11+ and `uv run`. The shared mod
 | Example | Run | Source | What it demonstrates |
 | --- | --- | --- | --- |
 | 01 | `uv run python examples/01_hello_agent.py` | [01_hello_agent.py](https://github.com/loom-community/loom/blob/main/examples/01_hello_agent.py) | `simple_agent`, a read-only tool, deterministic model, and hard budget. |
-| 02 | `uv run python examples/02_approval_agent.py` | [02_approval_agent.py](https://github.com/loom-community/loom/blob/main/examples/02_approval_agent.py) | Validated write approval, resume, rejection, and `EXPLORE` denial. |
+| 02 | `uv run python examples/02_approval_agent.py` | [02_approval_agent.py](https://github.com/loom-community/loom/blob/main/examples/02_approval_agent.py) | Deterministic validated write approval, resume, rejection, and `EXPLORE` denial. |
 | 03 | `uv run python examples/03_research_workflow.py` | [03_research_workflow.py](https://github.com/loom-community/loom/blob/main/examples/03_research_workflow.py) | Builder plan → parallel search/fetch → join → write → gate retry → human approval → publish; JSON has the same `spec_hash`. |
 | 04 | `uv run python examples/04_deep_agent_task.py` | [04_deep_agent_task.py](https://github.com/loom-community/loom/blob/main/examples/04_deep_agent_task.py) | `deep_agent` planning, filesystem memory, and delegated child agent. |
 | 05 | `uv run python examples/05_mcp_and_skills.py` | [05_mcp_and_skills.py](https://github.com/loom-community/loom/blob/main/examples/05_mcp_and_skills.py) | MCP discovery, description hash re-approval, `SKILL.md`, and sandboxed script execution; no LLM. |
