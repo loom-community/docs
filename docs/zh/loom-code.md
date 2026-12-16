@@ -4,13 +4,13 @@
 
 ## 状态与安装
 
-当前 GitHub Release 为 `v0.1.0`。首选安装方式是下载匹配平台的 release 构建包：
+当前 GitHub Release 为 `v0.1.1`，提供未签名、未公证的 darwin-arm64 和 linux-x64 二进制：
 
-- [darwin-arm64](https://github.com/loom-community/loom-code/releases/download/v0.1.0/loom-code-darwin-arm64)
-- [linux-x64](https://github.com/loom-community/loom-code/releases/download/v0.1.0/loom-code-linux-x64)
-- [SHA256SUMS.txt](https://github.com/loom-community/loom-code/releases/download/v0.1.0/SHA256SUMS.txt) 用于校验
+- [darwin-arm64](https://github.com/loom-community/loom-code/releases/download/v0.1.1/loom-code-darwin-arm64)
+- [linux-x64](https://github.com/loom-community/loom-code/releases/download/v0.1.1/loom-code-linux-x64)
+- [SHA256SUMS.txt](https://github.com/loom-community/loom-code/releases/download/v0.1.1/SHA256SUMS.txt) 用于校验
 
-DMG、MSI、DEB 等安装包仍在开发，尚未发布。项目许可证为 Apache-2.0。
+DMG、Windows NSIS、Linux DEB + tar.gz 安装包尚未发布；CI 可生成未签名、未公证的构建产物。项目许可证为 Apache-2.0。
 
 ## 从源码构建
 

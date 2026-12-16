@@ -30,4 +30,4 @@ The Builder API, the visual Studio canvas, and harness presets all produce this 
 
 ## Harness presets and extensions
 
-Presets (`simple_agent`, `deep_agent`, `coding_agent`, `research_agent`) are assembly recipes over middleware — planning, filesystem working memory, constrained subagent delegation, context offloading — not separate runtimes. Extensions (MCP, Skills) load under three trust tiers; external tools default to approval-required, hash-pinned descriptions, and untrusted-output marking.
+The four built-in paradigms (`react_agent`, `plan_execute_agent`, `reflexion_agent`, `debate_agent`) are documented in [Harness paradigms](harness/paradigms.md). The broader presets (`simple_agent`, `deep_agent`, `coding_agent`, `research_agent`) are assembly recipes over middleware — planning, filesystem working memory, constrained subagent delegation, and context offloading — not separate runtimes. [MCP and Skills](extensions/mcp-skills.md) load under `builtin`, `catalog`, and `external` trust; external tools default to approval-required, hash-pinned descriptions/content, and untrusted-output marking.

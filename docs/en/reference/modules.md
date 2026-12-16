@@ -11,11 +11,12 @@
 | `loom.core.budget` | Budget and usage ledger with reserve/settle for parallel sub-budgets. |
 | `loom.core.loop` / `agent` | Agent loop state machine; `Agent[Deps, Output]`, `simple_agent`, structured output. |
 | `loom.core.journal` / `checkpoint` / `approval` / `replay` | Append-only trajectory, resumable snapshots, deferred approval with signed tokens, replay/fork. |
-| `loom.models.openai_compat` | OpenAI-compatible model adapter (optional extra; core stays dependency-light). |
+| `loom.models.openai_compatible` | `OpenAICompatibleModel` via the official `openai` SDK; reads the model environment contract and supports compatible endpoints. |
 | `loom.workflow` | WorkflowSpec IR, expression language, canonical hash, static validation, deterministic Runner, Builder, code export. |
-| `loom.harness` | Completed preset layer: `simple_agent`, `deep_agent`, `coding_agent`, `research_agent` assembled from middleware (planning, filesystem memory, subagents, summarization). |
-| `loom.extensions` | Completed extension layer: MCP client/server, Skills (`SKILL.md`) loading, three-tier trust with hash pinning for external tools. |
-| Studio | Completed visual editor/debugger: AST import of Python agent code, WorkflowSpec canvas editing, runnable script export, round-trip hash preservation. |
+| `loom.harness` / `loom.harness.paradigms` | Presets plus `react_agent`, `plan_execute_agent`, `reflexion_agent`, and `debate_agent`, assembled from governed middleware. |
+| `loom.extensions.mcp` / `loom.extensions.skills` | MCP client/server transports, `SKILL.md` loading, sandbox execution, and `builtin`/`catalog`/`external` trust with hash pinning. |
+| `loom.middleware` | Planning, filesystem memory, summarization/context offload, subagent delegation, and usage middleware. |
+| Studio | Studio second phase: forms, templates, step/breakpoint journal debugging, layout/minimap, undo/redo, AST import, runnable export, and round-trip hash preservation. |
 | RSI extension | Experimental governed scaffold-evolution harness; off by default, catalog trust, approval required. Real-model result was negative; no candidate promoted. See [RSI extension](../extensions/rsi.md). |
 
 These layers sit above the minimal core and keep the runtime loop small.

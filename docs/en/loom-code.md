@@ -4,13 +4,13 @@
 
 ## Status and installation
 
-`v0.1.0` is the current GitHub Release. The preferred installation path is a release artifact for the matching platform:
+`v0.1.1` is the current GitHub Release. It publishes unsigned, unnotarized darwin-arm64 and linux-x64 binaries:
 
-- [darwin-arm64](https://github.com/loom-community/loom-code/releases/download/v0.1.0/loom-code-darwin-arm64)
-- [linux-x64](https://github.com/loom-community/loom-code/releases/download/v0.1.0/loom-code-linux-x64)
-- [SHA256SUMS.txt](https://github.com/loom-community/loom-code/releases/download/v0.1.0/SHA256SUMS.txt) for verification
+- [darwin-arm64](https://github.com/loom-community/loom-code/releases/download/v0.1.1/loom-code-darwin-arm64)
+- [linux-x64](https://github.com/loom-community/loom-code/releases/download/v0.1.1/loom-code-linux-x64)
+- [SHA256SUMS.txt](https://github.com/loom-community/loom-code/releases/download/v0.1.1/SHA256SUMS.txt) for verification
 
-Installation packages such as DMG, MSI, and DEB are in development and are not published. The project is licensed under Apache-2.0.
+DMG, Windows NSIS, and Linux DEB + tar.gz installers are not published; CI can produce unsigned/unnotarized artifacts. The project is licensed under Apache-2.0.
 
 ## Build from source
 

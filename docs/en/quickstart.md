@@ -1,31 +1,32 @@
 # Quickstart
 
-Requires Python 3.11 or newer. There are two paths: use the published package, or develop from source.
+Requires Python 3.11 or newer. Choose the published package for released APIs, or use `main` for merged-but-unreleased features.
 
 ## Use the published package
 
-`loom-runtime` 0.0.5 is published on PyPI:
+`loom-runtime` 0.0.6 is published on PyPI:
 
 ```bash
-pip install loom-runtime==0.0.5
+pip install loom-runtime==0.0.6
 ```
 
-Then use it in your own project (the import name is `loom`):
+The import name is `loom`:
 
 ```python
 import asyncio
 from loom import Budget, ScriptedModel, simple_agent
 
 async def main():
-    agent = simple_agent(model=ScriptedModel([...]), tools=[],
-                         budget=Budget(tokens=20_000, steps=10))
-    result = await agent.run("Summarize the design of LOOM")
+    agent = simple_agent(model=ScriptedModel(["hello"]), tools=[], budget=Budget(tokens=20_000, steps=10))
+    result = await agent.run("Summarize LOOM")
     print(result.output, result.usage)
 
 asyncio.run(main())
 ```
 
-## Develop from source
+## Develop from `main`
+
+This path exposes features merged after 0.0.6; they are not claimed as part of the published package:
 
 ```bash
 git clone https://github.com/loom-community/loom.git
@@ -35,31 +36,25 @@ uv run python examples/01_hello_agent.py
 uv run --extra dev pytest -x -q
 ```
 
-The examples below run from this source checkout with `uv run`.
+## Example model contract
 
-### Hello agent (zero key)
+Examples read `LOOM_MODEL_API_KEY` first and `OPENAI_API_KEY` as fallback. With no `LOOM_REAL_MODEL`, a non-empty key selects real mode and no key selects deterministic `ScriptedModel`. `LOOM_REAL_MODEL=0` forces scripted mode; `=1` requires a key; any other value is an error. Optional `LOOM_MODEL_BASE_URL` defaults to `https://api.openai.com/v1`, and `LOOM_MODEL` defaults to `gpt-4o-mini`. Startup output contains only model name and host, never credentials. Examples 05 and 06 do not use an LLM; 06 forces scripted mode in subprocesses.
+
+## Official OpenAI SDK adapter
+
+`OpenAICompatibleModel` uses the official `openai` SDK (`AsyncOpenAI` Chat Completions). `OpenAICompatibleModel.from_env()` reads the variables above and supports any OpenAI-compatible endpoint. The module is `loom.models.openai_compatible`.
+
+## Start with examples 01–03
+
+See the [Examples](examples.md) page for 01–10, `rsi_spec_evolution.py`, and the three complete applications.
+
+### Hello agent
 
 ```bash
 uv run python examples/01_hello_agent.py
 ```
 
-This runs against the deterministic `ScriptedModel` — no API key needed. The example is the executable specification for the minimal API:
-
-```python
-from loom import Budget, ScriptedModel, simple_agent, tool
-
-@tool(side_effect="read")
-async def search(query: str) -> list[str]:
-    """Return a small set of search results."""
-    return [f"result for {query}"]
-
-agent = simple_agent(model=ScriptedModel([...]), tools=[search],
-                     budget=Budget(tokens=20_000, steps=10))
-result = await agent.run("查一下 LOOM 框架的设计要点")
-print(result.output, result.usage)
-```
-
-Shrink the budget and the run terminates structurally with `budget_exceeded` instead of running away.
+This zero-key example uses a deterministic `ScriptedModel`, a read-only `@tool`, and a hard `Budget`.
 
 ### Approval agent
 
@@ -67,7 +62,7 @@ Shrink the budget and the run terminates structurally with `budget_exceeded` ins
 uv run python examples/02_approval_agent.py
 ```
 
-A write tool pauses the run with a `DeferredToolRequests` payload showing validated arguments. Approving resumes from that exact call — the model and completed tools do not rerun. Rejecting feeds a structured refusal back so the model can replan. In `EXPLORE` policy mode, write tools are denied outright.
+A write tool pauses with validated arguments. Approval resumes from that call without rerunning completed work; rejection is journaled and replans.
 
 ### Research workflow
 
@@ -75,10 +70,4 @@ A write tool pauses the run with a `DeferredToolRequests` payload showing valida
 uv run python examples/03_research_workflow.py
 ```
 
-Builder orchestration: plan → parallel search/fetch → join → write → gate retry → human approval → publish. The same workflow as JSON (`examples/03_research_workflow.json`) hashes to the identical `spec_hash`.
-
-### Tests
-
-```bash
-uv run --extra dev pytest -x -q
-```
+The Builder graph demonstrates plan, parallel collection, join, write, gate retry, human approval, and publish; its JSON fixture has the same canonical hash.

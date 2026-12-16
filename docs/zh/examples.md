@@ -1,62 +1,34 @@
 # 示例
 
-可执行示例是早期运行时的 API 合约。在仓库根目录使用 Python 3.11+ 运行：
+在 loom 仓库根目录、Python 3.11+ 环境中使用 `uv run`。共享模型契约为：优先 `LOOM_MODEL_API_KEY`，回退 `OPENAI_API_KEY`；未设置 `LOOM_REAL_MODEL` 时，有 key 自动真实模式、无 key 使用确定性 `ScriptedModel`；`=0` 强制 scripted，`=1` 要求 key，其他值报错。`LOOM_MODEL_BASE_URL` 和 `LOOM_MODEL` 可选。启动行只显示模型名和主机。05、06 不使用 LLM；sell 默认 fixture，只有 `LOOM_REAL_SEARCH=1` 才启用 `ddgs site:` 搜索。
 
-```bash
-uv run python examples/01_hello_agent.py
-uv run python examples/02_approval_agent.py
-uv run python examples/03_research_workflow.py
-uv run python examples/04_deep_agent_task.py
-uv run python examples/05_mcp_and_skills.py
-uv run python examples/06_studio_roundtrip.py
-uv run python examples/07_sell_outreach.py
-uv run python examples/rsi_spec_evolution.py
-uv run python examples/deep_research_agent/research.py
-uv run python examples/medical_assistant/medical_assistant.py
-```
+## 编号示例
 
-## 1. Hello agent
+| 示例 | 运行命令 | 展示内容 |
+| --- | --- | --- |
+| 01 | `uv run python examples/01_hello_agent.py` | `simple_agent`、只读工具、确定性模型和硬预算。 |
+| 02 | `uv run python examples/02_approval_agent.py` | 已校验写审批、续跑、拒绝和 `EXPLORE` 拒绝。 |
+| 03 | `uv run python examples/03_research_workflow.py` | Builder 的 plan → 并行 search/fetch → join → write → gate 重试 → 人工审批 → publish；JSON 的 `spec_hash` 一致。 |
+| 04 | `uv run python examples/04_deep_agent_task.py` | `deep_agent` 规划、文件系统记忆和子 Agent 委派。 |
+| 05 | `uv run python examples/05_mcp_and_skills.py` | MCP 发现、描述 hash 变化重新审批、`SKILL.md` 和沙箱脚本；不使用 LLM。 |
+| 06 | `uv run python examples/06_studio_roundtrip.py` | AST 导入、编辑、导出、子进程执行和 canonical hash 往返；不使用 LLM。 |
+| 07 | `uv run python examples/07_sell_outreach.py` | sell outreach 完整应用的薄入口。 |
+| 08 | `uv run python examples/08_deep_agent_middleware.py` | 规划、文件记忆、子 Agent、审批、上下文压缩和 offload 证据。 |
+| 09 | `uv run python examples/09_harness_extensions.py` | `extensions=` 挂载 MCP 与 Skills，`extension_to_tool` 转换单工具，以及审批和 journal 证据。 |
+| 10 | `uv run python examples/10_agent_paradigms.py` | `react_agent`、`plan_execute_agent`、`reflexion_agent` 和 `debate_agent`。 |
 
-[`01_hello_agent.py`](https://github.com/loom-community/loom/blob/main/examples/01_hello_agent.py)
-展示带类型工具、确定性 `ScriptedModel` 和硬 `Budget` 的 `simple_agent`。默认无需
-凭据；只有在环境已配置模型提供方时才设置 `LOOM_REAL_MODEL=1`。
+04–10 的扩展、范式和 Studio/Workflow 功能已合并到 `main`，但不写成已随 `loom-runtime 0.0.6` 发布。
 
-## 2. 审批与策略
+## RSI
 
-[`02_approval_agent.py`](https://github.com/loom-community/loom/blob/main/examples/02_approval_agent.py)
-展示审批前的参数校验、批准后的继续执行、拒绝分支，以及 EXPLORE 模式拒绝写操作且
-不执行工具。
+`uv run python examples/rsi_spec_evolution.py` 使用确定性 fixture 运行受治理的 scaffold 进化实验。RSI 默认关闭；校准未达标、没有候选晋升，且扩展不能修改 policy、预算、evaluator、journal、sealed 任务或晋升门禁。
 
-## 3. 研究工作流
+## 完整应用
 
-[`03_research_workflow.py`](https://github.com/loom-community/loom/blob/main/examples/03_research_workflow.py)
-编排 plan → 并行收集 → join → write → 质量门禁 → 人工审批 → publish。JSON fixture
-会与 Builder 生成的 canonical spec 做校验。
+| 应用 | 运行命令 | 关键机制 |
+| --- | --- | --- |
+| `deep_research_agent/` | `PYTHONPATH=src python examples/deep_research_agent/research.py` | 只读搜索/抓取、不可信网页内容、checkpoint/续跑、journal replay 和确定性引用 fallback。 |
+| `medical_assistant/` | `uv run python examples/medical_assistant/medical_assistant.py` | 本地知识 fixture、模型前红旗安全门禁、引用、免责声明和 journal。 |
+| `sell_outreach_agent/` | `uv run python examples/07_sell_outreach.py` 或 `python -m examples.sell_outreach_agent` | fixture 优先研究、证据/去重/评分、合规门禁和人工确认草稿。只生成待确认草稿，永不真实发送；只用公开商业信息，不推断私人邮箱/电话；先查抑制名单；fixture 是虚构演示数据；不碰 sell 生产服务器。 |
 
-## 4. Deep-agent harness
-
-[`04_deep_agent_task.py`](https://github.com/loom-community/loom/blob/main/examples/04_deep_agent_task.py) 展示已完成的 P1 preset，包含确定性规划和文件系统记忆。
-
-## 5. MCP 与 Skills
-
-[`05_mcp_and_skills.py`](https://github.com/loom-community/loom/blob/main/examples/05_mcp_and_skills.py) 展示本地 MCP 发现、描述变化后的信任重新审批，以及沙箱化 Skills 执行。
-
-## 6. Studio 往返
-
-[`06_studio_roundtrip.py`](https://github.com/loom-community/loom/blob/main/examples/06_studio_roundtrip.py) 导入、编辑、导出并独立执行 WorkflowSpec，同时保持 canonical hash 不变。
-
-## 7. Sell outreach
-
-[`07_sell_outreach.py`](https://github.com/loom-community/loom/blob/main/examples/07_sell_outreach.py) 展示人工确认发送、抑制列表复查和已批准载荷幂等性。
-
-## 8. RSI scaffold 进化
-
-[`rsi_spec_evolution.py`](https://github.com/loom-community/loom/blob/main/examples/rsi_spec_evolution.py)
-使用确定性 fixture、无需 API key 走通实验性 RSI 扩展的提议与评估路径。状态与硬门禁见
-[RSI 扩展](../extensions/rsi.md)。
-
-## 演示
-
-[`deep_research_agent`](https://github.com/loom-community/loom/blob/main/examples/deep_research_agent/) 和 [`medical_assistant`](https://github.com/loom-community/loom/blob/main/examples/medical_assistant/) 提供仅使用本地 fixture、不会调用网络或模型的确定性演示。
-
-八个示例和两个 demo 都是可执行规范；测试会确保公共 API 变化后仍然可运行。
+真实模型模式请使用上述环境变量；不要把 key 写入源码、配置文件或日志。

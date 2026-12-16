@@ -30,4 +30,4 @@ Builder API、可视化 Studio 画布、harness 预设产出同一份 spec，代
 
 ## Harness 预设与扩展
 
-预设（`simple_agent`、`deep_agent`、`coding_agent`、`research_agent`）是 middleware 之上的组装配方——规划、文件系统工作记忆、受约束的子 agent 委派、上下文卸载——不是独立运行时。扩展（MCP、Skills）按三级信任加载；外部工具默认需审批、描述 hash 锁定、输出标记不可信。
+四种内置范式（`react_agent`、`plan_execute_agent`、`reflexion_agent`、`debate_agent`）见 [Harness 范式预设](harness/paradigms.md)。更大的预设（`simple_agent`、`deep_agent`、`coding_agent`、`research_agent`）是 middleware 之上的组装配方——规划、文件系统工作记忆、受约束的子 agent 委派和上下文卸载——不是独立运行时。[MCP 与 Skills](extensions/mcp-skills.md) 按 `builtin`、`catalog`、`external` 三级信任加载；外部工具默认需审批、描述/内容 hash 锁定，输出标记不可信。

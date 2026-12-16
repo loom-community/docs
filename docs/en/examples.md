@@ -1,72 +1,34 @@
 # Examples
 
-The executable examples are the API contract for the early runtime. Run them from
-the repository root with Python 3.11+:
+Run from the loom repository root with Python 3.11+ and `uv run`. The shared model contract is: `LOOM_MODEL_API_KEY` takes priority over `OPENAI_API_KEY`; an unset `LOOM_REAL_MODEL` auto-selects real mode when a key exists and deterministic `ScriptedModel` otherwise; `=0` forces scripted, `=1` requires a key, and other values fail. `LOOM_MODEL_BASE_URL` and `LOOM_MODEL` are optional. Startup lines show model name and host only. Examples 05 and 06 use no LLM; sell defaults to fixture mode and only `LOOM_REAL_SEARCH=1` enables `ddgs site:` search.
 
-```bash
-uv run python examples/01_hello_agent.py
-uv run python examples/02_approval_agent.py
-uv run python examples/03_research_workflow.py
-uv run python examples/04_deep_agent_task.py
-uv run python examples/05_mcp_and_skills.py
-uv run python examples/06_studio_roundtrip.py
-uv run python examples/07_sell_outreach.py
-uv run python examples/rsi_spec_evolution.py
-uv run python examples/deep_research_agent/research.py
-uv run python examples/medical_assistant/medical_assistant.py
-```
+## Numbered examples
 
-## 1. Hello agent
+| Example | Run | What it demonstrates |
+| --- | --- | --- |
+| 01 | `uv run python examples/01_hello_agent.py` | `simple_agent`, a read-only tool, deterministic model, and hard budget. |
+| 02 | `uv run python examples/02_approval_agent.py` | Validated write approval, resume, rejection, and `EXPLORE` denial. |
+| 03 | `uv run python examples/03_research_workflow.py` | Builder plan → parallel search/fetch → join → write → gate retry → human approval → publish; JSON has the same `spec_hash`. |
+| 04 | `uv run python examples/04_deep_agent_task.py` | `deep_agent` planning, filesystem memory, and delegated child agent. |
+| 05 | `uv run python examples/05_mcp_and_skills.py` | MCP discovery, description hash re-approval, `SKILL.md`, and sandboxed script execution; no LLM. |
+| 06 | `uv run python examples/06_studio_roundtrip.py` | AST import, edit, export, subprocess execution, and canonical hash round trip; no LLM. |
+| 07 | `uv run python examples/07_sell_outreach.py` | Thin entry point for the compliant sell outreach application. |
+| 08 | `uv run python examples/08_deep_agent_middleware.py` | Planning, filesystem memory, subagents, approvals, context compaction, and offload evidence. |
+| 09 | `uv run python examples/09_harness_extensions.py` | `extensions=` mounts MCP and Skills, `extension_to_tool` adapts one tool, approvals and journal evidence. |
+| 10 | `uv run python examples/10_agent_paradigms.py` | `react_agent`, `plan_execute_agent`, `reflexion_agent`, and `debate_agent`. |
 
-[`01_hello_agent.py`](https://github.com/loom-community/loom/blob/main/examples/01_hello_agent.py)
-shows a small `simple_agent` with a typed tool, a deterministic `ScriptedModel`, and
-a hard `Budget`. It runs without credentials. Set `LOOM_REAL_MODEL=1` only when a
-provider is configured in the environment.
+The extension, paradigm, and Studio/workflow features in 04–10 are merged on `main` but are not claimed as released in `loom-runtime 0.0.6`.
 
-## 2. Approval and policy
+## RSI
 
-[`02_approval_agent.py`](https://github.com/loom-community/loom/blob/main/examples/02_approval_agent.py)
-shows validated arguments before approval, continuation after approval, a rejection
-branch, and EXPLORE mode refusing a write without executing the tool.
+`uv run python examples/rsi_spec_evolution.py` runs the governed scaffold-evolution experiment with deterministic fixtures. RSI remains off by default; calibration did not meet the bar, no candidate was promoted, and the extension cannot change policy, budgets, evaluators, journals, sealed tasks, or promotion gates.
 
-## 3. Research workflow
+## Complete applications
 
-[`03_research_workflow.py`](https://github.com/loom-community/loom/blob/main/examples/03_research_workflow.py)
-builds a plan → parallel collection → join → write → quality gate → human approval →
-publish workflow. Its JSON fixture is checked against the builder's canonical spec.
+| Application | Run | Mechanism |
+| --- | --- | --- |
+| `deep_research_agent/` | `PYTHONPATH=src python examples/deep_research_agent/research.py` | Read-only search/fetch, untrusted web content, checkpoint/resume, journal replay, and deterministic citation fallback. |
+| `medical_assistant/` | `uv run python examples/medical_assistant/medical_assistant.py` | Local knowledge fixture, red-flag safety gate before the model, citations, disclaimer, and journal. |
+| `sell_outreach_agent/` | `uv run python examples/07_sell_outreach.py` or `python -m examples.sell_outreach_agent` | Fixture-first research, evidence/dedupe/score, compliance gate, and human-confirmed draft only. It never sends real messages, uses only public commercial information, never infers private email/phone, checks suppression first, uses fictional fixtures, and never touches a sell production server. |
 
-## 4. Deep-agent harness
-
-[`04_deep_agent_task.py`](https://github.com/loom-community/loom/blob/main/examples/04_deep_agent_task.py) exercises the completed P1
-preset with deterministic planning and filesystem memory.
-
-## 5. MCP and Skills
-
-[`05_mcp_and_skills.py`](https://github.com/loom-community/loom/blob/main/examples/05_mcp_and_skills.py) demonstrates local MCP discovery,
-trust re-approval on description changes, and sandboxed Skills execution.
-
-## 6. Studio round trip
-
-[`06_studio_roundtrip.py`](https://github.com/loom-community/loom/blob/main/examples/06_studio_roundtrip.py) imports, edits, exports, and
-independently executes a WorkflowSpec while preserving its canonical hash.
-
-## 7. Sell outreach
-
-[`07_sell_outreach.py`](https://github.com/loom-community/loom/blob/main/examples/07_sell_outreach.py) demonstrates human-confirmed sending,
-suppression re-checks, and idempotent approved payloads.
-
-## 8. RSI scaffold evolution
-
-[`rsi_spec_evolution.py`](https://github.com/loom-community/loom/blob/main/examples/rsi_spec_evolution.py)
-walks the proposal and evaluation path of the experimental RSI extension with
-deterministic fixtures and no API key. See the [RSI extension](../extensions/rsi.md)
-for its status and hard gates.
-
-## Demos
-
-The [`deep_research_agent`](https://github.com/loom-community/loom/blob/main/examples/deep_research_agent/) and
-[`medical_assistant`](https://github.com/loom-community/loom/blob/main/examples/medical_assistant/) directories contain deterministic,
-local-fixture demos that make no network or model calls.
-
-All eight examples and both demos are executable specifications; tests keep them runnable as
-the public API changes.
+For real model mode, set the documented environment variables; never put keys in source, profiles, or logs.

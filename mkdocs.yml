@@ -49,6 +49,9 @@ plugins:
             loom-agent: loom-agent
             Extensions: 扩展
             RSI extension: RSI 扩展
+            MCP and Skills extensions: MCP 与 Skills 扩展
+            Harness paradigms: Harness 范式预设
+            Workflow engine and Studio: Workflow 引擎与 Studio
           theme:
             language: zh
 nav:
@@ -63,7 +66,10 @@ nav:
   - loom-code: en/loom-code.md
   - loom-agent: en/loom-agent.md
   - Extensions:
+      - MCP and Skills extensions: en/extensions/mcp-skills.md
       - RSI extension: en/extensions/rsi.md
+  - Harness paradigms: en/harness/paradigms.md
+  - Workflow engine and Studio: en/workflow-studio.md
 extra:
   social:
     - icon: fontawesome/brands/github

@@ -9,7 +9,7 @@ LOOM's guarantees are enforced by acceptance gates, not slogans. A phase is done
 - The same journal replays 100 times byte-for-byte identical.
 - Unapproved write/external tool executions: 0 across injection scenarios; approval payload matches executed arguments field-for-field.
 - Budget overrun never exceeds a single model/tool call granularity; parallel sub-budgets never exceed the parent.
-- Core under 3,000 lines, single runtime dependency (Pydantic), Python 3.11+.
+- Core under 3,000 lines; runtime dependencies are `pydantic>=2.5`, `ddgs>=9.0`, and `openai>=1.30`; Python 3.11+.
 
 ## Benchmark discipline
 
@@ -17,7 +17,8 @@ Comparison against mainstream harnesses follows a pre-registered methodology (`b
 
 ## Current status
 
-- P1 harnesses and extensions are complete, including `loom.harness`, MCP/Skills trust controls, deep-research and medical demos, and human-confirmed outreach validation.
-- Studio is complete for AST import, WorkflowSpec editing, script export, and round-trip execution.
+- `main` has merged harnesses/extensions, four paradigms with resume, Workflow recovery/join/budget/fork, Studio second-phase controls, model-configured examples, and the three applications. These are not claimed as part of published 0.0.6.
+- The published 0.0.6 package remains the release path; use the source `main` path for the features above.
+- At the `main` fact-source commit used for this sync (`a62367d`), the suite reports 447 passing tests.
 - The external comparison report is available in the runtime repository at [`bench/EXTERNAL-RESULTS.md`](https://github.com/loom-community/loom/blob/main/bench/EXTERNAL-RESULTS.md).
 - The deterministic adversarial benchmark reports LOOM controls at **0/0/0** for unapproved writes, duplicate side effects, and budget overruns, versus **3/3/2** for a bare loop baseline. It is a controller simulation, not a model or framework ranking. See [`bench/ADVERSARIAL-RESULTS.md`](https://github.com/loom-community/loom/blob/main/bench/ADVERSARIAL-RESULTS.md).

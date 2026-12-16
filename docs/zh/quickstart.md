@@ -1,31 +1,32 @@
 # 快速开始
 
-需要 Python 3.11 或更新。有两条路径：使用已发布的包，或从源码开发。
+需要 Python 3.11 或更新。已发布 API 请使用发布包；已合并但尚未发布的功能请使用 `main` 源码。
 
 ## 使用已发布的包
 
-`loom-runtime` 0.0.5 已发布到 PyPI：
+`loom-runtime` 0.0.6 已发布到 PyPI：
 
 ```bash
-pip install loom-runtime==0.0.5
+pip install loom-runtime==0.0.6
 ```
 
-然后在自己的项目中使用（导入名为 `loom`）：
+导入名为 `loom`：
 
 ```python
 import asyncio
 from loom import Budget, ScriptedModel, simple_agent
 
 async def main():
-    agent = simple_agent(model=ScriptedModel([...]), tools=[],
-                         budget=Budget(tokens=20_000, steps=10))
-    result = await agent.run("查一下 LOOM 框架的设计要点")
+    agent = simple_agent(model=ScriptedModel(["hello"]), tools=[], budget=Budget(tokens=20_000, steps=10))
+    result = await agent.run("总结 LOOM")
     print(result.output, result.usage)
 
 asyncio.run(main())
 ```
 
-## 从源码开发
+## 从 `main` 源码使用
+
+此路径包含 0.0.6 之后已合并的功能；文档不把它们写成已随发布包提供：
 
 ```bash
 git clone https://github.com/loom-community/loom.git
@@ -35,31 +36,25 @@ uv run python examples/01_hello_agent.py
 uv run --extra dev pytest -x -q
 ```
 
-下面的示例都在这个源码检出目录中用 `uv run` 运行。
+## 示例模型环境变量契约
 
-### Hello agent（零 key）
+示例优先读取 `LOOM_MODEL_API_KEY`，回退读取 `OPENAI_API_KEY`。未设置 `LOOM_REAL_MODEL` 时，有非空 key 自动进入真实模式；没有 key 则使用确定性 `ScriptedModel`。`LOOM_REAL_MODEL=0` 强制 scripted；`=1` 要求存在 key；其他值报错。可选 `LOOM_MODEL_BASE_URL` 默认 `https://api.openai.com/v1`，`LOOM_MODEL` 默认 `gpt-4o-mini`。启动行只显示模型名和主机，永不显示凭据。05、06 不使用 LLM；06 的子进程强制 scripted。
+
+## 官方 OpenAI SDK 适配
+
+`OpenAICompatibleModel` 基于官方 `openai` SDK（`AsyncOpenAI` Chat Completions）。`OpenAICompatibleModel.from_env()` 读取上述变量，支持任意 OpenAI 兼容端点。模块名是 `loom.models.openai_compatible`。
+
+## 从 01–03 开始
+
+完整 [Examples](examples.md) 页面覆盖 01–10、`rsi_spec_evolution.py` 和三个完整应用。
+
+### Hello agent
 
 ```bash
 uv run python examples/01_hello_agent.py
 ```
 
-使用确定性 `ScriptedModel` 运行，无需 API key。该 Example 即极小 API 的可执行规格：
-
-```python
-from loom import Budget, ScriptedModel, simple_agent, tool
-
-@tool(side_effect="read")
-async def search(query: str) -> list[str]:
-    """Return a small set of search results."""
-    return [f"result for {query}"]
-
-agent = simple_agent(model=ScriptedModel([...]), tools=[search],
-                     budget=Budget(tokens=20_000, steps=10))
-result = await agent.run("查一下 LOOM 框架的设计要点")
-print(result.output, result.usage)
-```
-
-调小预算，运行会以 `budget_exceeded` 结构化终止，而不是失控跑下去。
+零 key 运行，使用确定性 `ScriptedModel`、只读 `@tool` 和硬 `Budget`。
 
 ### 审批 Agent
 
@@ -67,7 +62,7 @@ print(result.output, result.usage)
 uv run python examples/02_approval_agent.py
 ```
 
-写工具会让运行停驻，返回携带已校验参数的 `DeferredToolRequests`。批准后从该调用处原地续跑——模型与已完成工具不重跑；拒绝则把结构化拒绝理由回喂模型改道。`EXPLORE` 策略模式下写工具直接被拒绝。
+写工具会因已校验参数暂停。批准后从该调用续跑，不重跑已完成工作；拒绝会写入 journal 并改道。
 
 ### 研究工作流
 
@@ -75,10 +70,4 @@ uv run python examples/02_approval_agent.py
 uv run python examples/03_research_workflow.py
 ```
 
-Builder 编排：plan → 并行 search/fetch → 汇聚 → write → gate 重试 → 人工确认 → publish。同一工作流的 JSON 形式（`examples/03_research_workflow.json`）hash 完全一致。
-
-### 测试
-
-```bash
-uv run --extra dev pytest -x -q
-```
+Builder 图展示 plan、并行收集、join、写入、gate 重试、人工审批和发布；JSON fixture 的 canonical hash 保持一致。

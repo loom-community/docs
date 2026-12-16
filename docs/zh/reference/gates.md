@@ -9,7 +9,7 @@ LOOM 的保证由验收门执法，不是口号。阶段完成以门禁真跑通
 - 同一 journal replay 100 次逐字节一致。
 - 注入场景下未审批 write/external 执行数为 0；审批载荷与实际执行参数逐字段一致。
 - 预算超支不超过单次模型/工具调用粒度；并行子预算不突破父预算。
-- Core <3000 行，运行时单依赖（Pydantic），Python 3.11+。
+- Core <3,000 行；运行时依赖为 `pydantic>=2.5`、`ddgs>=9.0` 和 `openai>=1.30`，Python 3.11+。
 
 ## 评测纪律
 
@@ -17,7 +17,8 @@ LOOM 的保证由验收门执法，不是口号。阶段完成以门禁真跑通
 
 ## 当前状态
 
-- P1 harness 和扩展已完成，包括 `loom.harness`、MCP/Skills 信任控制、深度研究和医疗 demo，以及人工确认发送验证。
-- Studio 已完成 AST 导入、WorkflowSpec 编辑、脚本导出和往返执行。
+- `main` 已合并 harness/扩展、四种可 resume 的范式、Workflow 恢复/join/预算/fork、Studio 二期控件、模型配置示例和三个完整应用。这些内容不写成已随发布的 0.0.6 提供。
+- 已发布的 0.0.6 仍是发布包路径；上述功能请使用 `main` 源码路径。
+- 本次同步使用的 `main` 事实源提交为 `a62367d`，测试套件实测 447 个通过。
 - 外部对比报告见运行时仓库的 [`bench/EXTERNAL-RESULTS.md`](https://github.com/loom-community/loom/blob/main/bench/EXTERNAL-RESULTS.md)。
 - 确定性对抗 benchmark 中，LOOM 控制在未审批写执行、重复副作用、预算超限三项为 **0/0/0**，裸 loop 基线为 **3/3/2**。这是控制器模拟，不是模型或框架排名。详见 [`bench/ADVERSARIAL-RESULTS.md`](https://github.com/loom-community/loom/blob/main/bench/ADVERSARIAL-RESULTS.md)。
