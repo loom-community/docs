@@ -4,13 +4,19 @@
 
 ## Status and installation
 
-`v0.1.1` is the current GitHub Release. It publishes unsigned, unnotarized darwin-arm64 and linux-x64 binaries:
+`v0.1.1` is the current GitHub Release. It publishes nine assets: three platform binaries, macOS DMG, Windows NSIS setup executable, Linux DEB and tar.gz installers, `SHA256SUMS.txt`, and `release-manifest.json`. All release binaries and installers are unsigned and unnotarized.
 
 - [darwin-arm64](https://github.com/loom-community/loom-code/releases/download/v0.1.1/loom-code-darwin-arm64)
 - [linux-x64](https://github.com/loom-community/loom-code/releases/download/v0.1.1/loom-code-linux-x64)
 - [SHA256SUMS.txt](https://github.com/loom-community/loom-code/releases/download/v0.1.1/SHA256SUMS.txt) for verification
+- [Windows x64 binary](https://github.com/loom-community/loom-code/releases/download/v0.1.1/loom-code-windows-x64.exe)
+- [macOS DMG](https://github.com/loom-community/loom-code/releases/download/v0.1.1/loom-code_0.1.1_aarch64.dmg)
+- [Linux DEB](https://github.com/loom-community/loom-code/releases/download/v0.1.1/loom-code_0.1.1_amd64.deb)
+- [Linux tar.gz](https://github.com/loom-community/loom-code/releases/download/v0.1.1/loom-code-0.1.1-linux-x64.tar.gz)
+- [Windows NSIS setup](https://github.com/loom-community/loom-code/releases/download/v0.1.1/loom-code_0.1.1_x64-setup.exe)
+- [release manifest](https://github.com/loom-community/loom-code/releases/download/v0.1.1/release-manifest.json)
 
-DMG, Windows NSIS, and Linux DEB + tar.gz installers are not published; CI can produce unsigned/unnotarized artifacts. The project is licensed under Apache-2.0.
+The project is licensed under Apache-2.0.
 
 ## Build from source
 

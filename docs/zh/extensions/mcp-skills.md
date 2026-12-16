@@ -13,7 +13,7 @@
 
 ## Skills
 
-`SkillLoader.load(path)` 读取带简单 frontmatter 的 `SKILL.md`。元数据包含 `name`、`description`、可选的 `script`、`permissions` 和 `scope`。body 只在调用 Skill 时披露。内容和引用的脚本文件都用 SHA-256 锁定；pin 变化必须重新审批。脚本通过 `LocalSandbox` 运行，路径型脚本限制在 Skill 目录内。
+`SkillLoader().load(path)` 读取带简单 frontmatter 的 `SKILL.md`。元数据包含 `name`、`description`、可选的 `script`、`permissions` 和 `scope`。body 只在调用 Skill 时披露。内容和引用的脚本文件都用 SHA-256 锁定；pin 变化必须重新审批。脚本通过 `LocalSandbox` 运行，路径型脚本限制在 Skill 目录内。
 
 ## 信任等级
 
@@ -21,19 +21,43 @@ registry 使用 `builtin`、`catalog`、`external` 三级信任。外部扩展�
 
 ## 在 harness 中挂载扩展
 
-`extensions=` 增量加入 MCP 和 Skills，已有 `tools=` 用法保持兼容。需要普通工具时，用 `extension_to_tool()` 转换单个扩展。
+`extensions=` 增量加入 MCP 和 Skills，已有 `tools=` 用法保持兼容。需要普通工具时，用 `extension_to_tool()` 转换单个扩展。下面是 `examples/09_harness_extensions.py` 使用的完整零 key 代码形状：
 
 ```python
-from loom import Budget, ScriptedModel
-from loom.extensions import extension_to_tool
+import asyncio
+import sys
+import tempfile
+from pathlib import Path
+
+from examples.model_config import make_model
+from loom import Budget
+from loom.extensions import MCPClient, SkillLoader, extension_to_tool
 from loom.harness import simple_agent
 
-agent = simple_agent(
-    model=ScriptedModel([{"tool_call": {"name": "fixture_tool", "arguments": {}}}, "done"]),
-    tools=[],
-    extensions=[extension],
-    budget=Budget(steps=8),
-)
+async def main():
+    root = Path("examples")
+    client = await MCPClient([sys.executable, str(root / "mcp_fixture_server.py")]).connect()
+    try:
+        extensions = await client.discover()
+        mcp_tool = extension_to_tool(extensions[0])
+        with tempfile.TemporaryDirectory() as directory:
+            skill_path = Path(directory) / "SKILL.md"
+            skill_path.write_text("---\nname: demo\ndescription: local demo\n---\nbody is disclosed on call\n")
+            skill = SkillLoader().load(skill_path)
+            skill_tool = extension_to_tool(skill)
+            model = make_model([
+                {"tool_call": {"name": mcp_tool.name, "arguments": {"a": 2, "b": 3}}},
+                {"tool_call": {"name": skill_tool.name, "arguments": {}}}, "finished",
+            ])
+            agent = simple_agent(model=model, tools=[], extensions=[*extensions, skill], budget=Budget(steps=8))
+            pending = await agent.run("use the fixture and skill")
+            pending = await agent.resume(pending.pause_token, approve=True)
+            result = await agent.resume(pending.pause_token, approve=True)
+            print(result.output)
+    finally:
+        await client.close()
+
+asyncio.run(main())
 ```
 
 参见 `examples/09_harness_extensions.py`：它用零 key 运行 MCP + Skill，并经历两次审批续跑。旧的 `tools=` 参数仍然有效。

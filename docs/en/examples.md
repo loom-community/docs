@@ -4,18 +4,18 @@ Run from the loom repository root with Python 3.11+ and `uv run`. The shared mod
 
 ## Numbered examples
 
-| Example | Run | What it demonstrates |
-| --- | --- | --- |
-| 01 | `uv run python examples/01_hello_agent.py` | `simple_agent`, a read-only tool, deterministic model, and hard budget. |
-| 02 | `uv run python examples/02_approval_agent.py` | Validated write approval, resume, rejection, and `EXPLORE` denial. |
-| 03 | `uv run python examples/03_research_workflow.py` | Builder plan → parallel search/fetch → join → write → gate retry → human approval → publish; JSON has the same `spec_hash`. |
-| 04 | `uv run python examples/04_deep_agent_task.py` | `deep_agent` planning, filesystem memory, and delegated child agent. |
-| 05 | `uv run python examples/05_mcp_and_skills.py` | MCP discovery, description hash re-approval, `SKILL.md`, and sandboxed script execution; no LLM. |
-| 06 | `uv run python examples/06_studio_roundtrip.py` | AST import, edit, export, subprocess execution, and canonical hash round trip; no LLM. |
-| 07 | `uv run python examples/07_sell_outreach.py` | Thin entry point for the compliant sell outreach application. |
-| 08 | `uv run python examples/08_deep_agent_middleware.py` | Planning, filesystem memory, subagents, approvals, context compaction, and offload evidence. |
-| 09 | `uv run python examples/09_harness_extensions.py` | `extensions=` mounts MCP and Skills, `extension_to_tool` adapts one tool, approvals and journal evidence. |
-| 10 | `uv run python examples/10_agent_paradigms.py` | `react_agent`, `plan_execute_agent`, `reflexion_agent`, and `debate_agent`. |
+| Example | Run | Source | What it demonstrates |
+| --- | --- | --- | --- |
+| 01 | `uv run python examples/01_hello_agent.py` | [01_hello_agent.py](https://github.com/loom-community/loom/blob/main/examples/01_hello_agent.py) | `simple_agent`, a read-only tool, deterministic model, and hard budget. |
+| 02 | `uv run python examples/02_approval_agent.py` | [02_approval_agent.py](https://github.com/loom-community/loom/blob/main/examples/02_approval_agent.py) | Validated write approval, resume, rejection, and `EXPLORE` denial. |
+| 03 | `uv run python examples/03_research_workflow.py` | [03_research_workflow.py](https://github.com/loom-community/loom/blob/main/examples/03_research_workflow.py) | Builder plan → parallel search/fetch → join → write → gate retry → human approval → publish; JSON has the same `spec_hash`. |
+| 04 | `uv run python examples/04_deep_agent_task.py` | [04_deep_agent_task.py](https://github.com/loom-community/loom/blob/main/examples/04_deep_agent_task.py) | `deep_agent` planning, filesystem memory, and delegated child agent. |
+| 05 | `uv run python examples/05_mcp_and_skills.py` | [05_mcp_and_skills.py](https://github.com/loom-community/loom/blob/main/examples/05_mcp_and_skills.py) | MCP discovery, description hash re-approval, `SKILL.md`, and sandboxed script execution; no LLM. |
+| 06 | `uv run python examples/06_studio_roundtrip.py` | [06_studio_roundtrip.py](https://github.com/loom-community/loom/blob/main/examples/06_studio_roundtrip.py) | AST import, edit, export, subprocess execution, and canonical hash round trip; no LLM. |
+| 07 | `uv run python examples/07_sell_outreach.py` | [07_sell_outreach.py](https://github.com/loom-community/loom/blob/main/examples/07_sell_outreach.py) | Thin entry point for the compliant sell outreach application. |
+| 08 | `uv run python examples/08_deep_agent_middleware.py` | [08_deep_agent_middleware.py](https://github.com/loom-community/loom/blob/main/examples/08_deep_agent_middleware.py) | Planning, filesystem memory, subagents, approvals, context compaction, and offload evidence. |
+| 09 | `uv run python examples/09_harness_extensions.py` | [09_harness_extensions.py](https://github.com/loom-community/loom/blob/main/examples/09_harness_extensions.py) | `extensions=` mounts MCP and Skills, `extension_to_tool` adapts one tool, approvals and journal evidence. |
+| 10 | `uv run python examples/10_agent_paradigms.py` | [10_agent_paradigms.py](https://github.com/loom-community/loom/blob/main/examples/10_agent_paradigms.py) | `react_agent`, `plan_execute_agent`, `reflexion_agent`, and `debate_agent`. |
 
 The extension, paradigm, and Studio/workflow features in 04–10 are merged on `main` but are not claimed as released in `loom-runtime 0.0.6`.
 
@@ -27,8 +27,8 @@ The extension, paradigm, and Studio/workflow features in 04–10 are merged on `
 
 | Application | Run | Mechanism |
 | --- | --- | --- |
-| `deep_research_agent/` | `PYTHONPATH=src python examples/deep_research_agent/research.py` | Read-only search/fetch, untrusted web content, checkpoint/resume, journal replay, and deterministic citation fallback. |
-| `medical_assistant/` | `uv run python examples/medical_assistant/medical_assistant.py` | Local knowledge fixture, red-flag safety gate before the model, citations, disclaimer, and journal. |
-| `sell_outreach_agent/` | `uv run python examples/07_sell_outreach.py` or `python -m examples.sell_outreach_agent` | Fixture-first research, evidence/dedupe/score, compliance gate, and human-confirmed draft only. It never sends real messages, uses only public commercial information, never infers private email/phone, checks suppression first, uses fictional fixtures, and never touches a sell production server. |
+| [`deep_research_agent/`](https://github.com/loom-community/loom/tree/main/examples/deep_research_agent) | `PYTHONPATH=src python examples/deep_research_agent/research.py` | Read-only search/fetch, untrusted web content, checkpoint/resume, journal replay, and deterministic citation fallback. |
+| [`medical_assistant/`](https://github.com/loom-community/loom/tree/main/examples/medical_assistant) | `uv run python examples/medical_assistant/medical_assistant.py` | Local knowledge fixture, red-flag safety gate before the model, citations, disclaimer, and journal. |
+| [`sell_outreach_agent/`](https://github.com/loom-community/loom/tree/main/examples/sell_outreach_agent) | `uv run python examples/07_sell_outreach.py` or `python -m examples.sell_outreach_agent` | Fixture-first research, evidence/dedupe/score, compliance gate, and human-confirmed draft only. It never sends real messages, uses only public commercial information, never infers private email/phone, checks suppression first, uses fictional fixtures, and never touches a sell production server. |
 
 For real model mode, set the documented environment variables; never put keys in source, profiles, or logs.

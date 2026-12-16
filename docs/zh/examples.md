@@ -4,18 +4,18 @@
 
 ## 编号示例
 
-| 示例 | 运行命令 | 展示内容 |
-| --- | --- | --- |
-| 01 | `uv run python examples/01_hello_agent.py` | `simple_agent`、只读工具、确定性模型和硬预算。 |
-| 02 | `uv run python examples/02_approval_agent.py` | 已校验写审批、续跑、拒绝和 `EXPLORE` 拒绝。 |
-| 03 | `uv run python examples/03_research_workflow.py` | Builder 的 plan → 并行 search/fetch → join → write → gate 重试 → 人工审批 → publish；JSON 的 `spec_hash` 一致。 |
-| 04 | `uv run python examples/04_deep_agent_task.py` | `deep_agent` 规划、文件系统记忆和子 Agent 委派。 |
-| 05 | `uv run python examples/05_mcp_and_skills.py` | MCP 发现、描述 hash 变化重新审批、`SKILL.md` 和沙箱脚本；不使用 LLM。 |
-| 06 | `uv run python examples/06_studio_roundtrip.py` | AST 导入、编辑、导出、子进程执行和 canonical hash 往返；不使用 LLM。 |
-| 07 | `uv run python examples/07_sell_outreach.py` | sell outreach 完整应用的薄入口。 |
-| 08 | `uv run python examples/08_deep_agent_middleware.py` | 规划、文件记忆、子 Agent、审批、上下文压缩和 offload 证据。 |
-| 09 | `uv run python examples/09_harness_extensions.py` | `extensions=` 挂载 MCP 与 Skills，`extension_to_tool` 转换单工具，以及审批和 journal 证据。 |
-| 10 | `uv run python examples/10_agent_paradigms.py` | `react_agent`、`plan_execute_agent`、`reflexion_agent` 和 `debate_agent`。 |
+| 示例 | 运行命令 | 源码 | 展示内容 |
+| --- | --- | --- | --- |
+| 01 | `uv run python examples/01_hello_agent.py` | [01_hello_agent.py](https://github.com/loom-community/loom/blob/main/examples/01_hello_agent.py) | `simple_agent`、只读工具、确定性模型和硬预算。 |
+| 02 | `uv run python examples/02_approval_agent.py` | [02_approval_agent.py](https://github.com/loom-community/loom/blob/main/examples/02_approval_agent.py) | 已校验写审批、续跑、拒绝和 `EXPLORE` 拒绝。 |
+| 03 | `uv run python examples/03_research_workflow.py` | [03_research_workflow.py](https://github.com/loom-community/loom/blob/main/examples/03_research_workflow.py) | Builder 的 plan → 并行 search/fetch → join → write → gate 重试 → 人工审批 → publish；JSON 的 `spec_hash` 一致。 |
+| 04 | `uv run python examples/04_deep_agent_task.py` | [04_deep_agent_task.py](https://github.com/loom-community/loom/blob/main/examples/04_deep_agent_task.py) | `deep_agent` 规划、文件系统记忆和子 Agent 委派。 |
+| 05 | `uv run python examples/05_mcp_and_skills.py` | [05_mcp_and_skills.py](https://github.com/loom-community/loom/blob/main/examples/05_mcp_and_skills.py) | MCP 发现、描述 hash 变化重新审批、`SKILL.md` 和沙箱脚本；不使用 LLM。 |
+| 06 | `uv run python examples/06_studio_roundtrip.py` | [06_studio_roundtrip.py](https://github.com/loom-community/loom/blob/main/examples/06_studio_roundtrip.py) | AST 导入、编辑、导出、子进程执行和 canonical hash 往返；不使用 LLM。 |
+| 07 | `uv run python examples/07_sell_outreach.py` | [07_sell_outreach.py](https://github.com/loom-community/loom/blob/main/examples/07_sell_outreach.py) | sell outreach 完整应用的薄入口。 |
+| 08 | `uv run python examples/08_deep_agent_middleware.py` | [08_deep_agent_middleware.py](https://github.com/loom-community/loom/blob/main/examples/08_deep_agent_middleware.py) | 规划、文件记忆、子 Agent、审批、上下文压缩和 offload 证据。 |
+| 09 | `uv run python examples/09_harness_extensions.py` | [09_harness_extensions.py](https://github.com/loom-community/loom/blob/main/examples/09_harness_extensions.py) | `extensions=` 挂载 MCP 与 Skills，`extension_to_tool` 转换单工具，以及审批和 journal 证据。 |
+| 10 | `uv run python examples/10_agent_paradigms.py` | [10_agent_paradigms.py](https://github.com/loom-community/loom/blob/main/examples/10_agent_paradigms.py) | `react_agent`、`plan_execute_agent`、`reflexion_agent` 和 `debate_agent`。 |
 
 04–10 的扩展、范式和 Studio/Workflow 功能已合并到 `main`，但不写成已随 `loom-runtime 0.0.6` 发布。
 
@@ -27,8 +27,8 @@
 
 | 应用 | 运行命令 | 关键机制 |
 | --- | --- | --- |
-| `deep_research_agent/` | `PYTHONPATH=src python examples/deep_research_agent/research.py` | 只读搜索/抓取、不可信网页内容、checkpoint/续跑、journal replay 和确定性引用 fallback。 |
-| `medical_assistant/` | `uv run python examples/medical_assistant/medical_assistant.py` | 本地知识 fixture、模型前红旗安全门禁、引用、免责声明和 journal。 |
-| `sell_outreach_agent/` | `uv run python examples/07_sell_outreach.py` 或 `python -m examples.sell_outreach_agent` | fixture 优先研究、证据/去重/评分、合规门禁和人工确认草稿。只生成待确认草稿，永不真实发送；只用公开商业信息，不推断私人邮箱/电话；先查抑制名单；fixture 是虚构演示数据；不碰 sell 生产服务器。 |
+| [`deep_research_agent/`](https://github.com/loom-community/loom/tree/main/examples/deep_research_agent) | `PYTHONPATH=src python examples/deep_research_agent/research.py` | 只读搜索/抓取、不可信网页内容、checkpoint/续跑、journal replay 和确定性引用 fallback。 |
+| [`medical_assistant/`](https://github.com/loom-community/loom/tree/main/examples/medical_assistant) | `uv run python examples/medical_assistant/medical_assistant.py` | 本地知识 fixture、模型前红旗安全门禁、引用、免责声明和 journal。 |
+| [`sell_outreach_agent/`](https://github.com/loom-community/loom/tree/main/examples/sell_outreach_agent) | `uv run python examples/07_sell_outreach.py` 或 `python -m examples.sell_outreach_agent` | fixture 优先研究、证据/去重/评分、合规门禁和人工确认草稿。只生成待确认草稿，永不真实发送；只用公开商业信息，不推断私人邮箱/电话；先查抑制名单；fixture 是虚构演示数据；不碰 sell 生产服务器。 |
 
 真实模型模式请使用上述环境变量；不要把 key 写入源码、配置文件或日志。

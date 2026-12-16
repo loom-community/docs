@@ -4,13 +4,19 @@
 
 ## 状态与安装
 
-当前 GitHub Release 为 `v0.1.1`，提供未签名、未公证的 darwin-arm64 和 linux-x64 二进制：
+当前 GitHub Release 为 `v0.1.1`，已发布 9 个资产：三平台裸二进制、macOS DMG、Windows NSIS setup 可执行文件、Linux DEB 与 tar.gz 安装包、`SHA256SUMS.txt` 和 `release-manifest.json`。所有发布二进制和安装包均未签名、未公证。
 
 - [darwin-arm64](https://github.com/loom-community/loom-code/releases/download/v0.1.1/loom-code-darwin-arm64)
 - [linux-x64](https://github.com/loom-community/loom-code/releases/download/v0.1.1/loom-code-linux-x64)
 - [SHA256SUMS.txt](https://github.com/loom-community/loom-code/releases/download/v0.1.1/SHA256SUMS.txt) 用于校验
+- [Windows x64 裸二进制](https://github.com/loom-community/loom-code/releases/download/v0.1.1/loom-code-windows-x64.exe)
+- [macOS DMG](https://github.com/loom-community/loom-code/releases/download/v0.1.1/loom-code_0.1.1_aarch64.dmg)
+- [Linux DEB](https://github.com/loom-community/loom-code/releases/download/v0.1.1/loom-code_0.1.1_amd64.deb)
+- [Linux tar.gz](https://github.com/loom-community/loom-code/releases/download/v0.1.1/loom-code-0.1.1-linux-x64.tar.gz)
+- [Windows NSIS setup](https://github.com/loom-community/loom-code/releases/download/v0.1.1/loom-code_0.1.1_x64-setup.exe)
+- [release manifest](https://github.com/loom-community/loom-code/releases/download/v0.1.1/release-manifest.json)
 
-DMG、Windows NSIS、Linux DEB + tar.gz 安装包尚未发布；CI 可生成未签名、未公证的构建产物。项目许可证为 Apache-2.0。
+项目许可证为 Apache-2.0。
 
 ## 从源码构建
 

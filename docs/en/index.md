@@ -7,7 +7,7 @@ LOOM is a minimal, extensible agent runtime that weaves agents into deterministi
 ## Tool overview
 
 - [`loom-runtime`](quickstart.md) ([repository](https://github.com/loom-community/loom)) — runtime `0.0.6` is published on PyPI: `pip install loom-runtime==0.0.6`, import `loom`.
-- [`loom-code`](loom-code.md) ([repository](https://github.com/loom-community/loom-code)) — governed Rust coding agent, currently `v0.1.1`; package signing status is documented in its repository.
+- [`loom-code`](loom-code.md) ([repository](https://github.com/loom-community/loom-code)) — governed Rust coding agent, current Release `v0.1.1` with nine assets across three platforms; binaries and installers are released unsigned and unnotarized.
 - [`loom-agent`](loom-agent.md) ([repository](https://github.com/loom-community/loom-agent)) — multi-endpoint personal agent with a LOOM governance kernel; in development, not published to npm or PyPI.
 
 Start with the [loom-runtime Quickstart](quickstart.md). The current `main` branch also contains [MCP and Skills extensions](extensions/mcp-skills.md), [four harness paradigms](harness/paradigms.md), [Studio second-phase controls and workflow recovery](workflow-studio.md), model-configured examples, and the sell outreach application. These changes are merged into `main` but are **not part of the published 0.0.6 package**; use the [source path](quickstart.md#develop-from-main) and the linked tutorials to try them.
