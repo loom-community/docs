@@ -21,7 +21,7 @@ The extension, paradigm, and Studio/workflow features in 04–10 are merged on `
 
 ## RSI
 
-`uv run python examples/rsi_spec_evolution.py` runs the governed scaffold-evolution experiment with deterministic fixtures. RSI remains off by default; calibration did not meet the bar, no candidate was promoted, and the extension cannot change policy, budgets, evaluators, journals, sealed tasks, or promotion gates.
+[`rsi_spec_evolution.py`](https://github.com/loom-community/loom/blob/main/examples/rsi_spec_evolution.py) runs the governed scaffold-evolution experiment with deterministic fixtures. RSI remains off by default; calibration did not meet the bar, no candidate was promoted, and the extension cannot change policy, budgets, evaluators, journals, sealed tasks, or promotion gates.
 
 ## Complete applications
 

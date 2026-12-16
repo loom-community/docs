@@ -21,7 +21,7 @@
 
 ## RSI
 
-`uv run python examples/rsi_spec_evolution.py` 使用确定性 fixture 运行受治理的 scaffold 进化实验。RSI 默认关闭；校准未达标、没有候选晋升，且扩展不能修改 policy、预算、evaluator、journal、sealed 任务或晋升门禁。
+[`rsi_spec_evolution.py`](https://github.com/loom-community/loom/blob/main/examples/rsi_spec_evolution.py) 使用确定性 fixture 运行受治理的 scaffold 进化实验。RSI 默认关闭；校准未达标、没有候选晋升，且扩展不能修改 policy、预算、evaluator、journal、sealed 任务或晋升门禁。
 
 ## 完整应用
 
