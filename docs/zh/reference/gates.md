@@ -17,8 +17,7 @@ LOOM 的保证由验收门执法，不是口号。阶段完成以门禁真跑通
 
 ## 当前状态
 
-- `main` 已合并 harness/扩展、四种可 resume 的范式、Workflow 恢复/join/预算/fork、Studio 二期控件、模型配置示例和三个完整应用。这些内容不写成已随发布的 0.0.6 提供。
-- 已发布的 0.0.6 仍是发布包路径；上述功能请使用 `main` 源码路径。
-- 本次同步使用的 `main` 事实源提交为 `a62367d`，测试套件实测 447 个通过。
+- `loom-runtime 0.0.7` 已发布到 PyPI，包含 harness/扩展、四种可 resume 的范式、Workflow 恢复/join/预算/fork、Studio 二期控件、模型配置示例和三个完整应用。
+- 0.0.7 发布提交为 `d74c386`，测试套件实测 450 个通过。
 - 外部对比报告见运行时仓库的 [`bench/EXTERNAL-RESULTS.md`](https://github.com/loom-community/loom/blob/main/bench/EXTERNAL-RESULTS.md)。
 - 确定性对抗 benchmark 中，LOOM 控制在未审批写执行、重复副作用、预算超限三项为 **0/0/0**，裸 loop 基线为 **3/3/2**。这是控制器模拟，不是模型或框架排名。详见 [`bench/ADVERSARIAL-RESULTS.md`](https://github.com/loom-community/loom/blob/main/bench/ADVERSARIAL-RESULTS.md)。

@@ -1,6 +1,6 @@
 # MCP 与 Skills 扩展
 
-> **发布状态：** 本页记录 loom `main` 已合并的功能；不把它们写成已随已发布的 `loom-runtime 0.0.6` 提供。
+> **发布状态：** 本页功能已随 `loom-runtime 0.0.7` 发布。
 
 ## MCP client 与 server
 

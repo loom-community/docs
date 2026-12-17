@@ -1,13 +1,13 @@
 # Quickstart
 
-Requires Python 3.11 or newer. Choose the published package for released APIs, or use `main` for merged-but-unreleased features.
+Requires Python 3.11 or newer. Use the published package, or develop from `main` for the latest source.
 
 ## Use the published package
 
-`loom-runtime` 0.0.6 is published on PyPI:
+`loom-runtime` 0.0.7 is published on PyPI:
 
 ```bash
-pip install loom-runtime==0.0.6
+pip install loom-runtime==0.0.7
 ```
 
 The import name is `loom`:
@@ -26,7 +26,7 @@ asyncio.run(main())
 
 ## Develop from `main`
 
-This path exposes features merged after 0.0.6; they are not claimed as part of the published package:
+Use this path to develop or test against the latest `main` source:
 
 ```bash
 git clone https://github.com/loom-community/loom.git

@@ -1,6 +1,6 @@
 # Harness 范式预设
 
-> **发布状态：** 四种范式及其 resume 行为已合并到 loom `main`；不把它们写成已随 `loom-runtime 0.0.6` 提供。
+> **发布状态：** 四种范式及其 resume 行为已随 `loom-runtime 0.0.7` 发布。
 
 四种预设共享核心 journal、Policy 门禁和用量账本。与 `simple_agent` 相比，它们增加了明确的控制环语义，因此会增加 journal 事件、模型轮次或预算用量。
 

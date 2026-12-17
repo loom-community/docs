@@ -1,13 +1,13 @@
 # 快速开始
 
-需要 Python 3.11 或更新。已发布 API 请使用发布包；已合并但尚未发布的功能请使用 `main` 源码。
+需要 Python 3.11 或更新。正常使用请装发布包；开发或测试最新源码请使用 `main`。
 
 ## 使用已发布的包
 
-`loom-runtime` 0.0.6 已发布到 PyPI：
+`loom-runtime` 0.0.7 已发布到 PyPI：
 
 ```bash
-pip install loom-runtime==0.0.6
+pip install loom-runtime==0.0.7
 ```
 
 导入名为 `loom`：
@@ -26,7 +26,7 @@ asyncio.run(main())
 
 ## 从 `main` 源码使用
 
-此路径包含 0.0.6 之后已合并的功能；文档不把它们写成已随发布包提供：
+此路径用于基于最新 `main` 源码开发或测试：
 
 ```bash
 git clone https://github.com/loom-community/loom.git

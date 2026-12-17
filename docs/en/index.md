@@ -6,11 +6,11 @@ LOOM is a minimal, extensible agent runtime that weaves agents into deterministi
 
 ## Tool overview
 
-- [`loom-runtime`](quickstart.md) ([repository](https://github.com/loom-community/loom)) — runtime `0.0.6` is published on PyPI: `pip install loom-runtime==0.0.6`, import `loom`.
+- [`loom-runtime`](quickstart.md) ([repository](https://github.com/loom-community/loom)) — runtime `0.0.7` is published on PyPI: `pip install loom-runtime==0.0.7`, import `loom`.
 - [`loom-code`](loom-code.md) ([repository](https://github.com/loom-community/loom-code)) — governed Rust coding agent, current Release `v0.1.1` with nine assets across three platforms; binaries and installers are released unsigned and unnotarized.
 - [`loom-agent`](loom-agent.md) ([repository](https://github.com/loom-community/loom-agent)) — multi-endpoint personal agent with a LOOM governance kernel; in development, not published to npm or PyPI.
 
-Start with the [loom-runtime Quickstart](quickstart.md). The current `main` branch also contains [MCP and Skills extensions](extensions/mcp-skills.md), [four harness paradigms](harness/paradigms.md), [Studio second-phase controls and workflow recovery](workflow-studio.md), model-configured examples, and the sell outreach application. These changes are merged into `main` but are **not part of the published 0.0.6 package**; use the [source path](quickstart.md#develop-from-main) and the linked tutorials to try them.
+Start with the [loom-runtime Quickstart](quickstart.md). The published `0.0.7` package includes [MCP and Skills extensions](extensions/mcp-skills.md), [four harness paradigms](harness/paradigms.md), [Studio second-phase controls and workflow recovery](workflow-studio.md), model-configured examples, and the sell outreach application; use the [source path](quickstart.md#develop-from-main) only for development from `main`.
 
 ## Why it exists
 
@@ -23,3 +23,16 @@ The hard part of production agents is not one model call, but everything around 
 - **Budgeted** — caller-declared hard limits terminate overruns structurally.
 - **Small core, layered growth** — the core stays under 3,000 lines; runtime dependencies are `pydantic>=2.5`, `ddgs>=9.0`, and the official `openai>=1.30` SDK.
 - **One IR, three entrances** — Builder code, the visual canvas, and harness presets produce the same WorkflowSpec.
+
+## Influences and references
+
+LOOM was designed from scratch after studying how excellent open-source agent projects solve the same problems. It borrows ideas, not code; the debts worth naming:
+
+- [pi](https://github.com/badlogic/pi-mono) — the skeleton teacher: a tiny agent core, extension-first design, append-only trajectory logs, and steering/follow-up queues. LOOM keeps the core small for the same reason: a reader should be able to read it, then write their own harness.
+- [deepagents](https://github.com/langchain-ai/deepagents) — the capability checklist teacher: planning, filesystem memory, subagents, and context summarization/offloading as harness middleware. LOOM implements the same checklist as governed middleware instead of an assembler over a larger framework.
+- [LangGraph](https://github.com/langchain-ai/langgraph) — checkpointing and time-travel for workflow state; LOOM pushes further on idempotent recovery (a write intent without an outcome never silently re-runs).
+- [Dify](https://github.com/langgenius/dify) — visual drag-and-drop workflow building; LOOM Studio edits the same WorkflowSpec the code Builder produces, so the canvas is an entrance, not a second runtime.
+- [smolagents](https://github.com/huggingface/smolagents) and the [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) — proof that a small surface can stay capable; both appear in our [external harness benchmark](https://github.com/loom-community/loom/blob/main/bench/EXTERNAL-RESULTS.md).
+- Protocols over reinvention: [MCP](https://modelcontextprotocol.io/) for tools, Agent Skills (`SKILL.md`) for packaged know-how, and the official OpenAI SDK for the model adapter.
+
+Where LOOM differs is the governance layer those projects leave to the application: replayable journals, code-enforced approval gates, and hard budgets as kernel semantics rather than add-ons.
