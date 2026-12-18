@@ -4,10 +4,10 @@
 
 ## 使用已发布的包
 
-`loom-runtime` 0.0.7 已发布到 PyPI：
+`loom-runtime` 0.0.8 已发布到 PyPI：
 
 ```bash
-pip install loom-runtime==0.0.7
+pip install loom-runtime==0.0.8
 ```
 
 导入名为 `loom`：

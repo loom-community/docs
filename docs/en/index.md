@@ -6,11 +6,11 @@ LOOM is a minimal, extensible agent runtime that weaves agents into deterministi
 
 ## Tool overview
 
-- [`loom-runtime`](quickstart.md) ([repository](https://github.com/loom-community/loom)) — runtime `0.0.7` is published on PyPI: `pip install loom-runtime==0.0.7`, import `loom`.
+- [`loom-runtime`](quickstart.md) ([repository](https://github.com/loom-community/loom)) — runtime `0.0.8` is published on PyPI: `pip install loom-runtime==0.0.8`, import `loom`.
 - [`loom-code`](loom-code.md) ([repository](https://github.com/loom-community/loom-code)) — governed Rust coding agent, current Release `v0.1.1` with nine assets across three platforms; binaries and installers are released unsigned and unnotarized.
 - [`loom-agent`](loom-agent.md) ([repository](https://github.com/loom-community/loom-agent)) — multi-endpoint personal agent with a LOOM governance kernel; in development, not published to npm or PyPI.
 
-Start with the [loom-runtime Quickstart](quickstart.md). The published `0.0.7` package includes [MCP and Skills extensions](extensions/mcp-skills.md), [four harness paradigms](harness/paradigms.md), [Studio second-phase controls and workflow recovery](workflow-studio.md), model-configured examples, and the sell outreach application; use the [source path](quickstart.md#develop-from-main) only for development from `main`.
+Start with the [loom-runtime Quickstart](quickstart.md). The published `0.0.8` package includes [MCP and Skills extensions](extensions/mcp-skills.md), [four harness paradigms](harness/paradigms.md), [Studio second-phase controls and workflow recovery](workflow-studio.md), model-configured examples, and the sell outreach application; use the [source path](quickstart.md#develop-from-main) only for development from `main`.
 
 ## Why it exists
 

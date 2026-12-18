@@ -17,7 +17,7 @@ Comparison against mainstream harnesses follows a pre-registered methodology (`b
 
 ## Current status
 
-- `loom-runtime 0.0.7` is published on PyPI and includes harnesses/extensions, four paradigms with resume, Workflow recovery/join/budget/fork, Studio second-phase controls, model-configured examples, and the three applications.
+- `loom-runtime 0.0.8` is published on PyPI and includes harnesses/extensions, four paradigms with resume, Workflow recovery/join/budget/fork, Studio second-phase controls, model-configured examples, and the three applications.
 - At the 0.0.7 release commit (`d74c386`), the suite reports 450 passing tests.
 - The external comparison report is available in the runtime repository at [`bench/EXTERNAL-RESULTS.md`](https://github.com/loom-community/loom/blob/main/bench/EXTERNAL-RESULTS.md).
 - The deterministic adversarial benchmark reports LOOM controls at **0/0/0** for unapproved writes, duplicate side effects, and budget overruns, versus **3/3/2** for a bare loop baseline. It is a controller simulation, not a model or framework ranking. See [`bench/ADVERSARIAL-RESULTS.md`](https://github.com/loom-community/loom/blob/main/bench/ADVERSARIAL-RESULTS.md).
