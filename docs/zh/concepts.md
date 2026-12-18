@@ -16,7 +16,7 @@
 
 ## Budget
 
-预算是调用方声明的硬上限——步数、工具调用、token、费用、墙钟、单工具上限。token/费用在模型调用前预检、调用后结算；并行子预算向父账本预留，不能突破父预算。超限返回结构化 `budget_exceeded`（含已用量），加大预算即可续跑。
+预算是调用方声明的硬上限——步数、工具调用、token、费用、墙钟、单工具上限。工具也可通过 `@tool(max_calls=N)` 声明自身上限；实际生效的单工具上限取 `Budget.per_tool` 与 `max_calls` 中更严者，由核心循环强制，超限以结构化 `tool_calls_exceeded` 停止。token/费用在模型调用前预检、调用后结算；并行子预算向父账本预留，不能突破父预算。超限返回结构化 `budget_exceeded`（含已用量），加大预算即可续跑。
 
 ## Journal、Checkpoint、Replay
 

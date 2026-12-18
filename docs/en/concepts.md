@@ -16,7 +16,7 @@ Every tool call passes a code-enforced Policy gate returning **Allow**, **Deny**
 
 ## Budget
 
-Budgets are hard limits declared by the caller — steps, tool calls, tokens, cost, wall time, per-tool caps. Token/cost are pre-checked before a model call and settled after; parallel sub-budgets reserve against the parent ledger and cannot exceed it. Overruns return a structured `budget_exceeded` with usage so far, and the run can resume with a larger budget.
+Budgets are hard limits declared by the caller — steps, tool calls, tokens, cost, wall time, per-tool caps. A tool may also declare its own cap with `@tool(max_calls=N)`; the effective per-tool limit is the tighter of `Budget.per_tool` and `max_calls`, enforced by the core loop with a structured `tool_calls_exceeded` stop. Token/cost are pre-checked before a model call and settled after; parallel sub-budgets reserve against the parent ledger and cannot exceed it. Overruns return a structured `budget_exceeded` with usage so far, and the run can resume with a larger budget.
 
 ## Journal, checkpoint, replay
 
