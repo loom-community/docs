@@ -1,6 +1,6 @@
 # MCP 与 Skills 扩展
 
-> **发布状态：** 本页功能已随 `loom-runtime 0.0.7` 发布。
+> **发布状态：** 本页功能已随 `loom-runtime 0.0.8` 发布。
 
 ## MCP client 与 server
 

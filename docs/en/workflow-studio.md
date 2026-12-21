@@ -1,6 +1,6 @@
 # Workflow engine and Studio
 
-> **Release status:** The recovery, join, budget, fork, and Studio second-phase capabilities described here are included in the published `loom-runtime 0.0.7`.
+> **Release status:** The recovery, join, budget, fork, and Studio second-phase capabilities described here are included in the published `loom-runtime 0.0.8`.
 
 ## Workflow engine
 

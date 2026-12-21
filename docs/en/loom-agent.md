@@ -8,9 +8,24 @@ The project is licensed under **GPL-3.0-only**.
 
 ## Status
 
-`loom-agent` is in development and has not been published to npm or PyPI. No release is claimed.
+The connector layer is in development. `loom-agent` has not been published to npm or PyPI.
 
 The P2 runtime boundary is enforced and covered by deterministic evidence: runtime source classification and quarantine of external material, tool pricing from the registered tool class, memory-id mapping into the kernel ledger, standing grants bound to tool, scope, target, conversation, and parameter hash, and journal verification and replay that detect tampering. The evidence is 67 P2/Sentinel tests, 106 kernel regression tests, and a reproducible journal replay command documented in the repository's `docs/p2-injection-report.md`. This does not claim that an unreleased product is enforced end to end.
+
+## Connector matrix
+
+All four connectors are **off by default** and read-only. Enable only the sources you need for a digest run.
+
+| Connector | Reads | How to enable | Sending | Verification |
+| --- | --- | --- | --- | --- |
+| Feishu | Calendar and tasks | Set `LOOM_FEISHU_CLI` to the `lark-cli` executable path | Draft-only plan | Fake CLI |
+| DingTalk | Calendar and tasks | Set `LOOM_DINGTALK_CLI` to the `dws` executable path | Draft-only plan | Fake CLI |
+| IMAP | Mailbox search | Set `LOOM_IMAP_HOST`, `LOOM_IMAP_USER` and `LOOM_IMAP_PASSWORD_REF` | Draft-only plan | Fake IMAP |
+| ICS | Local calendar files with limited `RRULE` support | Enable `ics` in `config.toml` and specify local paths under the data directory | None | Local fixtures |
+
+`LOOM_IMAP_PASSWORD_REF` names the environment variable that holds the mailbox credential. Keep the credential itself out of the configuration and journal.
+
+The kernel quarantines external material and records its source citations in the journal. It never adds this material to long-term memory automatically. Drafts do not send messages. Real tenants, live mailboxes and external delivery remain unverified.
 
 ## Quickstart
 

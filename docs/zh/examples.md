@@ -17,7 +17,7 @@
 | 09 | `uv run python examples/09_harness_extensions.py` | [09_harness_extensions.py](https://github.com/loom-community/loom/blob/main/examples/09_harness_extensions.py) | `extensions=` 挂载 MCP 与 Skills，`extension_to_tool` 转换单工具，以及审批和 journal 证据。 |
 | 10 | `uv run python examples/10_agent_paradigms.py` | [10_agent_paradigms.py](https://github.com/loom-community/loom/blob/main/examples/10_agent_paradigms.py) | `react_agent`、`plan_execute_agent`、`reflexion_agent` 和 `debate_agent`。 |
 
-04–10 的扩展、范式和 Studio/Workflow 功能已随 `loom-runtime 0.0.7` 发布。
+04–10 的扩展、范式和 Studio/Workflow 功能已随 `loom-runtime 0.0.8` 发布。
 
 ## RSI
 

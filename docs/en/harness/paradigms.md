@@ -1,6 +1,6 @@
 # Harness paradigms
 
-> **Release status:** These paradigms and their resume behavior are included in the published `loom-runtime 0.0.7`.
+> **Release status:** These paradigms and their resume behavior are included in the published `loom-runtime 0.0.8`.
 
 All four presets share the core journal, Policy gate, and usage ledger. Compared with `simple_agent`, they add explicit control-loop semantics and therefore more journal events, model turns, or budget usage.
 

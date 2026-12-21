@@ -1,6 +1,6 @@
 # Workflow 引擎与 Studio
 
-> **发布状态：** 本页描述的恢复、join、预算、fork 和 Studio 二期能力已随 `loom-runtime 0.0.7` 发布。
+> **发布状态：** 本页描述的恢复、join、预算、fork 和 Studio 二期能力已随 `loom-runtime 0.0.8` 发布。
 
 ## Workflow 引擎
 

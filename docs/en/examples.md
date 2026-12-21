@@ -17,7 +17,7 @@ Run from the loom repository root with Python 3.11+ and `uv run`. The shared mod
 | 09 | `uv run python examples/09_harness_extensions.py` | [09_harness_extensions.py](https://github.com/loom-community/loom/blob/main/examples/09_harness_extensions.py) | `extensions=` mounts MCP and Skills, `extension_to_tool` adapts one tool, approvals and journal evidence. |
 | 10 | `uv run python examples/10_agent_paradigms.py` | [10_agent_paradigms.py](https://github.com/loom-community/loom/blob/main/examples/10_agent_paradigms.py) | `react_agent`, `plan_execute_agent`, `reflexion_agent`, and `debate_agent`. |
 
-The extension, paradigm, and Studio/workflow features in 04–10 are included in the published `loom-runtime 0.0.7`.
+The extension, paradigm, and Studio/workflow features in 04–10 are included in the published `loom-runtime 0.0.8`.
 
 ## RSI
 

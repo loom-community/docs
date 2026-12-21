@@ -1,6 +1,6 @@
 # MCP and Skills extensions
 
-> **Release status:** The features on this page are included in the published `loom-runtime 0.0.7`.
+> **Release status:** The features on this page are included in the published `loom-runtime 0.0.8`.
 
 ## MCP client and server
 
