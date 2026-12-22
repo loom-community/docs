@@ -4,10 +4,10 @@ Requires Python 3.11 or newer. Use the published package, or develop from `main`
 
 ## Use the published package
 
-`loom-runtime` 0.0.9 is published on PyPI:
+`loom-runtime` 0.0.10 is published on PyPI:
 
 ```bash
-pip install loom-runtime==0.0.9
+pip install loom-runtime==0.0.10
 ```
 
 The import name is `loom`:
