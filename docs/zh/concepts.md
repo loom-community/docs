@@ -31,3 +31,14 @@ Builder API、可视化 Studio 画布、harness 预设产出同一份 spec，代
 ## Harness 预设与扩展
 
 四种内置范式（`react_agent`、`plan_execute_agent`、`reflexion_agent`、`debate_agent`）见 [Harness 范式预设](harness/paradigms.md)。更大的预设（`simple_agent`、`deep_agent`、`coding_agent`、`research_agent`）是 middleware 之上的组装配方——规划、文件系统工作记忆、受约束的子 agent 委派和上下文卸载——不是独立运行时。[MCP 与 Skills](extensions/mcp-skills.md) 按 `builtin`、`catalog`、`external` 三级信任加载；外部工具默认需审批、描述/内容 hash 锁定，输出标记不可信。
+
+## 中间件消融结论与使用建议
+
+五轮消融实验（6 配置 × 4 任务 × 3 轮，真实模型；loom 仓库
+`bench/ABLATION-RESULTS.md`）结论：filesystem 是跨会话记忆的决定性一层
+（3/3 vs 0/3）；coding 预设（planning+沙箱工具）对改文件任务决定性；
+planning 在短任务上无可测收益；summarization 对长文档找针无帮助（只省
+token）。建议：需要跨会话记忆才开 filesystem；短任务默认关
+planning/summarization，长历史且 token 成本主导时再开 summarization。
+计费预扣/退款、error_code 映射、KeyPool 等业务中间件放应用层经
+`middleware=` 挂载，harness 预设刻意不包含。

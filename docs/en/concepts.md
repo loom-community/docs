@@ -31,3 +31,17 @@ The Builder API, the visual Studio canvas, and harness presets all produce this 
 ## Harness presets and extensions
 
 The four built-in paradigms (`react_agent`, `plan_execute_agent`, `reflexion_agent`, `debate_agent`) are documented in [Harness paradigms](harness/paradigms.md). The broader presets (`simple_agent`, `deep_agent`, `coding_agent`, `research_agent`) are assembly recipes over middleware — planning, filesystem working memory, constrained subagent delegation, and context offloading — not separate runtimes. [MCP and Skills](extensions/mcp-skills.md) load under `builtin`, `catalog`, and `external` trust; external tools default to approval-required, hash-pinned descriptions/content, and untrusted-output marking.
+
+## Middleware ablation guidance
+
+A five-round ablation (6 configs x 4 tasks x 3 reps, real model;
+`bench/ABLATION-RESULTS.md` in the loom repo) found: filesystem memory is
+the decisive layer for cross-session recall (3/3 vs 0/3); the coding preset
+(planning + sandbox tools) is decisive for file-editing tasks; planning
+showed no measurable benefit on short tasks and summarization did not help
+long-document needle tasks (it saves tokens). Guidance: enable filesystem
+when cross-session memory is needed; leave planning/summarization off by
+default for short tasks, enable summarization only for long histories where
+token cost dominates. Business middleware (billing pre-charge/refund,
+error_code mapping, key pools) belongs in the application layer mounted via
+`middleware=`; the harness presets intentionally do not include it.
