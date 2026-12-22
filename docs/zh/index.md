@@ -6,11 +6,11 @@ LOOM 是一个极简、可扩展的 Agent 运行时，把 Agent 编织进确定�
 
 ## 工具总览
 
-- [`loom-runtime`](quickstart.md)（[仓库](https://github.com/loom-community/loom)）—— `0.0.8` 已发布到 PyPI：`pip install loom-runtime==0.0.8`，导入名为 `loom`。
+- [`loom-runtime`](quickstart.md)（[仓库](https://github.com/loom-community/loom)）—— `0.0.9` 已发布到 PyPI：`pip install loom-runtime==0.0.9`，导入名为 `loom`。
 - [`loom-code`](loom-code.md)（[仓库](https://github.com/loom-community/loom-code)）——治理型 Rust coding agent，当前 Release `v0.1.1` 已发布三平台共 9 个资产；二进制和安装包均已发布但未签名、未公证。
 - [`loom-agent`](loom-agent.md)（[仓库](https://github.com/loom-community/loom-agent)）——带 LOOM 治理内核的多端 personal agent；开发中，尚未发布到 npm 或 PyPI。
 
-从 [loom-runtime 快速开始](quickstart.md)入手。已发布的 `0.0.8` 包包含 [MCP 与 Skills 扩展](extensions/mcp-skills.md)、[四种 harness 范式](harness/paradigms.md)、[Studio 二期控件与 Workflow 恢复](workflow-studio.md)、真实模型配置示例和 sell outreach 应用；[源码路径](quickstart.md)仅用于从 `main` 开发。
+从 [loom-runtime 快速开始](quickstart.md)入手。已发布的 `0.0.9` 包包含 [MCP 与 Skills 扩展](extensions/mcp-skills.md)、[四种 harness 范式](harness/paradigms.md)、[Studio 二期控件与 Workflow 恢复](workflow-studio.md)、真实模型配置示例和 sell outreach 应用；[源码路径](quickstart.md)仅用于从 `main` 开发。
 
 ## 为什么做它
 
