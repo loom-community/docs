@@ -32,6 +32,61 @@ Builder API、可视化 Studio 画布、harness 预设产出同一份 spec，代
 
 四种内置范式（`react_agent`、`plan_execute_agent`、`reflexion_agent`、`debate_agent`）见 [Harness 范式预设](harness/paradigms.md)。更大的预设（`simple_agent`、`deep_agent`、`coding_agent`、`research_agent`）是 middleware 之上的组装配方——规划、文件系统工作记忆、受约束的子 agent 委派和上下文卸载——不是独立运行时。[MCP 与 Skills](extensions/mcp-skills.md) 按 `builtin`、`catalog`、`external` 三级信任加载；外部工具默认需审批、描述/内容 hash 锁定，输出标记不可信。
 
+## 运行时流式与 context 注入
+
+`Agent.run_stream(prompt)` 会在 loop 执行过程中实时产出运行事件。文本片段、工具参数和工具完成事件先到达，最后一项是正常运行结果。
+
+```python
+from loom import ScriptedModel
+from loom.harness import simple_agent
+
+agent = simple_agent(model=ScriptedModel(["hello"]))
+
+async for event in agent.run_stream("说你好"):
+    if hasattr(event, "level"):
+        print(event.level, event.kind, event.data)
+    else:
+        print("result:", event.output)
+```
+
+HTTP API 可以把这些事件映射为 server-sent events。以下是应用层映射建议，不是运行时内置 HTTP 服务。载荷中保留事件类型和序号，只序列化允许对外暴露的数据。
+
+```text
+message.text      -> SSE event: text
+tool.args         -> SSE event: tool_args
+tool.completed    -> SSE event: tool_completed
+final result      -> SSE event: done
+```
+
+核心还提供 `to_ag_ui()` 和 `events_to_ag_ui()`，供需要 AG-UI 事件词汇的消费者使用。建议在一个明确边界统一映射，避免各适配器各自发明不兼容的事件名。
+
+声明 `context` 参数的工具会收到当前 `RunContext`。该参数不会出现在模型可见的工具 schema 中，而由 loop 注入，因此模型不能伪造。它适合传入按用户隔离的数据、请求级依赖、artifact，以及时钟或 ID 工厂。
+
+```python
+from loom import ScriptedModel, tool
+from loom.core import RunContext
+from loom.harness import simple_agent
+
+@tool(side_effect="read")
+async def read_user(query: str, context) -> str:
+    """读取当前用户的数据。"""
+    return context.deps["user_id"] + ":" + query
+
+agent = simple_agent(
+    model=ScriptedModel(["done"]),
+    tools=[read_user],
+    context=RunContext(deps={"user_id": "user-123"}),
+)
+```
+
+四个 harness 预设都接受 `context=` 和 `journal=`。`CoreJournal(sink=callback)` 会在每次追加 journal 事件时调用回调，方便应用把事件持久化到自己的存储。这个回调是持久化钩子，不会把 journal 变成网络服务。
+
+OpenAI 兼容适配器默认流式产出 token 片段，并把工具调用历史保存在带 provider call ID 的请求消息中。它不依赖共享可变会话状态，因此并发请求可以复用同一个 model 实例，而不会串入其他请求的工具历史。
+
+!!! warning "两个 `simple_agent` 同名入口"
+
+    `loom.simple_agent` 是不带 harness middleware 或扩展的核心工厂，会发出 deprecation warning。`loom.harness.simple_agent` 才是文档化 harness 路径的预设入口。使用预设时请明确导入 harness 名称。
+
 ## 中间件消融结论与使用建议
 
 五轮消融实验（6 配置 × 4 任务 × 3 轮，真实模型；loom 仓库

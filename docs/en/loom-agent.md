@@ -27,6 +27,8 @@ All four connectors are **off by default** and read-only. Enable only the source
 
 The kernel quarantines external material and records its source citations in the journal. It never adds this material to long-term memory automatically. Drafts do not send messages. Real tenants, live mailboxes and external delivery remain unverified.
 
+The package declares `loom-runtime>=0.0.9`. Real-model digest verification has not been performed because this environment has no model endpoint or key. The only verified model path is the deterministic `ScriptedModel` path.
+
 ## Quickstart
 
 Requires Python 3.12+ and `uv`.

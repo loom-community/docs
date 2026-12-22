@@ -32,6 +32,61 @@ The Builder API, the visual Studio canvas, and harness presets all produce this 
 
 The four built-in paradigms (`react_agent`, `plan_execute_agent`, `reflexion_agent`, `debate_agent`) are documented in [Harness paradigms](harness/paradigms.md). The broader presets (`simple_agent`, `deep_agent`, `coding_agent`, `research_agent`) are assembly recipes over middleware — planning, filesystem working memory, constrained subagent delegation, and context offloading — not separate runtimes. [MCP and Skills](extensions/mcp-skills.md) load under `builtin`, `catalog`, and `external` trust; external tools default to approval-required, hash-pinned descriptions/content, and untrusted-output marking.
 
+## Runtime streaming and context injection
+
+`Agent.run_stream(prompt)` yields live run events as the loop executes. Text chunks, tool argument events, and tool completion events arrive before the final result. The final item is the normal run result.
+
+```python
+from loom import ScriptedModel
+from loom.harness import simple_agent
+
+agent = simple_agent(model=ScriptedModel(["hello"]))
+
+async for event in agent.run_stream("Say hello"):
+    if hasattr(event, "level"):
+        print(event.level, event.kind, event.data)
+    else:
+        print("result:", event.output)
+```
+
+For an HTTP API, these events can be mapped to server-sent events. This is an application-layer mapping suggestion, not a built-in HTTP server in the runtime. Keep the event type and sequence in the payload, and serialize only data that is safe to expose.
+
+```text
+message.text      -> SSE event: text
+tool.args         -> SSE event: tool_args
+tool.completed    -> SSE event: tool_completed
+final result      -> SSE event: done
+```
+
+The core also provides `to_ag_ui()` and `events_to_ag_ui()` for consumers that need the AG-UI event vocabulary. Use one explicit mapping boundary rather than inventing incompatible event names in each adapter.
+
+Tools that declare a `context` parameter receive the current `RunContext`. The parameter is removed from the model-visible tool schema and injected by the loop, so the model cannot forge it. This is useful for per-user data, request-scoped dependencies, artifacts, and clock or ID factories.
+
+```python
+from loom import ScriptedModel, tool
+from loom.core import RunContext
+from loom.harness import simple_agent
+
+@tool(side_effect="read")
+async def read_user(query: str, context) -> str:
+    """Read data for the current user."""
+    return context.deps["user_id"] + ":" + query
+
+agent = simple_agent(
+    model=ScriptedModel(["done"]),
+    tools=[read_user],
+    context=RunContext(deps={"user_id": "user-123"}),
+)
+```
+
+All four harness presets accept `context=` and `journal=`. A `CoreJournal(sink=callback)` calls the callback for every appended journal event, which lets the application persist events to its own store. The callback is a persistence hook. It does not turn the journal into a network service.
+
+The OpenAI-compatible adapter streams token chunks by default and keeps tool-call history in request messages with provider call IDs. It does not rely on shared mutable conversation state, so concurrent requests can use one model instance without leaking another request's tool history.
+
+!!! warning "Two `simple_agent` names"
+
+    `loom.simple_agent` is the core factory without harness middleware or extensions and emits a deprecation warning. `loom.harness.simple_agent` is the preset entry point for the documented harness path. Import the harness name explicitly when using presets.
+
 ## Middleware ablation guidance
 
 A five-round ablation (6 configs x 4 tasks x 3 reps, real model;
