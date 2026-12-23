@@ -4,7 +4,7 @@ Requires Python 3.11 or newer. Use the published package, or develop from `main`
 
 ## Use the published package
 
-`loom-runtime` 0.0.10 is published on PyPI:
+`loom-runtime` 0.0.10 is published on PyPI. The package is licensed under Apache-2.0:
 
 ```bash
 pip install loom-runtime==0.0.10
@@ -14,7 +14,8 @@ The import name is `loom`:
 
 ```python
 import asyncio
-from loom import Budget, ScriptedModel, simple_agent
+from loom import Budget, ScriptedModel
+from loom.harness import simple_agent
 
 async def main():
     agent = simple_agent(model=ScriptedModel(["hello"]), tools=[], budget=Budget(tokens=20_000, steps=10))

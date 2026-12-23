@@ -4,6 +4,7 @@ site_url: https://loom-community.github.io/docs/
 repo_url: https://github.com/loom-community
 repo_name: loom-community
 docs_dir: docs
+exclude_docs: "plans/**"
 theme:
   name: material
   language: en

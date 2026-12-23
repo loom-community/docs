@@ -21,7 +21,7 @@ registry 使用 `builtin`、`catalog`、`external` 三级信任。外部扩展�
 
 ## 在 harness 中挂载扩展
 
-`extensions=` 增量加入 MCP 和 Skills，已有 `tools=` 用法保持兼容。需要普通工具时，用 `extension_to_tool()` 转换单个扩展。下面是 `examples/09_harness_extensions.py` 使用的完整零 key 代码形状：
+`extensions=` 增量加入 MCP 和 Skills，已有 `tools=` 用法保持兼容。需要普通工具时，用 `extension_to_tool()` 转换单个扩展。下面是改编自 `examples/09_harness_extensions.py` 的代码形状；模型来自共享的 `make_model` 契约，未配置 key 时选择确定性的 `ScriptedModel`：
 
 ```python
 import asyncio
@@ -60,4 +60,4 @@ async def main():
 asyncio.run(main())
 ```
 
-参见 `examples/09_harness_extensions.py`：它用零 key 运行 MCP + Skill，并经历两次审批续跑。旧的 `tools=` 参数仍然有效。
+参见 `examples/09_harness_extensions.py`：它运行 MCP + Skill 并经历两次审批续跑，默认零 key，配置了 key 时使用真实模型。旧的 `tools=` 参数仍然有效。

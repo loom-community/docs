@@ -8,7 +8,7 @@
 
 核心 loop 是 async 状态机，带类型化事件流。工具显式声明契约——副作用（`read` / `write` / `external`）、幂等、重放安全、是否需审批、并发安全、超时、调用上限。只读工具可并行，写工具形成屏障。steering 与 follow-up 队列让调用方能在 turn 之间改道。
 
-非确定性只能经 `RunContext` 注入：时钟、ID、随机、模型、工具 I/O。这是可重放的前提。
+非确定性只能经注入缝隙进入：`RunContext` 承载时钟、ID 工厂、依赖和 artifacts，模型与工具 I/O 注入到循环中。这是可重放的前提。
 
 ## Policy 与审批
 
@@ -24,7 +24,7 @@ journal 是 append-only：工具执行前记 intent、执行后记 outcome。int
 
 ## WorkflowSpec IR
 
-工作流是数据：带版本、hash 寻址的 spec，十种节点（`rule`、`skill`、`llm`、`agent`、`gate`、`human`、`branch`、`parallel`、`loop`、`subworkflow`）、带 reducer 的类型化状态、白名单条件表达式语言、17 条静态校验。`parallel` 是汇聚标记——拓扑表达扇出；多入边默认 OR，AND 汇聚必须显式。布局（画布坐标）是独立文档，永不影响 `spec_hash`。
+工作流是数据：带版本、hash 寻址的 spec，十种节点（`rule`、`skill`、`llm`、`agent`、`gate`、`human`、`branch`、`parallel`、`loop`、`subworkflow`）、带 reducer 的类型化状态、白名单条件表达式语言，以及静态校验（报告 28 个不同的结构化 error code，另有 warning 级）。`parallel` 是汇聚标记——拓扑表达扇出；多入边默认 OR，AND 汇聚必须显式。布局（画布坐标）是独立文档，永不影响 `spec_hash`。
 
 Builder API、可视化 Studio 画布、harness 预设产出同一份 spec，代码导出往返 hash 不变。Studio 是 WorkflowSpec 的可视化编辑与调试器，可通过 AST 导入 Python Agent 代码、编辑编排并导出可运行脚本。可选的 [RSI extension](../extensions/rsi.md) 是受治理的 scaffold 进化实验，默认关闭，不能修改 Core policy、预算、evaluator、journal、sealed 任务或晋升门禁。
 
@@ -95,5 +95,5 @@ OpenAI 兼容适配器默认流式产出 token 片段，并把工具调用历史
 planning 在短任务上无可测收益；summarization 对长文档找针无帮助（只省
 token）。建议：需要跨会话记忆才开 filesystem；短任务默认关
 planning/summarization，长历史且 token 成本主导时再开 summarization。
-计费预扣/退款、error_code 映射、KeyPool 等业务中间件放应用层经
-`middleware=` 挂载，harness 预设刻意不包含。
+计费预扣/退款、error_code 映射等业务中间件放应用层经 `middleware=`
+挂载；`loom.middleware` 也提供 KeyPool 与 tracing，但 harness 预设刻意都不装配。

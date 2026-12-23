@@ -4,7 +4,7 @@
 
 ## 使用已发布的包
 
-`loom-runtime` 0.0.10 已发布到 PyPI：
+`loom-runtime` 0.0.10 已发布到 PyPI，许可证为 Apache-2.0：
 
 ```bash
 pip install loom-runtime==0.0.10
@@ -14,7 +14,8 @@ pip install loom-runtime==0.0.10
 
 ```python
 import asyncio
-from loom import Budget, ScriptedModel, simple_agent
+from loom import Budget, ScriptedModel
+from loom.harness import simple_agent
 
 async def main():
     agent = simple_agent(model=ScriptedModel(["hello"]), tools=[], budget=Budget(tokens=20_000, steps=10))

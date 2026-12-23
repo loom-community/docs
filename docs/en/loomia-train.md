@@ -7,7 +7,7 @@
 This repository covers data download, pretraining, supervised fine-tuning, parameter-efficient fine-tuning, and trained-weight workflows.
 
 - **Training 01 pretraining** is implemented. It includes tiny data, a hand-written training loop, random batches, label shifting, cross-entropy, AdamW, gradient clipping, and a base-weight output path.
-- **Training 02 SFT** is in progress: full-parameter question-answer fine-tuning with answer-only loss masking.
+- **Training 02 SFT** is implemented: full-parameter question-answer fine-tuning with answer-only loss masking, a tiny example, and tests.
 - **Training 03 LoRA** is in progress: a rank-4 attention Q/V adapter.
 - **Training 04 Adapter and Prefix-Tuning** is in progress: the two additional parameterized routes and comparison table.
 
@@ -21,6 +21,7 @@ cd loomia-train
 pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install -e . --no-deps
 PYTHONPATH=src python examples/01_pretrain.py
+PYTHONPATH=src python examples/02_sft.py
 ```
 
 The tiny sample runs without downloading external data. The repository also provides a download helper for selected learning data:
