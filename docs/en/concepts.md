@@ -8,7 +8,7 @@ Warp threads are deterministic workflow structure; the weft is an agent run pass
 
 The core loop is an async state machine with a typed event stream. Tools declare their contract explicitly — side effect (`read` / `write` / `external`), idempotency, replay safety, approval requirement, concurrency safety, timeout, call limits. Read-only tools may run in parallel; write tools act as barriers. Steering and follow-up queues let callers redirect a run between turns.
 
-Non-determinism enters only through `RunContext`: clock, ID factory, random, model, tool I/O. That is what makes replay possible.
+Non-determinism enters only through injected seams: `RunContext` carries the clock, ID factory, dependencies, and artifacts, while the model and tool I/O are injected into the loop. That is what makes replay possible.
 
 ## Policy and approval
 
@@ -24,7 +24,7 @@ The journal is append-only and records tool intent before execution and outcome 
 
 ## WorkflowSpec IR
 
-Workflows are data: a versioned, hash-addressed spec with ten node types (`rule`, `skill`, `llm`, `agent`, `gate`, `human`, `branch`, `parallel`, `loop`, `subworkflow`), typed state with reducers, a whitelisted condition-expression language, and 17 static validation rules. `parallel` is a join marker — topology expresses fan-out; multiple incoming edges default to OR, AND joins are explicit. Layout (canvas coordinates) is a separate document and never affects `spec_hash`.
+Workflows are data: a versioned, hash-addressed spec with ten node types (`rule`, `skill`, `llm`, `agent`, `gate`, `human`, `branch`, `parallel`, `loop`, `subworkflow`), typed state with reducers, a whitelisted condition-expression language, and static validation that reports 28 distinct structured error codes plus a warning level. `parallel` is a join marker — topology expresses fan-out; multiple incoming edges default to OR, AND joins are explicit. Layout (canvas coordinates) is a separate document and never affects `spec_hash`.
 
 The Builder API, the visual Studio canvas, and harness presets all produce this same spec, and code export round-trips back to the identical hash. Studio is the visual editor and debugger for WorkflowSpec. It can import Python agent code through AST, edit orchestration, and export a runnable script. The optional [RSI extension](../extensions/rsi.md) is a governed scaffold-evolution experiment. It is off by default and cannot alter Core policy, budgets, evaluators, journals, sealed tasks, or promotion gates.
 
@@ -98,5 +98,6 @@ long-document needle tasks (it saves tokens). Guidance: enable filesystem
 when cross-session memory is needed; leave planning/summarization off by
 default for short tasks, enable summarization only for long histories where
 token cost dominates. Business middleware (billing pre-charge/refund,
-error_code mapping, key pools) belongs in the application layer mounted via
-`middleware=`; the harness presets intentionally do not include it.
+error_code mapping) belongs in the application layer mounted via
+`middleware=`. `loom.middleware` also ships key pool and tracing
+middleware, but the harness presets intentionally mount none of these.

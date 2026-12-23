@@ -50,15 +50,26 @@ The credential comes from the named environment variable. Keep keys out of profi
 target/release/loom-code --version
 target/release/loom-code -p 'Which tests cover the journal?'
 target/release/loom-code --continue -p 'Explain the first one.'
-target/release/loom-code --fork -p 'Try a different approach.'
+target/release/loom-code --fork "$SESSION_ID" -p 'Try a different approach.'
 target/release/loom-code --audit "$JOURNAL_FILE"
 ```
 
-The TUI accepts Enter to submit, Ctrl+J or Alt+Enter for a newline, Up/Down for history, PgUp/PgDn to scroll, and Esc or Ctrl+C to exit. Headless output includes `session_id`, `stop_reason`, `answer`, and `detail`.
+The TUI accepts Enter to submit, Ctrl+J or Alt+Enter for a newline, Up/Down for history, PgUp/PgDn to scroll, and Esc or Ctrl+C to exit. Headless output includes `session_id`, `stop_reason`, `answer`, and `detail`. `--fork` takes a `SESSION[@SEQ]` value, where `SESSION` is a session id from that output and `@SEQ` optionally forks at an earlier journal event.
+
+## Skills, MCP, and the read-only Studio view
+
+```bash
+target/release/loom-code --list-skills
+target/release/loom-code --skill research -p 'Summarize the repository.'
+target/release/loom-code --mcp-config mcp.json -p 'Inspect the failing test.'
+target/release/loom-code --studio --studio-token "$LOOM_STUDIO_TOKEN" --studio-port 0
+```
+
+Skills are explicit instructions, not permissions: they cannot bypass approval or request secret-file access. Every non-read MCP effect requires approval, and unknown effects are approval-gated by default. Studio binds to localhost, requires a bearer token, and is read-only.
 
 ## Approval, budget, journal, and undo
 
-The default permission mode asks in the TUI. Headless mode rejects writes unless a trusted invocation explicitly sets `--approval once` or `--approval standing`. `--permission-mode acceptEdits` allows file edits but not commands or commits. `plan` rejects writes and records a denied intent. `autonomous` refuses writes because sandbox isolation is not implemented. Approval is bound to the exact tool and canonical argument hash.
+The default permission mode asks in the TUI. Headless mode rejects writes unless a trusted invocation explicitly sets `--approval once` or `--approval standing`. `--permission-mode acceptEdits` allows file edits but not commands or commits. `plan` rejects writes and records a denied intent. `autonomous` approves file edits only inside an independent, validated Git linked worktree and denies them everywhere else. Approval is bound to the exact tool and canonical argument hash.
 
 Budgets are checked before each tool. Steps, tokens, wall time, cost, and per-tool limits can be configured. Once usage reaches 100%, no further tools execute, with best-effort limits for in-flight work.
 

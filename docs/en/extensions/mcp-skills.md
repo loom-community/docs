@@ -21,7 +21,7 @@ The registry uses `builtin`, `catalog`, and `external` trust levels. External ex
 
 ## Mount extensions in a harness
 
-`extensions=` adds MCP and Skills while existing `tools=` remains compatible. `extension_to_tool()` adapts one extension when a regular tool is needed. This is the complete zero-key shape used by `examples/09_harness_extensions.py`:
+`extensions=` adds MCP and Skills while existing `tools=` remains compatible. `extension_to_tool()` adapts one extension when a regular tool is needed. This is the shape adapted from `examples/09_harness_extensions.py`; the model comes from the shared `make_model` contract, which selects the deterministic `ScriptedModel` when no key is configured:
 
 ```python
 import asyncio
@@ -60,4 +60,4 @@ async def main():
 asyncio.run(main())
 ```
 
-See `examples/09_harness_extensions.py` for a zero-key MCP + Skill run with two approval resumes. The older `tools=` parameter remains valid.
+See `examples/09_harness_extensions.py` for an MCP + Skill run with two approval resumes; it is zero-key by default and uses a real model when a key is configured. The older `tools=` parameter remains valid.

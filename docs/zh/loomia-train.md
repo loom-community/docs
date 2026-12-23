@@ -7,7 +7,7 @@
 本仓负责数据下载、预训练、监督微调、参数高效微调和训练权重流程。
 
 - **训练 01 预训练**已实现，包括 tiny 数据、手写训练循环、随机 batch、label 右移、cross-entropy、AdamW、梯度裁剪和基座权重输出路径。
-- **训练 02 SFT**仍在进行中，目标是带回答 loss mask 的全参数问答微调。
+- **训练 02 SFT**已实现，包含带回答 loss mask 的全参数问答微调、tiny example 和测试。
 - **训练 03 LoRA**仍在进行中，目标是注意力 Q/V 的 rank-4 低秩旁路。
 - **训练 04 Adapter 与 Prefix-Tuning**仍在进行中，目标是两条加参数路线和对照表。
 
@@ -21,6 +21,7 @@ cd loomia-train
 pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install -e . --no-deps
 PYTHONPATH=src python examples/01_pretrain.py
+PYTHONPATH=src python examples/02_sft.py
 ```
 
 tiny 样本无需下载外部数据即可运行。仓库也提供选定学习数据的下载脚本：

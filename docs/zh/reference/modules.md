@@ -5,17 +5,17 @@
 | `loom.core.types` / `errors` | 消息、用量、运行结果、停止原因、结构化错误。 |
 | `loom.core.events` | 四级类型化事件流（agent/turn/message/tool），`seq` 单调递增。 |
 | `loom.core.context` | `RunContext`、依赖注入、确定性时钟/ID 注入。 |
-| `loom.core.model` / `scripted` | Model 窄协议；`ScriptedModel`/`FakeModel` 零 key 确定性运行。 |
+| `loom.core.model` / `loom.models.scripted` | Model 窄协议；`ScriptedModel` 提供零 key 确定性运行。 |
 | `loom.core.tools` / `registry` | `@tool` 契约与 schema 推导；实例注册表、catalog 白名单、scope 注入。 |
 | `loom.core.policy` | Allow/Deny/RequireApproval 门禁；DEFAULT/EXPLORE/DONT_ASK；只能收紧的组合。 |
 | `loom.core.budget` | 预算与用量账本，预留/结算支撑并行子预算。 |
 | `loom.core.loop` / `agent` | Agent loop 状态机；`Agent[Deps, Output]`、`simple_agent`、结构化输出。 |
-| `loom.core.journal` / `checkpoint` / `approval` / `replay` | append-only 轨迹、可恢复快照、签名 token 的 deferred 审批、replay/fork。 |
+| `loom.core.loop`（`CoreJournal`） | append-only 轨迹、签名 pause token 的 deferred 审批和 journal fork。 |
 | `loom.models.openai_compatible` | 通过官方 `openai` SDK 提供 `OpenAICompatibleModel`；读取模型环境变量契约，支持兼容端点。 |
-| `loom.workflow` | WorkflowSpec IR、表达式语言、canonical hash、静态校验、确定性 Runner、Builder、代码导出。 |
+| `loom.workflow` / `loom.workflow.checkpoint` | WorkflowSpec IR、表达式语言、canonical hash、静态校验、确定性 Runner、Builder、代码导出；以及 `MemoryCheckpointStore`、`FileCheckpointStore` 形式的可恢复 checkpoint。 |
 | `loom.harness` / `loom.harness.paradigms` | 预设及 `react_agent`、`plan_execute_agent`、`reflexion_agent`、`debate_agent`，由治理型 middleware 组装。 |
 | `loom.extensions.mcp` / `loom.extensions.skills` | MCP client/server 传输、`SKILL.md` 加载、沙箱执行，以及 `builtin`/`catalog`/`external` 信任与 hash 锁定。 |
-| `loom.middleware` | 规划、文件系统记忆、摘要/上下文卸载、子 agent 委派和用量 middleware。 |
+| `loom.middleware` | 规划、文件系统记忆、摘要/上下文卸载、子 agent 委派、用量、key pool 和 tracing middleware。 |
 | Studio | Studio 二期：表单、模板、单步/断点 journal 调试、布局/小地图、撤销重做、AST 导入、可运行导出和往返 hash 不变。 |
 | RSI extension | 实验性受治理 scaffold 进化 harness；默认关闭、catalog 信任、需审批。真实模型结果为阴性，无候选晋升。见 [RSI 扩展](../extensions/rsi.md)。 |
 
