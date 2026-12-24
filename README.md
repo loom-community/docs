@@ -1,6 +1,6 @@
 # LOOM documentation
 
-This repository contains the bilingual tutorial site for the LOOM ecosystem.
+This repository contains the bilingual tutorial site for the LOOM (Loop Orchestration & Operations Management) ecosystem.
 
 ## Contents
 
