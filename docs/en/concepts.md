@@ -18,6 +18,8 @@ Every tool call passes a code-enforced Policy gate returning **Allow**, **Deny**
 
 Budgets are hard limits declared by the caller — steps, tool calls, tokens, cost, wall time, per-tool caps. A tool may also declare its own cap with `@tool(max_calls=N)`; the effective per-tool limit is the tighter of `Budget.per_tool` and `max_calls`, enforced by the core loop with a structured `tool_calls_exceeded` stop. Token/cost are pre-checked before a model call and settled after; parallel sub-budgets reserve against the parent ledger and cannot exceed it. Overruns return a structured `budget_exceeded` with usage so far, and the run can resume with a larger budget.
 
+`Budget(total_tool_calls=N)` (since 0.0.11) caps the total number of tool calls across all tools in one run, stopping with a structured `total_tool_calls_exceeded`; child-agent ledger calls are reconciled into the parent count. Unset means no total cap, bookkeeping only.
+
 ## Journal, checkpoint, replay
 
 The journal is append-only and records tool intent before execution and outcome after. A write tool whose intent is recorded but outcome is unknown never reruns automatically after a crash — it goes to human confirmation unless declared idempotent. Checkpoints snapshot resumable state; replay re-executes from recorded nondeterministic events and must be byte-for-byte consistent; fork branches a new run from any checkpoint without mutating the original trajectory.
@@ -82,6 +84,16 @@ agent = simple_agent(
 All four harness presets accept `context=` and `journal=`. A `CoreJournal(sink=callback)` calls the callback for every appended journal event, which lets the application persist events to its own store. The callback is a persistence hook. It does not turn the journal into a network service.
 
 The OpenAI-compatible adapter streams token chunks by default and keeps tool-call history in request messages with provider call IDs. It does not rely on shared mutable conversation state, so concurrent requests can use one model instance without leaking another request's tool history.
+
+### 0.0.11 migration capabilities
+
+The following capabilities are merged on `main` (0.0.11); install from source until the PyPI release lands. Defaults match 0.0.10 behavior:
+
+- **Streaming usage**: the OpenAI-compatible adapter's streaming requests now carry `stream_options={"include_usage": true}` by default, so compatible providers (DeepSeek/Qwen/Bailian) return usage at the end of the stream and it settles into `LoopResult.usage` (previously these providers returned no streaming usage and tokens were recorded as 0).
+- **Full tool-result events**: the `tool:completed` event keeps the ~1000-character distilled `result` summary and adds a `raw_result` field with the full output; journal records are unchanged.
+- **Continue on tool error**: `AgentLoop(continue_on_tool_error=True)` (or set `agent.loop.continue_on_tool_error = True` before running) converts tool exceptions into a `{"ok": false, "tool": ..., "error": ...}` JSON envelope tool message and lets the conversation continue; the default still terminates with `tool_failed`. Budget stops (such as `tool_wall_time_exceeded`) are unaffected and still terminate.
+- **Total tool-call cap**: `Budget(total_tool_calls=N)`, see the Budget section above.
+- **Presets forward `prepare=`**: every `loom.harness.*` preset (`simple_agent`, `deep_agent`, `research_agent`, `coding_agent`, and the four paradigms) accepts `prepare=` and forwards it to the governed loop; the callback `(messages, schemas, terminal=...)` runs before each model call, returns `(messages, schemas)` to rewrite the request or `None` to keep it, and is called with `terminal=True` at the end of the run.
 
 !!! warning "Two `simple_agent` names"
 

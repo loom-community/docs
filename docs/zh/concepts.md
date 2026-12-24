@@ -18,6 +18,8 @@
 
 预算是调用方声明的硬上限——步数、工具调用、token、费用、墙钟、单工具上限。工具也可通过 `@tool(max_calls=N)` 声明自身上限；实际生效的单工具上限取 `Budget.per_tool` 与 `max_calls` 中更严者，由核心循环强制，超限以结构化 `tool_calls_exceeded` 停止。token/费用在模型调用前预检、调用后结算；并行子预算向父账本预留，不能突破父预算。超限返回结构化 `budget_exceeded`（含已用量），加大预算即可续跑。
 
+`Budget(total_tool_calls=N)`（0.0.11 起）限制一次运行中跨所有工具的调用总数，超限以结构化 `total_tool_calls_exceeded` 停止；子 agent 账本的调用数并入父账本计数。不设置则不限总数，只记账。
+
 ## Journal、Checkpoint、Replay
 
 journal 是 append-only：工具执行前记 intent、执行后记 outcome。intent 已记而 outcome 未知的写工具，崩溃后绝不自动重跑——除非声明幂等，否则转人工确认。checkpoint 保存可恢复状态；replay 用记录的非确定性事件重演，必须逐字节一致；fork 从任意 checkpoint 分叉新运行，不改原轨迹。
@@ -82,6 +84,16 @@ agent = simple_agent(
 四个 harness 预设都接受 `context=` 和 `journal=`。`CoreJournal(sink=callback)` 会在每次追加 journal 事件时调用回调，方便应用把事件持久化到自己的存储。这个回调是持久化钩子，不会把 journal 变成网络服务。
 
 OpenAI 兼容适配器默认流式产出 token 片段，并把工具调用历史保存在带 provider call ID 的请求消息中。它不依赖共享可变会话状态，因此并发请求可以复用同一个 model 实例，而不会串入其他请求的工具历史。
+
+### 0.0.11 迁移能力
+
+以下能力已在 `main` 合并（0.0.11）；PyPI 发布完成前请从源码安装。默认行为与 0.0.10 一致：
+
+- **流式 usage**：OpenAI 兼容适配器的流式请求默认携带 `stream_options={"include_usage": true}`，DeepSeek/Qwen/百炼等兼容供应商会在流末尾返回 usage，最终结算进 `LoopResult.usage`（此前这些供应商流式不回 usage，token 记 0）。
+- **全量工具结果事件**：`tool:completed` 事件的 `result` 仍是约 1000 字符的蒸馏摘要，新增 `raw_result` 字段携带全量结果；journal 记录不变。
+- **工具失败续跑**：`AgentLoop(continue_on_tool_error=True)`（或运行前设置 `agent.loop.continue_on_tool_error = True`）把工具异常转成 `{"ok": false, "tool": ..., "error": ...}` JSON 信封 tool 消息回给模型继续对话；默认仍是以 `tool_failed` 终止。预算类停止（如 `tool_wall_time_exceeded`）不受此开关影响，照常终止。
+- **工具调用总数上限**：`Budget(total_tool_calls=N)`，见上文 Budget 一节。
+- **预设透传 `prepare=`**：所有 `loom.harness.*` 预设（`simple_agent`、`deep_agent`、`research_agent`、`coding_agent` 及四种范式）接受 `prepare=` 并透传给受治理 loop；每轮模型调用前回调 `(messages, schemas, terminal=...)`，返回 `(messages, schemas)` 改写请求，返回 `None` 保持原样，终局调用 `terminal=True`。
 
 !!! warning "两个 `simple_agent` 同名入口"
 
