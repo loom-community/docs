@@ -39,16 +39,19 @@ Builder API、可视化 Studio 画布、harness 预设产出同一份 spec，代
 `Agent.run_stream(prompt)` 会在 loop 执行过程中实时产出运行事件。文本片段、工具参数和工具完成事件先到达，最后一项是正常运行结果。
 
 ```python
+import asyncio
 from loom import ScriptedModel
 from loom.harness import simple_agent
 
-agent = simple_agent(model=ScriptedModel(["hello"]))
+async def main():
+    agent = simple_agent(model=ScriptedModel(["hello"]))
+    async for event in agent.run_stream("说你好"):
+        if hasattr(event, "level"):
+            print(event.level, event.kind, event.data)
+        else:
+            print("result:", event.output)
 
-async for event in agent.run_stream("说你好"):
-    if hasattr(event, "level"):
-        print(event.level, event.kind, event.data)
-    else:
-        print("result:", event.output)
+asyncio.run(main())
 ```
 
 HTTP API 可以把这些事件映射为 server-sent events。以下是应用层映射建议，不是运行时内置 HTTP 服务。载荷中保留事件类型和序号，只序列化允许对外暴露的数据。

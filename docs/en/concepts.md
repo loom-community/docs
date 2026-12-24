@@ -39,16 +39,19 @@ The four built-in paradigms (`react_agent`, `plan_execute_agent`, `reflexion_age
 `Agent.run_stream(prompt)` yields live run events as the loop executes. Text chunks, tool argument events, and tool completion events arrive before the final result. The final item is the normal run result.
 
 ```python
+import asyncio
 from loom import ScriptedModel
 from loom.harness import simple_agent
 
-agent = simple_agent(model=ScriptedModel(["hello"]))
+async def main():
+    agent = simple_agent(model=ScriptedModel(["hello"]))
+    async for event in agent.run_stream("Say hello"):
+        if hasattr(event, "level"):
+            print(event.level, event.kind, event.data)
+        else:
+            print("result:", event.output)
 
-async for event in agent.run_stream("Say hello"):
-    if hasattr(event, "level"):
-        print(event.level, event.kind, event.data)
-    else:
-        print("result:", event.output)
+asyncio.run(main())
 ```
 
 For an HTTP API, these events can be mapped to server-sent events. This is an application-layer mapping suggestion, not a built-in HTTP server in the runtime. Keep the event type and sequence in the payload, and serialize only data that is safe to expose.
