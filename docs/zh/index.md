@@ -6,13 +6,13 @@ LOOM 是一个极简、可扩展的 Agent 运行时，把 Agent 编织进确定�
 
 ## 工具总览
 
-- [`loom-runtime`](quickstart.md)（[仓库](https://github.com/loom-community/loom)）—— `0.0.10` 已发布到 PyPI：`pip install loom-runtime==0.0.10`，导入名为 `loom`。
+- [`loom-runtime`](quickstart.md)（[仓库](https://github.com/loom-community/loom)）—— `0.0.11` 已发布到 PyPI：`pip install loom-runtime==0.0.11`，导入名为 `loom`。
 - [`loom-code`](loom-code.md)（[仓库](https://github.com/loom-community/loom-code)）——治理型 Rust coding agent，当前 Release `v0.1.1` 已发布三平台共 9 个资产；二进制和安装包均已发布但未签名、未公证。
 - [`loom-agent`](loom-agent.md)（[仓库](https://github.com/loom-community/loom-agent)）——带 LOOM 治理内核的多端 personal agent；开发中，尚未发布到 npm 或 PyPI。
 - [`loomia`](loomia.md)（[仓库](https://github.com/loom-community/loomia)）——手写 LLM 教学项目。三个源码文件实现 byte tokenizer、Transformer、生成和权重 IO，核心代码不到 400 行，约 3.2M 参数。
 - [`loomia-train`](loomia-train.md)（[仓库](https://github.com/loom-community/loomia-train)）——训练配套仓，负责数据下载、预训练、SFT、PEFT 和权重流程。训练 01 预训练与训练 02 SFT 已实现，后续训练篇章仍在进行中。
 
-从 [loom-runtime 快速开始](quickstart.md)入手。已发布的 `0.0.10` 包包含 [MCP 与 Skills 扩展](extensions/mcp-skills.md)、[四种 harness 范式](harness/paradigms.md)、[Studio 二期控件与 Workflow 恢复](workflow-studio.md)、真实模型配置示例和 sell outreach 应用；[源码路径](quickstart.md#main)仅用于从 `main` 开发。
+从 [loom-runtime 快速开始](quickstart.md)入手。已发布的 `0.0.11` 包包含 [MCP 与 Skills 扩展](extensions/mcp-skills.md)、[四种 harness 范式](harness/paradigms.md)、[Studio 二期控件与 Workflow 恢复](workflow-studio.md)、真实模型配置示例和 sell outreach 应用；[源码路径](quickstart.md#main)仅用于从 `main` 开发。
 
 ## 为什么做它
 

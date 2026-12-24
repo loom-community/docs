@@ -87,7 +87,7 @@ OpenAI 兼容适配器默认流式产出 token 片段，并把工具调用历史
 
 ### 0.0.11 迁移能力
 
-以下能力已在 `main` 合并（0.0.11）；PyPI 发布完成前请从源码安装。默认行为与 0.0.10 一致：
+以下能力已随 `loom-runtime` 0.0.11 发布到 PyPI。默认行为与 0.0.10 一致：
 
 - **流式 usage**：OpenAI 兼容适配器的流式请求默认携带 `stream_options={"include_usage": true}`，DeepSeek/Qwen/百炼等兼容供应商会在流末尾返回 usage，最终结算进 `LoopResult.usage`（此前这些供应商流式不回 usage，token 记 0）。
 - **全量工具结果事件**：`tool:completed` 事件的 `result` 仍是约 1000 字符的蒸馏摘要，新增 `raw_result` 字段携带全量结果；journal 记录不变。

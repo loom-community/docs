@@ -4,10 +4,10 @@ Requires Python 3.11 or newer. Use the published package, or develop from `main`
 
 ## Use the published package
 
-`loom-runtime` 0.0.10 is published on PyPI. The package is licensed under Apache-2.0:
+`loom-runtime` 0.0.11 is published on PyPI. The package is licensed under Apache-2.0:
 
 ```bash
-pip install loom-runtime==0.0.10
+pip install loom-runtime==0.0.11
 ```
 
 The import name is `loom`:

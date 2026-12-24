@@ -87,7 +87,7 @@ The OpenAI-compatible adapter streams token chunks by default and keeps tool-cal
 
 ### 0.0.11 migration capabilities
 
-The following capabilities are merged on `main` (0.0.11); install from source until the PyPI release lands. Defaults match 0.0.10 behavior:
+The following capabilities are published in `loom-runtime` 0.0.11 on PyPI. Defaults match 0.0.10 behavior:
 
 - **Streaming usage**: the OpenAI-compatible adapter's streaming requests now carry `stream_options={"include_usage": true}` by default, so compatible providers (DeepSeek/Qwen/Bailian) return usage at the end of the stream and it settles into `LoopResult.usage` (previously these providers returned no streaming usage and tokens were recorded as 0).
 - **Full tool-result events**: the `tool:completed` event keeps the ~1000-character distilled `result` summary and adds a `raw_result` field with the full output; journal records are unchanged.
