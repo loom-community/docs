@@ -60,4 +60,4 @@ async def main():
 asyncio.run(main())
 ```
 
-参见 `examples/09_harness_extensions.py`：它运行 MCP + Skill 并经历两次审批续跑，默认零 key，配置了 key 时使用真实模型。旧的 `tools=` 参数仍然有效。
+这段代码要在 loom 仓库根目录运行：fixture 路径是相对路径，`MCPClient.connect()` 需要 `examples/mcp_fixture_server.py` 存在。参见 `examples/09_harness_extensions.py`：它运行 MCP + Skill 并经历两次审批续跑，默认零 key，配置了 key 时使用真实模型。使用真实模型时，写死的两次续跑不一定够——只要结果仍带 `pause_token` 就继续 resume。旧的 `tools=` 参数仍然有效。

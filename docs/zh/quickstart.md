@@ -45,6 +45,43 @@ uv run --extra dev pytest -x -q
 
 `OpenAICompatibleModel` 基于官方 `openai` SDK（`AsyncOpenAI` Chat Completions）。`OpenAICompatibleModel.from_env()` 读取上述变量，支持任意 OpenAI 兼容端点。模块名是 `loom.models.openai_compatible`。
 
+0.0.11 起适配器还能扛住 provider 的畸形输出：tool-call 参数不是合法 JSON 时抛出 `InvalidToolArguments` 而不是中断整轮运行，loop 会在 step 预算内重新询问模型，且绝不用无法解析的参数执行工具。适配器自己创建的 client 在请求结束后关闭；调用方注入的 `AsyncOpenAI` client 仍归调用方所有。
+
+## 0.0.11 能力的代码写法
+
+`Budget(total_tool_calls=N)` 限制一次运行的工具调用总数，`continue_on_tool_error` 让工具异常后对话继续，`tool:completed` 事件同时带蒸馏后的 `result` 和完整的 `raw_result`：
+
+```python
+import asyncio
+from loom import Budget, ScriptedModel, tool
+from loom.harness import simple_agent
+
+@tool(side_effect="read")
+async def echo(text: str) -> str:
+    """原样返回文本。"""
+    return text
+
+async def main():
+    agent = simple_agent(
+        model=ScriptedModel([
+            {"tool_call": {"name": "echo", "arguments": {"text": "x" * 2000}}},
+            "done",
+        ]),
+        tools=[echo],
+        budget=Budget(steps=6, total_tool_calls=1),
+    )
+    agent.loop.continue_on_tool_error = True
+    async for event in agent.run_stream("echo once"):
+        if getattr(event, "kind", None) == "completed":
+            print("distilled:", len(event.data["result"]), "full:", len(event.data["raw_result"]))
+        elif not hasattr(event, "level"):
+            print(event.stop_reason, event.output)
+
+asyncio.run(main())
+```
+
+输出为 `distilled: 1001 full: 2000`，随后是 `None done`。再调一次工具就会以 `total_tool_calls_exceeded` 停止。`continue_on_tool_error` 默认为 `False`，此时工具异常仍以 `tool_failed` 终止。所有 `loom.harness` 预设还接受 `prepare=`，在每次模型调用前改写 messages 与 schemas。完整清单见[核心概念](concepts.md)。
+
 ## 从 01–03 开始
 
 完整 [Examples](examples.md) 页面覆盖 01–10、`rsi_spec_evolution.py` 和三个完整应用。

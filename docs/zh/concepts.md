@@ -81,7 +81,7 @@ agent = simple_agent(
 )
 ```
 
-四个 harness 预设都接受 `context=` 和 `journal=`。`CoreJournal(sink=callback)` 会在每次追加 journal 事件时调用回调，方便应用把事件持久化到自己的存储。这个回调是持久化钩子，不会把 journal 变成网络服务。
+四个组装预设（`simple_agent`、`deep_agent`、`research_agent`、`coding_agent`）接受 `context=` 和 `journal=`；四种范式预设接受 `prepare=`，但不接受 `context=` 与 `journal=`。`CoreJournal(sink=callback)` 会在每次追加 journal 事件时调用回调，方便应用把事件持久化到自己的存储。这个回调是持久化钩子，不会把 journal 变成网络服务。
 
 OpenAI 兼容适配器默认流式产出 token 片段，并把工具调用历史保存在带 provider call ID 的请求消息中。它不依赖共享可变会话状态，因此并发请求可以复用同一个 model 实例，而不会串入其他请求的工具历史。
 
@@ -94,6 +94,14 @@ OpenAI 兼容适配器默认流式产出 token 片段，并把工具调用历史
 - **工具失败续跑**：`AgentLoop(continue_on_tool_error=True)`（或运行前设置 `agent.loop.continue_on_tool_error = True`）把工具异常转成 `{"ok": false, "tool": ..., "error": ...}` JSON 信封 tool 消息回给模型继续对话；默认仍是以 `tool_failed` 终止。预算类停止（如 `tool_wall_time_exceeded`）不受此开关影响，照常终止。
 - **工具调用总数上限**：`Budget(total_tool_calls=N)`，见上文 Budget 一节。
 - **预设透传 `prepare=`**：所有 `loom.harness.*` 预设（`simple_agent`、`deep_agent`、`research_agent`、`coding_agent` 及四种范式）接受 `prepare=` 并透传给受治理 loop；每轮模型调用前回调 `(messages, schemas, terminal=...)`，返回 `(messages, schemas)` 改写请求，返回 `None` 保持原样，终局调用 `terminal=True`。
+
+### 0.0.11 健壮性修复
+
+对全部 example 与完整应用做真实模型端到端排查后，还修掉三个缺陷，均随 0.0.11 发布：
+
+- **声明 plan step schema**：planning middleware 的 `write_plan` 工具现在声明每个步骤的结构（`id`、`title` 必填，`detail` 可选，`status` 为 `pending`/`in_progress`/`completed`/`blocked`/`cancelled` 枚举）。字段缺失会给出可操作的报错，而不是裸 `KeyError`，真实模型输出 `step_id`/`description` 不再直接把工具打挂。
+- **畸形工具参数可重试**：provider 流式返回的 tool-call 参数不是合法 JSON 时，`OpenAICompatibleModel` 抛出 `loom.core.errors.InvalidToolArguments`。loop 追加一条 `ModelRetry` 消息并在 step 预算内重新询问模型，绝不用无法解析的参数执行工具。
+- **关闭自建模型 client**：`OpenAICompatibleModel` 在流式与非流式两条路径上都会关闭自己创建的 `AsyncOpenAI` client，不再泄漏连接池，退出时也不再打印 "Event loop is closed" 堆栈。注入的 client 仍归调用方所有。
 
 !!! warning "两个 `simple_agent` 同名入口"
 
@@ -109,3 +117,15 @@ token）。建议：需要跨会话记忆才开 filesystem；短任务默认关
 planning/summarization，长历史且 token 成本主导时再开 summarization。
 计费预扣/退款、error_code 映射等业务中间件放应用层经 `middleware=`
 挂载；`loom.middleware` 也提供 KeyPool 与 tracing，但 harness 预设刻意都不装配。
+
+规模更大的消融 v3（loom 仓库 `bench/ablation-v3/FORMAL-REPORT.md`，在单一模型、
+0.0.10 上跑 LongMemEval/LoCoMo、tau2、BFCL v3、SWE-bench Verified 的预注册子集）
+结论更悲观，应与上面一起读：planning 未达到预注册的可靠性门槛；filesystem 与
+全量历史准确率相当、token 成本也相同；默认的 summarization（用 hash 摘要顶替
+真正的总结）得分**低于**无记忆，并让长工具上下文崩溃；deep 组合继承了这个缺陷。
+报告还点名了数字背后的框架缺陷——检索回来的历史被再次压缩、压缩尾切会把 tool
+消息切成孤儿、summarizer 失败被静默吞掉、工具异常直接终止运行且模型看不到错误。
+上文的 `continue_on_tool_error` 与 plan step schema 对应其中工具异常与 plan
+schema 两项；压缩相关缺陷仍未修复。请把 summarization 与 deep 组合当作可选实验，
+引用任何数字前先读报告的口径边界：子集、单模型、适配器中介协议，tau2 自然语言
+评分与 SWE resolve 率均未评判。

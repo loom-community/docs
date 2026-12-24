@@ -81,7 +81,7 @@ agent = simple_agent(
 )
 ```
 
-All four harness presets accept `context=` and `journal=`. A `CoreJournal(sink=callback)` calls the callback for every appended journal event, which lets the application persist events to its own store. The callback is a persistence hook. It does not turn the journal into a network service.
+The four assembly presets (`simple_agent`, `deep_agent`, `research_agent`, `coding_agent`) accept `context=` and `journal=`; the four paradigm presets accept `prepare=` but not `context=` or `journal=`. A `CoreJournal(sink=callback)` calls the callback for every appended journal event, which lets the application persist events to its own store. The callback is a persistence hook. It does not turn the journal into a network service.
 
 The OpenAI-compatible adapter streams token chunks by default and keeps tool-call history in request messages with provider call IDs. It does not rely on shared mutable conversation state, so concurrent requests can use one model instance without leaking another request's tool history.
 
@@ -94,6 +94,14 @@ The following capabilities are published in `loom-runtime` 0.0.11 on PyPI. Defau
 - **Continue on tool error**: `AgentLoop(continue_on_tool_error=True)` (or set `agent.loop.continue_on_tool_error = True` before running) converts tool exceptions into a `{"ok": false, "tool": ..., "error": ...}` JSON envelope tool message and lets the conversation continue; the default still terminates with `tool_failed`. Budget stops (such as `tool_wall_time_exceeded`) are unaffected and still terminate.
 - **Total tool-call cap**: `Budget(total_tool_calls=N)`, see the Budget section above.
 - **Presets forward `prepare=`**: every `loom.harness.*` preset (`simple_agent`, `deep_agent`, `research_agent`, `coding_agent`, and the four paradigms) accepts `prepare=` and forwards it to the governed loop; the callback `(messages, schemas, terminal=...)` runs before each model call, returns `(messages, schemas)` to rewrite the request or `None` to keep it, and is called with `terminal=True` at the end of the run.
+
+### 0.0.11 robustness fixes
+
+An end-to-end real-model pass over every example and application also fixed three defects, all shipped in 0.0.11:
+
+- **Declared plan step schema**: the planning middleware's `write_plan` tool now declares the shape of each step (`id` and `title` required, optional `detail`, and a `status` enum of `pending`/`in_progress`/`completed`/`blocked`/`cancelled`). Missing fields raise an actionable error instead of a bare `KeyError`, so real models no longer fail the tool by emitting `step_id`/`description`.
+- **Malformed tool arguments are retryable**: when a provider streams tool-call arguments that are not valid JSON, `OpenAICompatibleModel` raises `loom.core.errors.InvalidToolArguments`. The loop appends a `ModelRetry` message and re-asks the model, bounded by the step budget, and never executes a tool with unparseable arguments.
+- **Owned model clients are closed**: `OpenAICompatibleModel` closes the `AsyncOpenAI` clients it creates in both the streaming and non-streaming paths, so connection pools no longer leak and shutdown no longer prints "Event loop is closed" tracebacks. Injected clients remain caller-owned.
 
 !!! warning "Two `simple_agent` names"
 
@@ -113,3 +121,21 @@ token cost dominates. Business middleware (billing pre-charge/refund,
 error_code mapping) belongs in the application layer mounted via
 `middleware=`. `loom.middleware` also ships key pool and tracing
 middleware, but the harness presets intentionally mount none of these.
+
+The larger ablation v3 run (`bench/ablation-v3/FORMAL-REPORT.md`, preregistered
+subsets of LongMemEval/LoCoMo, tau2, BFCL v3, and SWE-bench Verified on one model
+at 0.0.10) is more pessimistic and should be read alongside it: planning did not
+clear its preregistered reliability bar, filesystem memory matched full-history
+accuracy at the same token cost, the shipped summarization default (a hash
+digest standing in for a summary)
+scored *below* no memory and collapsed long tool contexts, and the deep stack
+inherited that defect. The report also names the framework defects behind those
+numbers — re-compaction of retrieved history, compaction tails that orphan tool
+messages, silently swallowed summarizer failures, and tool exceptions that
+terminated runs without model-visible error. `continue_on_tool_error` and the
+declared plan step schema above address the tool-exception and plan-schema
+findings; the compaction defects are still open. Treat summarization and the
+deep stack as opt-in experiments, and
+read the report's scope boundary before quoting any number: subsets, one model,
+adapter-mediated protocols, with tau2 natural-language scoring and SWE resolve
+rates unjudged.

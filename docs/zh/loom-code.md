@@ -67,6 +67,8 @@ target/release/loom-code --studio --studio-token "$LOOM_STUDIO_TOKEN" --studio-p
 
 Skills 是显式指令，不是权限：它不能绕过审批，也不能申请读取密钥文件。所有非 read 的 MCP 副作用都需审批，未知副作用默认需审批。Studio 只绑定 localhost、要求 bearer token，并且只读。
 
+MCP 调用与内置工具遵守同样的运行时模式：在 `plan` 与 `autonomous` 模式下，非 read 的 MCP 副作用会在任何 `tools/call` 到达服务端之前以 `policy_denied` 拒绝，read 副作用仍可用。获批的 MCP 调用会在 journal 中留下 hash 一致的 `approval_pending`、`approval_resolved` 与 `tool_intent`；standing 选择只保留为确切的 `(工具, canonical 参数 hash)` 授权——参数变了就要重新决策，复用本身也会记录。
+
 ## 审批、预算、journal 与 undo
 
 默认权限模式在 TUI 中询问。headless 模式只有在受信任调用中明确设置 `--approval once` 或 `--approval standing` 才允许写入。`--permission-mode acceptEdits` 允许文件编辑，但不允许命令或 commit。`plan` 拒绝写入并记录 denied intent。`autonomous` 只在独立且校验通过的 Git linked worktree 中批准文件编辑，其余情况一律拒绝。审批绑定到确切工具和 canonical 参数 hash。
@@ -75,4 +77,10 @@ Skills 是显式指令，不是权限：它不能绕过审批，也不能申请�
 
 Session 位于 `~/.loom/code/projects/<path-hash>/sessions/<id>/`。`--continue` 校验 journal 并恢复已完成交互。`--audit` 不调用 provider 即可校验 journal。`/undo` 在同一运行进程且输出未变化时恢复最近一次写入，不会撤销 commit 或命令。
 
+standing 授权绝不覆盖计划偏离：计划外路径会记录 `plan_deviation`，并使该确切身份的复用失效，因此这次调用必须重新获得显式审批。checkpoint 由运行中的 loop 填充——`modified_files` 记录真正写入的路径（去重、按首次修改顺序，取自返回的 snapshot 而非请求路径），pending 审批在其决议写入 journal 后立即按 approval id 移除，已决议的审批不会滞留在后续摘要里。严格 journal schema 接受运行时发出的 `plan_proposed`、`plan_approved`、`plan_deviation` 事件及其 `plan_id`、`path` 字段；未知字段仍然拒绝。
+
 本版本的命令能力受限。`run_command` 使用直接 argv、清理后的环境、项目目录内 cwd 和输出上限。由于尚未实现命令沙箱，不要在不受信任的项目中批准命令。
+
+## 验证状态
+
+当前本地 macOS 运行记录为 **207 个 workspace 测试用例通过**，严格 Clippy 无告警，conformance 7/7；托管 CI 基线因平台与测试夹具差异记录为 197。物理终端 TUI 交互、Windows/Linux 运行时行为、签名与公证仍未验证。release dry-run 脚本只标注宿主机上真正构建的平台，绝不为未构建的制品编造 hash。
