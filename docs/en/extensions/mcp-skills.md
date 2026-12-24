@@ -60,4 +60,4 @@ async def main():
 asyncio.run(main())
 ```
 
-See `examples/09_harness_extensions.py` for an MCP + Skill run with two approval resumes; it is zero-key by default and uses a real model when a key is configured. The older `tools=` parameter remains valid.
+Run this shape from the loom repository root: the fixture paths are relative, and `MCPClient.connect()` needs `examples/mcp_fixture_server.py` to exist. See `examples/09_harness_extensions.py` for an MCP + Skill run with two approval resumes; it is zero-key by default and uses a real model when a key is configured. With a real model the two hardcoded resumes are not always enough — keep resuming while the result still carries a `pause_token`. The older `tools=` parameter remains valid.

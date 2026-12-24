@@ -45,6 +45,43 @@ Examples read `LOOM_MODEL_API_KEY` first and `OPENAI_API_KEY` as fallback. With 
 
 `OpenAICompatibleModel` uses the official `openai` SDK (`AsyncOpenAI` Chat Completions). `OpenAICompatibleModel.from_env()` reads the variables above and supports any OpenAI-compatible endpoint. The module is `loom.models.openai_compatible`.
 
+Since 0.0.11 the adapter also survives malformed provider output: tool-call arguments that are not valid JSON raise `InvalidToolArguments` instead of aborting the run, and the loop re-asks the model within the step budget without ever executing the tool. Clients the adapter creates itself are closed after the request; an injected `AsyncOpenAI` client stays caller-owned.
+
+## 0.0.11 capabilities in code
+
+`Budget(total_tool_calls=N)` caps all tool calls in one run, `continue_on_tool_error` keeps the conversation going after a tool exception, and `tool:completed` events carry both the distilled `result` and the full `raw_result`:
+
+```python
+import asyncio
+from loom import Budget, ScriptedModel, tool
+from loom.harness import simple_agent
+
+@tool(side_effect="read")
+async def echo(text: str) -> str:
+    """Return the text unchanged."""
+    return text
+
+async def main():
+    agent = simple_agent(
+        model=ScriptedModel([
+            {"tool_call": {"name": "echo", "arguments": {"text": "x" * 2000}}},
+            "done",
+        ]),
+        tools=[echo],
+        budget=Budget(steps=6, total_tool_calls=1),
+    )
+    agent.loop.continue_on_tool_error = True
+    async for event in agent.run_stream("echo once"):
+        if getattr(event, "kind", None) == "completed":
+            print("distilled:", len(event.data["result"]), "full:", len(event.data["raw_result"]))
+        elif not hasattr(event, "level"):
+            print(event.stop_reason, event.output)
+
+asyncio.run(main())
+```
+
+This prints `distilled: 1001 full: 2000`, then `None done`. A second tool call would stop with `total_tool_calls_exceeded`. `continue_on_tool_error` defaults to `False`, where a tool exception still stops with `tool_failed`. Every `loom.harness` preset also accepts `prepare=` to rewrite messages and schemas before each model call. See [Concepts](concepts.md) for the full list.
+
 ## Start with examples 01–03
 
 See the [Examples](examples.md) page for 01–10, `rsi_spec_evolution.py`, and the three complete applications.
