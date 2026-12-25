@@ -1,6 +1,6 @@
 # Multi-agent teams extension
 
-> **Release status:** Implemented and tested on the `multiagent` extension branch; PyPI release pending. The API below matches `loom.extensions.multiagent` in the repository.
+> **Release status:** Merged into `main` with its robustness tests; PyPI release pending. The published `loom-runtime` 0.0.11 does not contain `loom.extensions.multiagent`, so use the [source path](../quickstart.md#develop-from-main) to run this page. The API below matches `loom.extensions.multiagent` in the repository.
 
 `loom.extensions.multiagent` adds four governed team shapes over the same core `AgentLoop`, without changing core. They map the mainstream multi-agent patterns onto LOOM's differentiators: a shared hard-budget ledger, an append-only replayable journal, and approval gates for side effects.
 

@@ -1,6 +1,6 @@
 # 多智能体团队扩展
 
-> **发布状态：** 已在 `multiagent` 扩展分支实现并通过测试；PyPI 发布待定。下述 API 与仓库中的 `loom.extensions.multiagent` 一致。
+> **发布状态：** 已连同健壮性测试合入 `main`；PyPI 发布待定。已发布的 `loom-runtime` 0.0.11 不包含 `loom.extensions.multiagent`，运行本页代码请使用[源码路径](../quickstart.md#main)。下述 API 与仓库中的 `loom.extensions.multiagent` 一致。
 
 `loom.extensions.multiagent` 在不改动 core 的前提下，基于同一个核心 `AgentLoop` 提供四种受治理团队形态，把主流 multi-agent 模式映射到 LOOM 的差异化能力：共享硬预算账本、可重放的 append-only journal、副作用审批门禁。
 

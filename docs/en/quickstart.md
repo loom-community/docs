@@ -84,7 +84,7 @@ This prints `distilled: 1001 full: 2000`, then `None done`. A second tool call w
 
 ## Start with examples 01–03
 
-See the [Examples](examples.md) page for 01–10, `rsi_spec_evolution.py`, and the three complete applications.
+See the [Examples](examples.md) page for 01–11, `rsi_spec_evolution.py`, and the three complete applications.
 
 ### Hello agent
 

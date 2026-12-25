@@ -18,7 +18,7 @@
 | 10 | `uv run python examples/10_agent_paradigms.py` | [10_agent_paradigms.py](https://github.com/loom-community/loom/blob/main/examples/10_agent_paradigms.py) | `react_agent`、`plan_execute_agent`、`reflexion_agent` 和 `debate_agent`。 |
 | 11 | `uv run python examples/11_multiagent_team.py` | [11_multiagent_team.py](https://github.com/loom-community/loom/blob/main/examples/11_multiagent_team.py) | 多智能体团队：supervisor 委派、对等 handoff、顺序流水线、并行汇聚，共享预算与 journal。 |
 
-04–10 的扩展、范式和 Studio/Workflow 功能已随 `loom-runtime 0.0.8` 发布。
+04–10 的扩展、范式和 Studio/Workflow 功能已随 `loom-runtime 0.0.8` 发布。示例 11 更新：它需要 `main` 源码路径，因为已发布的 `0.0.11` 不包含 `loom.extensions.multiagent`。
 
 ## RSI
 
