@@ -16,6 +16,7 @@
 | 08 | `uv run python examples/08_deep_agent_middleware.py` | [08_deep_agent_middleware.py](https://github.com/loom-community/loom/blob/main/examples/08_deep_agent_middleware.py) | 规划、文件记忆、子 Agent、审批、上下文压缩和 offload 证据。 |
 | 09 | `uv run python examples/09_harness_extensions.py` | [09_harness_extensions.py](https://github.com/loom-community/loom/blob/main/examples/09_harness_extensions.py) | `extensions=` 挂载 MCP 与 Skills，`extension_to_tool` 转换单工具，以及审批和 journal 证据。 |
 | 10 | `uv run python examples/10_agent_paradigms.py` | [10_agent_paradigms.py](https://github.com/loom-community/loom/blob/main/examples/10_agent_paradigms.py) | `react_agent`、`plan_execute_agent`、`reflexion_agent` 和 `debate_agent`。 |
+| 11 | `uv run python examples/11_multiagent_team.py` | [11_multiagent_team.py](https://github.com/loom-community/loom/blob/main/examples/11_multiagent_team.py) | 多智能体团队：supervisor 委派、对等 handoff、顺序流水线、并行汇聚，共享预算与 journal。 |
 
 04–10 的扩展、范式和 Studio/Workflow 功能已随 `loom-runtime 0.0.8` 发布。
 
