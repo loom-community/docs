@@ -11,6 +11,18 @@
 
 After connecting, `discover()` returns external extensions. Each tool description is pinned with a SHA-256 hash. `call()` refreshes discovery when a pin is supplied; a changed description returns `description_hash_changed` and requires fresh approval. MCP server tools still pass the server-side `Policy`; exposing a tool through MCP does not authorize writes or external side effects.
 
+## Startup and reconnect errors
+
+`connect()` and `call()` report failures as `loom.extensions.mcp.MCPError`, so a broken server command is a normal exception rather than a crash:
+
+- The command cannot be spawned (missing executable) raises `MCPError` naming the command, for example `failed to start MCP server [...]: [Errno 2] No such file or directory`.
+- The process starts and then closes stdout (for example a missing script path) raises `MCPError` naming the command and the exit code, for example `MCP server [...] closed stdout (exit code 2); check the command and script path`.
+- Reconnects are bounded by `reconnects` (default `1`, so two attempts) and `timeout` (default `30.0` seconds). Re-initialization after a reconnect runs with retries disabled, so a server that never starts cannot recurse.
+
+!!! warning "Published `0.0.11` still recurses on this path"
+
+    The bounded-reconnect fix is on `main` and is not in the published `loom-runtime` 0.0.11. On 0.0.11, a stdio server that cannot start makes the reconnect branch re-initialize recursively and `connect()` ends with `RecursionError: maximum recursion depth exceeded` instead of a clear `MCPError`. Verify the command and script path first, or use the [source path](../quickstart.md#develop-from-main) until the fix is released.
+
 ## Skills
 
 `SkillLoader().load(path)` reads a `SKILL.md` with simple frontmatter. Metadata includes `name`, `description`, optional `script`, `permissions`, and `scope`. The body is not disclosed until the skill is called. Content and referenced script files are SHA-256 pinned; a changed pin requires approval. Scripts run through `LocalSandbox` and path-valued scripts stay inside the skill directory.

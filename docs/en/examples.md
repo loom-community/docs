@@ -18,7 +18,7 @@ Run from the loom repository root with Python 3.11+ and `uv run`. The shared mod
 | 10 | `uv run python examples/10_agent_paradigms.py` | [10_agent_paradigms.py](https://github.com/loom-community/loom/blob/main/examples/10_agent_paradigms.py) | `react_agent`, `plan_execute_agent`, `reflexion_agent`, and `debate_agent`. |
 | 11 | `uv run python examples/11_multiagent_team.py` | [11_multiagent_team.py](https://github.com/loom-community/loom/blob/main/examples/11_multiagent_team.py) | Multi-agent teams: supervisor delegation, peer handoff, sequential pipeline, and parallel fan-in with a shared budget and journal. |
 
-The extension, paradigm, and Studio/workflow features in 04–10 are included in the published `loom-runtime 0.0.8`.
+The extension, paradigm, and Studio/workflow features in 04–10 are included in the published `loom-runtime 0.0.8`. Example 11 is newer: it needs the `main` source path because `loom.extensions.multiagent` is not in the published `0.0.11`.
 
 ## RSI
 
