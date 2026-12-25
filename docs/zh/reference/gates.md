@@ -17,7 +17,7 @@ LOOM 的保证由验收门执法，不是口号。阶段完成以门禁真跑通
 
 ## 当前状态
 
-- `loom-runtime 0.0.11` 已发布到 PyPI。它在 0.0.10 的 harness/扩展、四种可 resume 的范式、Workflow 恢复/join/预算/fork、Studio 二期控件、模型配置示例和三个完整应用之上，新增下游迁移能力（流式 usage、`raw_result`、`continue_on_tool_error`、`total_tool_calls`、预设 `prepare=`）与健壮性修复。
-- `loom-runtime 0.0.11` 发布提交 [`106e3ba`](https://github.com/loom-community/loom/commit/106e3ba) 上的 [GitHub CI](https://github.com/loom-community/loom/actions/runs/51543333482) 记录为 **483 passed, 6 skipped**。
+- `loom-runtime 0.0.12` 已发布到 PyPI。它在 0.0.11 的下游迁移能力（流式 usage、`raw_result`、`continue_on_tool_error`、`total_tool_calls`、预设 `prepare=`）与健壮性修复之上，新增受治理的多智能体团队扩展和 MCP stdio 启动修复（有界重连，抛出清晰的 `MCPError` 而不是 `RecursionError`）。0.0.10 的基础能力——harness/扩展、四种可 resume 的范式、Workflow 恢复/join/预算/fork、Studio 二期控件、模型配置示例和三个完整应用——保持不变。
+- `loom-runtime 0.0.12` 发布提交 [`9ed0637`](https://github.com/loom-community/loom/commit/9ed0637) 上的 [GitHub CI](https://github.com/loom-community/loom/actions/runs/51781685029) 记录为 **507 passed, 6 skipped**。
 - 外部对比报告见运行时仓库的 [`bench/EXTERNAL-RESULTS.md`](https://github.com/loom-community/loom/blob/main/bench/EXTERNAL-RESULTS.md)。
 - 确定性对抗 benchmark 中，LOOM 控制在未审批写执行、重复副作用、预算超限三项为 **0/0/0**，裸 loop 基线为 **3/3/2**。这是控制器模拟，不是模型或框架排名。详见 [`bench/ADVERSARIAL-RESULTS.md`](https://github.com/loom-community/loom/blob/main/bench/ADVERSARIAL-RESULTS.md)。

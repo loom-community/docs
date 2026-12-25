@@ -1,6 +1,6 @@
 # Multi-agent teams extension
 
-> **Release status:** Merged into `main` with its robustness tests; PyPI release pending. The published `loom-runtime` 0.0.11 does not contain `loom.extensions.multiagent`, so use the [source path](../quickstart.md#develop-from-main) to run this page. The API below matches `loom.extensions.multiagent` in the repository.
+> **Release status:** Included in the published `loom-runtime` 0.0.12. After `pip install loom-runtime==0.0.12`, all four team factories import directly from `loom.extensions.multiagent`; no source checkout is needed for the API below.
 
 `loom.extensions.multiagent` adds four governed team shapes over the same core `AgentLoop`, without changing core. They map the mainstream multi-agent patterns onto LOOM's differentiators: a shared hard-budget ledger, an append-only replayable journal, and approval gates for side effects.
 
@@ -67,4 +67,4 @@ parallel = parallel_team(workers=[optimist, skeptic],
 
 The extension registers through the `loom.extensions` entry point as `multiagent` (kind `team`) with **catalog** trust and `requires_approval=True`; mounting it requires a catalog entry granting `agent.delegate`. It never upgrades core trust or bypasses policy.
 
-Run `uv run python examples/11_multiagent_team.py` for a zero-key deterministic demonstration of all four shapes.
+Run `uv run python examples/11_multiagent_team.py` from the loom repository root for a zero-key deterministic demonstration of all four shapes. With `loom-runtime==0.0.12` installed, `python examples/11_multiagent_team.py` from the same root runs the same demonstration without `uv`; the example script itself ships in the repository, not in the wheel.

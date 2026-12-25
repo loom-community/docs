@@ -19,9 +19,9 @@
 - 进程启动后立刻关闭 stdout（例如脚本路径不存在）抛出 `MCPError` 并带上命令和退出码，例如 `MCP server [...] closed stdout (exit code 2); check the command and script path`。
 - 重连次数由 `reconnects` 限制（默认 `1`，即两次尝试），单次等待由 `timeout` 限制（默认 `30.0` 秒）。重连后的重新初始化会关闭重试，因此始终起不来的 server 不会递归。
 
-!!! warning "已发布的 `0.0.11` 在这条路径上仍会递归"
+!!! note "已发布的 `0.0.12` 已修复"
 
-    有界重连修复在 `main` 上，尚未进入已发布的 `loom-runtime` 0.0.11。在 0.0.11 上，stdio server 起不来会让重连分支递归地重新初始化，`connect()` 最终抛出 `RecursionError: maximum recursion depth exceeded`，而不是清晰的 `MCPError`。请先核对命令和脚本路径，或在修复发布前使用[源码路径](../quickstart.md#main)。
+    有界重连修复已随 PyPI 上的 `loom-runtime` 0.0.12 发布：stdio server 起不来时抛出清晰的 `MCPError`，带上命令、脚本路径和退出码，不再递归。0.0.11 及更早版本在这条路径上仍以 `RecursionError: maximum recursion depth exceeded` 收场，请升级到 0.0.12，并先核对命令和脚本路径。
 
 ## Skills
 

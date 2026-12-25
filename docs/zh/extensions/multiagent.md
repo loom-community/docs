@@ -1,6 +1,6 @@
 # 多智能体团队扩展
 
-> **发布状态：** 已连同健壮性测试合入 `main`；PyPI 发布待定。已发布的 `loom-runtime` 0.0.11 不包含 `loom.extensions.multiagent`，运行本页代码请使用[源码路径](../quickstart.md#main)。下述 API 与仓库中的 `loom.extensions.multiagent` 一致。
+> **发布状态：** 已随已发布的 `loom-runtime` 0.0.12 提供。`pip install loom-runtime==0.0.12` 之后，四个 team 工厂可直接从 `loom.extensions.multiagent` 导入；运行下述 API 不再需要源码路径。
 
 `loom.extensions.multiagent` 在不改动 core 的前提下，基于同一个核心 `AgentLoop` 提供四种受治理团队形态，把主流 multi-agent 模式映射到 LOOM 的差异化能力：共享硬预算账本、可重放的 append-only journal、副作用审批门禁。
 
@@ -67,4 +67,4 @@ parallel = parallel_team(workers=[optimist, skeptic],
 
 扩展经 `loom.extensions` entry point 注册为 `multiagent`（kind `team`），**catalog** 信任且 `requires_approval=True`；挂载需 catalog 条目授予 `agent.delegate`。它绝不升级 core 信任或绕过 policy。
 
-运行 `uv run python examples/11_multiagent_team.py` 查看四种形态的零 key 确定性演示。
+在 loom 仓库根目录运行 `uv run python examples/11_multiagent_team.py` 查看四种形态的零 key 确定性演示。装好 `loom-runtime==0.0.12` 后，在同一根目录用 `python examples/11_multiagent_team.py` 也能跑同一份演示，无需 `uv`；示例脚本本身只在仓库中，不随 wheel 分发。

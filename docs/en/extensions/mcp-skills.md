@@ -19,9 +19,9 @@ After connecting, `discover()` returns external extensions. Each tool descriptio
 - The process starts and then closes stdout (for example a missing script path) raises `MCPError` naming the command and the exit code, for example `MCP server [...] closed stdout (exit code 2); check the command and script path`.
 - Reconnects are bounded by `reconnects` (default `1`, so two attempts) and `timeout` (default `30.0` seconds). Re-initialization after a reconnect runs with retries disabled, so a server that never starts cannot recurse.
 
-!!! warning "Published `0.0.11` still recurses on this path"
+!!! note "Fixed in the published `0.0.12`"
 
-    The bounded-reconnect fix is on `main` and is not in the published `loom-runtime` 0.0.11. On 0.0.11, a stdio server that cannot start makes the reconnect branch re-initialize recursively and `connect()` ends with `RecursionError: maximum recursion depth exceeded` instead of a clear `MCPError`. Verify the command and script path first, or use the [source path](../quickstart.md#develop-from-main) until the fix is released.
+    The bounded-reconnect fix ships in `loom-runtime` 0.0.12 on PyPI: a stdio server that cannot start raises a clear `MCPError` naming the command, the script path, and the exit code instead of recursing. Versions 0.0.11 and earlier still end with `RecursionError: maximum recursion depth exceeded` on this path, so upgrade to 0.0.12 and check the command and script path first.
 
 ## Skills
 
