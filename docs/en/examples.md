@@ -16,6 +16,7 @@ Run from the loom repository root with Python 3.11+ and `uv run`. The shared mod
 | 08 | `uv run python examples/08_deep_agent_middleware.py` | [08_deep_agent_middleware.py](https://github.com/loom-community/loom/blob/main/examples/08_deep_agent_middleware.py) | Planning, filesystem memory, subagents, approvals, context compaction, and offload evidence. |
 | 09 | `uv run python examples/09_harness_extensions.py` | [09_harness_extensions.py](https://github.com/loom-community/loom/blob/main/examples/09_harness_extensions.py) | `extensions=` mounts MCP and Skills, `extension_to_tool` adapts one tool, approvals and journal evidence. |
 | 10 | `uv run python examples/10_agent_paradigms.py` | [10_agent_paradigms.py](https://github.com/loom-community/loom/blob/main/examples/10_agent_paradigms.py) | `react_agent`, `plan_execute_agent`, `reflexion_agent`, and `debate_agent`. |
+| 11 | `uv run python examples/11_multiagent_team.py` | [11_multiagent_team.py](https://github.com/loom-community/loom/blob/main/examples/11_multiagent_team.py) | Multi-agent teams: supervisor delegation, peer handoff, sequential pipeline, and parallel fan-in with a shared budget and journal. |
 
 The extension, paradigm, and Studio/workflow features in 04–10 are included in the published `loom-runtime 0.0.8`.
 
