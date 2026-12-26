@@ -51,7 +51,7 @@ plugins:
             loomia: loomia
             loomia-train: loomia-train
             Extensions: 扩展
-            RSI (loom-rsi): RSI（loom-rsi）
+            RSI (loom-evolve): RSI（loom-evolve）
             MCP and Skills extensions: MCP 与 Skills 扩展
             Multi-agent teams: 多智能体团队
             Harness paradigms: Harness 范式预设
@@ -74,7 +74,7 @@ nav:
   - Extensions:
       - MCP and Skills extensions: en/extensions/mcp-skills.md
       - Multi-agent teams: en/extensions/multiagent.md
-      - RSI (loom-rsi): en/extensions/rsi.md
+      - RSI (loom-evolve): en/extensions/rsi.md
   - Harness paradigms: en/harness/paradigms.md
   - Workflow engine and Studio: en/workflow-studio.md
 extra:

@@ -17,6 +17,6 @@
 | `loom.extensions.mcp` / `loom.extensions.skills` | MCP client/server transports, `SKILL.md` loading, sandbox execution, and `builtin`/`catalog`/`external` trust with hash pinning. |
 | `loom.middleware` | Planning (with a declared `write_plan` step schema), filesystem memory, summarization/context offload, subagent delegation, usage, key pool, and tracing middleware. |
 | Studio | Studio second phase: forms, templates, step/breakpoint journal debugging, layout/minimap, undo/redo, AST import, runnable export, and round-trip hash preservation. |
-| RSI extension | Experimental governed scaffold-evolution harness, now the standalone [loom-rsi](https://github.com/loom-community/loom-rsi) project; off by default, catalog trust, approval required. Real-model result was negative; no candidate promoted. See [RSI extension](../extensions/rsi.md). |
+| RSI extension | Experimental governed scaffold-evolution harness, now the standalone [loom-evolve](https://github.com/loom-community/loom-evolve) project; off by default, catalog trust, approval required. Real-model result was negative; no candidate promoted. See [RSI extension](../extensions/rsi.md). |
 
 These layers sit above the minimal core and keep the runtime loop small.
