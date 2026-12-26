@@ -56,6 +56,8 @@ LOOM_REAL_MODEL=0 uv run python examples/rsi_spec_evolution.py
 
 引擎提供 `GovernedBoundary` 适配器（`loom_evolve.boundary`）：候选的静态校验、提交与晋升全部委托运行时 `SpecBoundary`，boundary journal 落盘；密封评测助手委托 `SealedEval`。
 
+引擎另提供三个研究模块（协议与诚实局限见仓库 `docs/protocols/`）：`baselines`（预算匹配的安慰剂/best-of-N/majority-vote/IID/单步基线臂与等成本对照）、`curation`（任务区分度分类 Easy/Optimizable/Impossible/Flaky，不弱化校准门禁）、`gepa_adapter`（GEPA 兼容两方法 adapter，反思数据仅脱敏 dev 失败；真实 gepa 端到端尚未验证）。
+
 ## 可进化对象与宪法层
 
 提议只能对以下对象施加受限 patch：配置允许的节点类型和结构范围内的 `WorkflowSpec`、允许工作流节点的 prompt 文本、允许的候选 harness 字段。

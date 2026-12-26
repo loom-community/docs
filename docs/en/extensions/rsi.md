@@ -56,6 +56,8 @@ LOOM_REAL_MODEL=0 uv run python examples/rsi_spec_evolution.py
 
 The engine ships a `GovernedBoundary` adapter (`loom_evolve.boundary`): candidate validation, submission, and promotion all delegate to the runtime `SpecBoundary`, with the boundary journal persisted to disk; sealed-evaluation helpers delegate to `SealedEval`.
 
+The engine also ships three research modules (protocols and honest limitations in the repository's `docs/protocols/`): `baselines` (budget-matched placebo/best-of-N/majority-vote/IID/single-step arms with equal-cost comparison), `curation` (task-discrimination classification Easy/Optimizable/Impossible/Flaky that never relaxes calibration gates), and `gepa_adapter` (a GEPA-compatible two-method adapter whose reflective data contains only sanitized dev failures; end-to-end validation against real gepa is still pending).
+
 ## What may evolve and the constitutional layer
 
 A proposal may apply only a constrained patch to: the `WorkflowSpec` within the configured node and structure allow-list, prompt text in allowed workflow nodes, and permitted candidate harness fields.
