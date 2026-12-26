@@ -84,7 +84,7 @@ This prints `distilled: 1001 full: 2000`, then `None done`. A second tool call w
 
 ## Start with examples 01–03
 
-See the [Examples](examples.md) page for 01–11 and the three complete applications; the RSI example now lives in the standalone [loom-rsi](https://github.com/loom-community/loom-rsi) project.
+See the [Examples](examples.md) page for 01–11 and the three complete applications; the RSI example now lives in the standalone [loom-evolve](https://github.com/loom-community/loom-evolve) project.
 
 ### Hello agent
 
