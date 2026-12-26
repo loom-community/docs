@@ -17,6 +17,6 @@
 | `loom.extensions.mcp` / `loom.extensions.skills` | MCP client/server transports, `SKILL.md` loading, sandbox execution, and `builtin`/`catalog`/`external` trust with hash pinning. |
 | `loom.middleware` | Planning (with a declared `write_plan` step schema), filesystem memory, summarization/context offload, subagent delegation, usage, key pool, and tracing middleware. |
 | Studio | Studio second phase: forms, templates, step/breakpoint journal debugging, layout/minimap, undo/redo, AST import, runnable export, and round-trip hash preservation. |
-| RSI extension | Experimental governed scaffold-evolution harness, now the standalone [loom-evolve](https://github.com/loom-community/loom-evolve) project; off by default, catalog trust, approval required. Real-model result was negative; no candidate promoted. See [RSI extension](../extensions/rsi.md). |
+| `loom.workflow.governance` | Runtime-enforced self-modification boundary (`SpecBoundary`/`MutationPolicy`/`SealedEval`): budget reservation before calls, journaled submission and promotion, named-human approval. The evolution engine lives in the separate [loom-evolve](../extensions/rsi.md) package; real-model result was negative, no candidate promoted. |
 
 These layers sit above the minimal core and keep the runtime loop small.
