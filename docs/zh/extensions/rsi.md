@@ -1,5 +1,11 @@
 # RSI 扩展
 
+> **已迁至独立项目。** RSI 现位于
+> [`loom-community/loom-rsi`](https://github.com/loom-community/loom-rsi)（包名
+> `loom_rsi`），以库的形式依赖 `loom-runtime`。它不再随 `loom-runtime` 发布，LOOM
+> core 也从不 import 它。扩展的行为与治理契约不变，只是归属与导入路径迁移
+> （`loom.extensions.rsi` → `loom_rsi`）。
+
 ## 定位与状态
 
 RSI（递归式自我改进）是一个**受治理的 scaffold 进化实验**。它用于测试工作流规范的受限变更，不表示 LOOM 已经获得自我改进能力。
@@ -44,13 +50,20 @@ sealed 评估任务与提议者上下文隔离。sealed 评估前，runner 校�
 
 ## 运行方式
 
+从独立仓库 [`loom-rsi`](https://github.com/loom-community/loom-rsi) 安装（会一并引入
+`loom-runtime`）：
+
+```bash
+uv sync --extra dev
+```
+
 仓库示例使用确定性 fixture，不需要 API key：
 
 ```bash
 uv run python examples/rsi_spec_evolution.py
 ```
 
-当前支持的 scaffold 接口是显式构造的 programmatic API；模块的 `run` CLI 仍是骨架。真实实验 runner 必须显式配置 sealed 承诺、冻结的任务和配置协议、由宿主提供的凭据以及硬预算门禁。不得把 key 写入源码、archive、journal 或报告。
+当前支持的 scaffold 接口是显式构造的 programmatic API；`python -m loom_rsi` CLI 仍是骨架。真实实验 runner 必须显式配置 sealed 承诺、冻结的任务和配置协议、由宿主提供的凭据以及硬预算门禁。不得把 key 写入源码、archive、journal 或报告。
 
 ## M4 真实实验：阴性结论
 

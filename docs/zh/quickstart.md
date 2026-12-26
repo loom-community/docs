@@ -84,7 +84,7 @@ asyncio.run(main())
 
 ## 从 01–03 开始
 
-完整 [Examples](examples.md) 页面覆盖 01–11、`rsi_spec_evolution.py` 和三个完整应用。
+完整 [Examples](examples.md) 页面覆盖 01–11 和三个完整应用；RSI 示例已迁至独立项目 [loom-rsi](https://github.com/loom-community/loom-rsi)。
 
 ### Hello agent
 
