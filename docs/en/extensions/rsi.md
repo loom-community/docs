@@ -1,5 +1,12 @@
 # RSI extension
 
+> **Moved to a standalone project.** RSI now lives in
+> [`loom-community/loom-rsi`](https://github.com/loom-community/loom-rsi) (package
+> `loom_rsi`), which depends on `loom-runtime` as a library. It is no longer shipped
+> inside `loom-runtime`, and the LOOM core never imports it. The extension's behavior
+> and governance contract are unchanged; only its home and import path moved
+> (`loom.extensions.rsi` → `loom_rsi`).
+
 ## Position and status
 
 RSI (recursive self-improvement) is a **governed scaffold evolution experiment**. It tests constrained changes to workflow specifications. It does not claim that LOOM has acquired self-improvement capability.
@@ -44,13 +51,21 @@ All three produce the same constrained patch representation and pass the same va
 
 ## Running it
 
+Install the standalone package from the
+[`loom-rsi`](https://github.com/loom-community/loom-rsi) repository (it pulls in
+`loom-runtime`):
+
+```bash
+uv sync --extra dev
+```
+
 The repository example uses deterministic fixtures and requires no API key:
 
 ```bash
 uv run python examples/rsi_spec_evolution.py
 ```
 
-The programmatic API is the supported scaffold interface. The module `run` CLI remains a skeleton. A real experiment runner must be explicitly configured with a sealed commitment, frozen task and configuration protocol, host-supplied credentials, and hard budget gates. Never put keys in source, archives, journals, or reports.
+The programmatic API is the supported scaffold interface. The `python -m loom_rsi` CLI remains a skeleton. A real experiment runner must be explicitly configured with a sealed commitment, frozen task and configuration protocol, host-supplied credentials, and hard budget gates. Never put keys in source, archives, journals, or reports.
 
 ## M4 real experiment: negative result
 

@@ -17,6 +17,6 @@
 | `loom.extensions.mcp` / `loom.extensions.skills` | MCP client/server 传输、`SKILL.md` 加载、沙箱执行，以及 `builtin`/`catalog`/`external` 信任与 hash 锁定。 |
 | `loom.middleware` | 规划（`write_plan` 已声明 step schema）、文件系统记忆、摘要/上下文卸载、子 agent 委派、用量、key pool 和 tracing middleware。 |
 | Studio | Studio 二期：表单、模板、单步/断点 journal 调试、布局/小地图、撤销重做、AST 导入、可运行导出和往返 hash 不变。 |
-| RSI extension | 实验性受治理 scaffold 进化 harness；默认关闭、catalog 信任、需审批。真实模型结果为阴性，无候选晋升。见 [RSI 扩展](../extensions/rsi.md)。 |
+| RSI extension | 实验性受治理 scaffold 进化 harness，现为独立项目 [loom-rsi](https://github.com/loom-community/loom-rsi)；默认关闭、catalog 信任、需审批。真实模型结果为阴性，无候选晋升。见 [RSI 扩展](../extensions/rsi.md)。 |
 
 这些层位于极小核心之上，保持 runtime loop 简洁。

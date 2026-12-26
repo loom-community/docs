@@ -28,7 +28,7 @@ journal 是 append-only：工具执行前记 intent、执行后记 outcome。int
 
 工作流是数据：带版本、hash 寻址的 spec，十种节点（`rule`、`skill`、`llm`、`agent`、`gate`、`human`、`branch`、`parallel`、`loop`、`subworkflow`）、带 reducer 的类型化状态、白名单条件表达式语言，以及静态校验（报告 28 个不同的结构化 error code，另有 warning 级）。`parallel` 是汇聚标记——拓扑表达扇出；多入边默认 OR，AND 汇聚必须显式。布局（画布坐标）是独立文档，永不影响 `spec_hash`。
 
-Builder API、可视化 Studio 画布、harness 预设产出同一份 spec，代码导出往返 hash 不变。Studio 是 WorkflowSpec 的可视化编辑与调试器，可通过 AST 导入 Python Agent 代码、编辑编排并导出可运行脚本。可选的 [RSI extension](../extensions/rsi.md) 是受治理的 scaffold 进化实验，默认关闭，不能修改 Core policy、预算、evaluator、journal、sealed 任务或晋升门禁。
+Builder API、可视化 Studio 画布、harness 预设产出同一份 spec，代码导出往返 hash 不变。Studio 是 WorkflowSpec 的可视化编辑与调试器，可通过 AST 导入 Python Agent 代码、编辑编排并导出可运行脚本。可选的 [RSI extension](../extensions/rsi.md)（现为独立项目 [loom-rsi](https://github.com/loom-community/loom-rsi)）是受治理的 scaffold 进化实验，默认关闭，不能修改 Core policy、预算、evaluator、journal、sealed 任务或晋升门禁。
 
 ## Harness 预设与扩展
 
