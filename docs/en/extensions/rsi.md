@@ -2,7 +2,7 @@
 
 ## Position and status
 
-RSI (recursive self-improvement) is a **governed scaffold evolution experiment**. It does not claim that LOOM has acquired self-improvement capability. Since `loom-runtime 0.0.12` the project is split into three layers:
+RSI (recursive self-improvement) is a **governed scaffold evolution experiment**. It does not claim that LOOM has acquired self-improvement capability. Since `loom-runtime 0.0.13` the project is split into three layers:
 
 - **loom-runtime (this framework)** keeps governance mechanism only: the replayable journal, policy approvals, hard budgets, and the runtime-enforced self-modification boundary `loom.workflow.governance` added in 0.0.13.
 - **loom-evolve (independent evolution engine)**: the evolution loop, candidate archive, selection strategies, and experiment protocols live in the separate repository [loom-community/loom-evolve](https://github.com/loom-community/loom-evolve) (Apache-2.0, `import loom_evolve`, depends on loom-runtime).

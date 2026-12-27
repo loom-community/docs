@@ -1,16 +1,35 @@
 # LOOM documentation
 
+[English](README.md) | [简体中文](README.zh-CN.md)
+
 This repository contains the bilingual tutorial site for the LOOM (Loop Orchestration & Operations Management) ecosystem.
+
+The published site is available at <https://loom-community.github.io/docs/>. The Chinese site is at <https://loom-community.github.io/docs/zh/>.
+
+## What the site covers
+
+| Section | Content |
+| --- | --- |
+| loom-runtime | Quickstart, concepts, module and gate reference, examples |
+| loom-code | Governed Rust coding agent: install, configuration, governance |
+| loom-agent | Multi-endpoint personal agent and its governance kernel |
+| loomia / loomia-train | Hand-written tiny LLM and its training companion |
+| Extensions | MCP and Skills, multi-agent teams, RSI and loom-evolve |
+| Harness paradigms | ReAct, plan-execute, reflexion, debate presets |
+| Workflow engine and Studio | WorkflowSpec, Runner, and the visual canvas |
+
+Every page exists in both languages: `docs/en/` and `docs/zh/` mirror each other, and the
+navigation is defined once in `mkdocs.yml` with Chinese nav translations.
 
 ## Contents
 
 - `docs/en/` — English tutorials and guides
 - `docs/zh/` — Simplified Chinese tutorials and guides
 - `docs/assets/` — site assets
+- `docs/plans/` — internal planning notes, excluded from the published site
+- `docs/requirements.txt` — MkDocs, Material theme, and the static i18n plugin
 - `mkdocs.yml` — MkDocs and bilingual navigation configuration
 - `.github/workflows/pages.yml` — GitHub Pages deployment workflow
-
-The published site is available at <https://loom-community.github.io/docs/>. The Chinese site is at <https://loom-community.github.io/docs/zh/>.
 
 ## Local development
 
@@ -29,9 +48,26 @@ Before opening a pull request, run the strict build:
 mkdocs build --strict
 ```
 
+The same strict build runs in `.github/workflows/pages.yml` on every push to `main` that touches
+`docs/**`, `mkdocs.yml`, or the workflow itself, and the built `site/` is deployed to GitHub Pages.
+`workflow_dispatch` can trigger a deployment manually.
+
 ## Contributing
 
 Update the English and Chinese pages together when the content is bilingual. Keep navigation changes in `mkdocs.yml`, use relative links for pages in this repository, and keep examples aligned with the corresponding project README. Pull requests should include a successful `mkdocs build --strict` result.
+
+Document only released, implemented behavior. Numbers (test counts, versions, benchmark results)
+must come from a real run; label exploratory results as such.
+
+## Related repositories
+
+- [`loom`](https://github.com/loom-community/loom) — the runtime (`pip install loom-runtime`)
+- [`loom-code`](https://github.com/loom-community/loom-code) — governed Rust coding agent
+- [`loom-agent`](https://github.com/loom-community/loom-agent) — personal agent governance kernel
+- [`loom-evolve`](https://github.com/loom-community/loom-evolve) — governed evolution experiments
+- [`loomia`](https://github.com/loom-community/loomia) and
+  [`loomia-train`](https://github.com/loom-community/loomia-train) — hand-written LLM teaching pair
+- [`.github`](https://github.com/loom-community/.github) — the organization profile
 
 ## License
 

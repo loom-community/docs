@@ -2,7 +2,7 @@
 
 ## 定位与状态
 
-RSI（递归式自我改进）是一个**受治理的 scaffold 进化实验**，不表示 LOOM 已经获得自我改进能力。自 `loom-runtime 0.0.12` 起项目按三层切分：
+RSI（递归式自我改进）是一个**受治理的 scaffold 进化实验**，不表示 LOOM 已经获得自我改进能力。自 `loom-runtime 0.0.13` 起项目按三层切分：
 
 - **loom-runtime（本框架）**：只保留治理机制——可重放 journal、policy 审批、硬预算，以及 0.0.13 新增的运行时强制自修改边界 `loom.workflow.governance`。
 - **loom-evolve（独立进化引擎）**：进化循环、候选档案、选择策略与实验协议位于独立仓库 [loom-community/loom-evolve](https://github.com/loom-community/loom-evolve)（Apache-2.0，`import loom_evolve`，依赖 loom-runtime）。

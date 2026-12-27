@@ -4,10 +4,10 @@
 
 ## 使用已发布的包
 
-`loom-runtime` 0.0.12 已发布到 PyPI，许可证为 Apache-2.0：
+`loom-runtime` 0.0.13 已发布到 PyPI，许可证为 Apache-2.0：
 
 ```bash
-pip install loom-runtime==0.0.12
+pip install loom-runtime==0.0.13
 ```
 
 导入名为 `loom`：
