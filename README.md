@@ -21,6 +21,16 @@ The published site is available at <https://loom-community.github.io/docs/>. The
 Every page exists in both languages: `docs/en/` and `docs/zh/` mirror each other, and the
 navigation is defined once in `mkdocs.yml` with Chinese nav translations.
 
+Each language currently has 15 pages with identical relative paths:
+
+| Area | Pages (relative to `docs/en/` or `docs/zh/`) |
+| --- | --- |
+| Home | `index.md` |
+| loom-runtime | `quickstart.md`, `concepts.md`, `reference/modules.md`, `reference/gates.md`, `examples.md` |
+| Projects | `loom-code.md`, `loom-agent.md`, `loomia.md`, `loomia-train.md` |
+| Extensions | `extensions/mcp-skills.md`, `extensions/multiagent.md`, `extensions/rsi.md` |
+| Harness and workflow | `harness/paradigms.md`, `workflow-studio.md` |
+
 ## Contents
 
 - `docs/en/` — English tutorials and guides
@@ -51,6 +61,7 @@ mkdocs build --strict
 The same strict build runs in `.github/workflows/pages.yml` on every push to `main` that touches
 `docs/**`, `mkdocs.yml`, or the workflow itself, and the built `site/` is deployed to GitHub Pages.
 `workflow_dispatch` can trigger a deployment manually.
+The English site is built into `site/` and the Chinese site into `site/zh/`.
 
 ## Contributing
 

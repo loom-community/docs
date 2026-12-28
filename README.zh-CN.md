@@ -21,6 +21,16 @@
 每个页面都有两种语言：`docs/en/` 与 `docs/zh/` 一一对应，导航只在 `mkdocs.yml` 里定义一次，
 中文导航用 `nav_translations` 提供。
 
+目前每种语言各 15 个页面，相对路径完全一致：
+
+| 栏目 | 页面（相对 `docs/en/` 或 `docs/zh/`） |
+| --- | --- |
+| 首页 | `index.md` |
+| loom-runtime | `quickstart.md`、`concepts.md`、`reference/modules.md`、`reference/gates.md`、`examples.md` |
+| 各项目 | `loom-code.md`、`loom-agent.md`、`loomia.md`、`loomia-train.md` |
+| 扩展 | `extensions/mcp-skills.md`、`extensions/multiagent.md`、`extensions/rsi.md` |
+| Harness 与 workflow | `harness/paradigms.md`、`workflow-studio.md` |
+
 ## 目录
 
 - `docs/en/` —— 英文教程与指南
@@ -50,6 +60,7 @@ mkdocs build --strict
 
 `.github/workflows/pages.yml` 在每次 push 到 `main` 且改动 `docs/**`、`mkdocs.yml` 或工作流本身时
 执行同一条严格构建，并把构建出的 `site/` 部署到 GitHub Pages；也可以用 `workflow_dispatch` 手动触发。
+英文站构建到 `site/`，中文站构建到 `site/zh/`。
 
 ## 参与贡献
 
