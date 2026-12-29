@@ -2,6 +2,8 @@
 
 在 loom 仓库根目录、Python 3.11+ 环境中使用 `uv run`。共享模型契约为：优先 `LOOM_MODEL_API_KEY`，回退 `OPENAI_API_KEY`；未设置 `LOOM_REAL_MODEL` 时，有 key 自动真实模式、无 key 使用确定性 `ScriptedModel`；`=0` 强制 scripted，`=1` 要求 key，其他值报错。`LOOM_MODEL_BASE_URL` 和 `LOOM_MODEL` 可选。启动行只显示模型名和主机。05、06 不使用 LLM；sell 默认 fixture，只有 `LOOM_REAL_SEARCH=1` 才启用 `ddgs site:` 搜索。
 
+示例保持这套环境变量契约。基于 `main`（commit `74cf17b`）开发时，你自己的代码可以改为把 `api_key`/`base_url`/`model` 直接传给组装预设或 `OpenAICompatibleModel`；见[在代码中配置模型](quickstart.md)。
+
 ## 编号示例
 
 | 示例 | 运行命令 | 源码 | 展示内容 |

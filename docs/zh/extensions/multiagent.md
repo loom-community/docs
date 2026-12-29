@@ -4,6 +4,8 @@
 
 `loom.extensions.multiagent` 在不改动 core 的前提下，基于同一个核心 `AgentLoop` 提供四种受治理团队形态，把主流 multi-agent 模式映射到 LOOM 的差异化能力：共享硬预算账本、可重放的 append-only journal、副作用审批门禁。
 
+`AgentSpec.model` 传入的是模型实例，如 `ScriptedModel(...)` 或 `OpenAICompatibleModel(...)`，不是模型名字符串。`main` 上的模型名简写只适用于 `loom.harness` 的四个组装预设；见[在代码中配置模型](../quickstart.md)。
+
 | 工厂 | 模式 | 主流对应 |
 | --- | --- | --- |
 | `supervisor_team` | orchestrator-workers，经 `delegate_<worker>` 工具委派 | Anthropic orchestrator-workers、LangGraph supervisor、OpenAI Agents SDK「agents as tools」 |

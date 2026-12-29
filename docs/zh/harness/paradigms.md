@@ -4,6 +4,8 @@
 
 四种预设共享核心 journal、Policy 门禁和用量账本。与 `simple_agent` 相比，它们增加了明确的控制环语义，因此会增加 journal 事件、模型轮次或预算用量。
 
+四种范式预设都要求 `model=` 传入模型实例，如 `ScriptedModel(...)` 或 `OpenAICompatibleModel(...)`。`main` 上的模型名 / `api_key=` / `base_url=` 简写只适用于四个组装预设；见[在代码中配置模型](../quickstart.md)。
+
 | 预设 | 适用场景 | 增加的语义与成本 |
 | --- | --- | --- |
 | `react_agent` | 需要明确的 thought/action/observation 轨迹。 | 有界轨迹和硬 `max_steps`；journal 事件更多。 |

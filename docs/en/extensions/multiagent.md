@@ -4,6 +4,8 @@
 
 `loom.extensions.multiagent` adds four governed team shapes over the same core `AgentLoop`, without changing core. They map the mainstream multi-agent patterns onto LOOM's differentiators: a shared hard-budget ledger, an append-only replayable journal, and approval gates for side effects.
 
+`AgentSpec.model` takes a model instance, such as `ScriptedModel(...)` or `OpenAICompatibleModel(...)` — not a model name string. The name-string shortcut on `main` applies only to the four `loom.harness` assembly presets; see [Model configuration in code](../quickstart.md#model-configuration-in-code).
+
 | Factory | Pattern | Mainstream analogue |
 | --- | --- | --- |
 | `supervisor_team` | Orchestrator-workers via `delegate_<worker>` tools | Anthropic orchestrator-workers, LangGraph supervisor, OpenAI Agents SDK "agents as tools" |

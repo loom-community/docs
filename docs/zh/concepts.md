@@ -34,6 +34,8 @@ Builder API、可视化 Studio 画布、harness 预设产出同一份 spec，代
 
 四种内置范式（`react_agent`、`plan_execute_agent`、`reflexion_agent`、`debate_agent`）见 [Harness 范式预设](harness/paradigms.md)。更大的预设（`simple_agent`、`deep_agent`、`coding_agent`、`research_agent`）是 middleware 之上的组装配方——规划、文件系统工作记忆、受约束的子 agent 委派和上下文卸载——不是独立运行时。[MCP 与 Skills](extensions/mcp-skills.md) 按 `builtin`、`catalog`、`external` 三级信任加载；外部工具默认需审批、描述/内容 hash 锁定，输出标记不可信。
 
+在 `main`（commit `74cf17b`，尚未随发布包提供）上，四个组装预设还接受把 `model=` 传成模型名字符串或省略，并可选 `api_key=`/`base_url=`，省略字段逐个回退环境变量；范式预设仍要求传入模型实例。见[在代码中配置模型](quickstart.md)。
+
 ## 运行时流式与 context 注入
 
 `Agent.run_stream(prompt)` 会在 loop 执行过程中实时产出运行事件。文本片段、工具参数和工具完成事件先到达，最后一项是正常运行结果。
@@ -109,6 +111,29 @@ OpenAI 兼容适配器默认流式产出 token 片段，并把工具调用历史
 !!! warning "两个 `simple_agent` 同名入口"
 
     `loom.simple_agent` 是不带 harness middleware 或扩展的核心工厂，会发出 deprecation warning。`loom.harness.simple_agent` 才是文档化 harness 路径的预设入口。使用预设时请明确导入 harness 名称。
+
+## 多轮 Agent 运行
+
+`Agent` 把会话状态保存在 `agent.loop.messages`。对同一个 agent 再次 `await agent.run(...)` 会把新 prompt 追加进这段历史，因此后续轮次能看到先前的 prompt 和工具交互：
+
+```python
+import asyncio
+from loom import Budget, ScriptedModel
+from loom.harness import simple_agent
+
+async def main():
+    agent = simple_agent(model=ScriptedModel(["first answer", "second answer"]),
+                         budget=Budget(steps=10))
+    first = await agent.run("Question one")
+    second = await agent.run("Question two")
+    print(first.output, second.output)
+
+asyncio.run(main())
+```
+
+- 同一个 agent 的多次运行共享用量账本和 step 预算：第二次运行消耗剩余预算，超限以常规结构化 stop reason 停止（step 维度为 `steps_exceeded`）。要开启隔离会话，请新建 agent；经 `as_tool` 委派时每次调用本就新建 loop、消息历史和账本。
+- 在单次运行内，`await agent.loop.steer(message)` 会在下一个模型轮次前注入一条 user 消息。`await agent.loop.follow_up(message)` 排队的 user 消息会在模型给出终局回复时追加进历史；在 commit `74cf17b` 上，该次运行仍以该回复结束，排队的消息由下一次 `run()` 接续看到。
+- 在 `main` 的 commit `74cf17b` 上，终局 assistant 回复通过 `LoopResult.output` 返回，但不会追加进 `agent.loop.messages`；那里只记录 user prompt 以及 assistant 的 tool-call/tool-result 消息。若下一轮需要看到上一轮答案，请自行追加：`agent.loop.messages.append({"role": "assistant", "content": first.output})`。
 
 ## 中间件消融结论与使用建议
 

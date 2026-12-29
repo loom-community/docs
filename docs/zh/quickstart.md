@@ -43,9 +43,35 @@ uv run --extra dev pytest -x -q
 
 ## 官方 OpenAI SDK 适配
 
-`OpenAICompatibleModel` 基于官方 `openai` SDK（`AsyncOpenAI` Chat Completions）。`OpenAICompatibleModel.from_env()` 读取上述变量，支持任意 OpenAI 兼容端点。模块名是 `loom.models.openai_compatible`。
+`OpenAICompatibleModel` 基于官方 `openai` SDK（`AsyncOpenAI` Chat Completions）。`OpenAICompatibleModel.from_env()` 读取上述变量，支持任意 OpenAI 兼容端点。模块名是 `loom.models.openai_compatible`。已发布的 0.0.13 包中构造函数要求显式传入 `base_url=` 与 `model=`，按环境变量配置请用 `from_env()`；`main` 上的构造函数还支持下文的参数化写法。
 
 0.0.11 起适配器还能扛住 provider 的畸形输出：tool-call 参数不是合法 JSON 时抛出 `InvalidToolArguments` 而不是中断整轮运行，loop 会在 step 预算内重新询问模型，且绝不用无法解析的参数执行工具。适配器自己创建的 client 在请求结束后关闭；调用方注入的 `AsyncOpenAI` client 仍归调用方所有。
+
+## 在代码中配置模型
+
+> **发布状态：** 参数化初始化已在 `main`（commit `74cf17b`）上，尚未随 PyPI 发布。使用 `loom-runtime==0.0.13` 时，请通过上述环境变量配置模型，或传入模型实例，如 `ScriptedModel` 或 `OpenAICompatibleModel.from_env()`。
+
+在 `main` 上，四个组装预设（`loom.harness` 的 `simple_agent`、`deep_agent`、`research_agent`、`coding_agent`）和 `OpenAICompatibleModel` 直接接受 `api_key`、`base_url`、`model` 参数，不再依赖环境变量：
+
+```python
+import os
+from loom.harness import simple_agent
+from loom.models import OpenAICompatibleModel
+
+agent = simple_agent(model="gpt-4o-mini", api_key="sk-your-key",
+                     base_url="https://api.openai.com/v1")
+
+os.environ["LOOM_MODEL_API_KEY"] = "sk-your-key"
+agent = simple_agent()  # 逐字段回退环境变量
+
+model = OpenAICompatibleModel(api_key="sk-your-key",
+                              base_url="https://api.deepseek.com/v1",
+                              model="deepseek-chat")
+```
+
+对预设来说，`model=` 可以是模型实例（原样使用，行为不变）、模型名字符串，或省略；后两种会构造一个 `OpenAICompatibleModel`。显式参数优先，省略的字段逐个回退：`api_key` 回退 `LOOM_MODEL_API_KEY` 再 `OPENAI_API_KEY`，`base_url` 回退 `LOOM_MODEL_BASE_URL` 再 `https://api.openai.com/v1`，`model` 回退 `LOOM_MODEL` 再 `gpt-4o-mini`。两种错误配置会在构造时抛出明确的 `ValueError`：构造依赖 provider 的 agent 但任何来源都没有 key；以及把模型实例与 `api_key=`/`base_url=` 混用（此时应直接配置实例本身）。key 永不写入 journal 或日志。`OpenAICompatibleModel.from_env()` 仍然可用，等价于 `OpenAICompatibleModel()`。
+
+模型名字符串的简写只适用于四个组装预设。[范式预设](harness/paradigms.md)与[多智能体团队](extensions/multiagent.md)的 `AgentSpec` 仍要求传入模型实例：使用 `ScriptedModel(...)` 或 `OpenAICompatibleModel(api_key=..., base_url=..., model=...)`。
 
 ## 0.0.11 能力的代码写法
 

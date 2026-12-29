@@ -2,6 +2,8 @@
 
 Run from the loom repository root with Python 3.11+ and `uv run`. The shared model contract is: `LOOM_MODEL_API_KEY` takes priority over `OPENAI_API_KEY`; an unset `LOOM_REAL_MODEL` auto-selects real mode when a key exists and deterministic `ScriptedModel` otherwise; `=0` forces scripted, `=1` requires a key, and other values fail. `LOOM_MODEL_BASE_URL` and `LOOM_MODEL` are optional. Startup lines show model name and host only. Examples 05 and 06 use no LLM; sell defaults to fixture mode and only `LOOM_REAL_SEARCH=1` enables `ddgs site:` search.
 
+The examples keep this environment-variable contract. When developing from `main` (commit `74cf17b`), your own code can instead pass `api_key`/`base_url`/`model` directly to the assembly presets or `OpenAICompatibleModel`; see [Model configuration in code](quickstart.md#model-configuration-in-code).
+
 ## Numbered examples
 
 | Example | Run | Source | What it demonstrates |

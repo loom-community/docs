@@ -4,6 +4,8 @@
 
 All four presets share the core journal, Policy gate, and usage ledger. Compared with `simple_agent`, they add explicit control-loop semantics and therefore more journal events, model turns, or budget usage.
 
+All four paradigm presets require `model=` as a model instance, such as `ScriptedModel(...)` or `OpenAICompatibleModel(...)`. The model-name / `api_key=` / `base_url=` shortcut on `main` applies only to the four assembly presets; see [Model configuration in code](../quickstart.md#model-configuration-in-code).
+
 | Preset | Use it when | Added semantics and cost |
 | --- | --- | --- |
 | `react_agent` | You need explicit thought/action/observation trails. | A bounded trajectory and hard `max_steps`; more journal events. |

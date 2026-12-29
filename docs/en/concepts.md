@@ -34,6 +34,8 @@ The Builder API, the visual Studio canvas, and harness presets all produce this 
 
 The four built-in paradigms (`react_agent`, `plan_execute_agent`, `reflexion_agent`, `debate_agent`) are documented in [Harness paradigms](harness/paradigms.md). The broader presets (`simple_agent`, `deep_agent`, `coding_agent`, `research_agent`) are assembly recipes over middleware — planning, filesystem working memory, constrained subagent delegation, and context offloading — not separate runtimes. [MCP and Skills](extensions/mcp-skills.md) load under `builtin`, `catalog`, and `external` trust; external tools default to approval-required, hash-pinned descriptions/content, and untrusted-output marking.
 
+On `main` (commit `74cf17b`, not yet in a published release), the four assembly presets also accept `model=` as a model name string or omitted, plus optional `api_key=`/`base_url=`, with per-field environment fallback; the paradigm presets still require a model instance. See [Model configuration in code](quickstart.md#model-configuration-in-code).
+
 ## Runtime streaming and context injection
 
 `Agent.run_stream(prompt)` yields live run events as the loop executes. Text chunks, tool argument events, and tool completion events arrive before the final result. The final item is the normal run result.
@@ -109,6 +111,29 @@ An end-to-end real-model pass over every example and application also fixed thre
 !!! warning "Two `simple_agent` names"
 
     `loom.simple_agent` is the core factory without harness middleware or extensions and emits a deprecation warning. `loom.harness.simple_agent` is the preset entry point for the documented harness path. Import the harness name explicitly when using presets.
+
+## Multi-turn agent runs
+
+An `Agent` keeps its conversation state in `agent.loop.messages`. Calling `await agent.run(...)` again on the same agent appends the new prompt to that history, so follow-up turns see earlier prompts and tool exchanges:
+
+```python
+import asyncio
+from loom import Budget, ScriptedModel
+from loom.harness import simple_agent
+
+async def main():
+    agent = simple_agent(model=ScriptedModel(["first answer", "second answer"]),
+                         budget=Budget(steps=10))
+    first = await agent.run("Question one")
+    second = await agent.run("Question two")
+    print(first.output, second.output)
+
+asyncio.run(main())
+```
+
+- The usage ledger and step budget are shared across runs on the same agent: a second run consumes the remaining budget, and an overrun stops with the usual structured stop reason (for steps, `steps_exceeded`). For an isolated conversation, build a new agent; delegation via `as_tool` already creates a fresh loop, message history, and ledger per call.
+- Within a run, `await agent.loop.steer(message)` injects a user message before the next model turn. `await agent.loop.follow_up(message)` queues a user message that is appended to the history when the model produces a terminal reply; at commit `74cf17b` the run still finishes with that reply, and the queued message is picked up by the next `run()` call.
+- At commit `74cf17b` on `main`, the terminal assistant reply is returned in `LoopResult.output` but is not appended to `agent.loop.messages`; only user prompts and assistant tool-call/tool-result messages are recorded there. If the next turn must see the previous answer, append it yourself: `agent.loop.messages.append({"role": "assistant", "content": first.output})`.
 
 ## Middleware ablation guidance
 

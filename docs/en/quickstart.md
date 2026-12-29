@@ -43,9 +43,35 @@ Examples read `LOOM_MODEL_API_KEY` first and `OPENAI_API_KEY` as fallback. With 
 
 ## Official OpenAI SDK adapter
 
-`OpenAICompatibleModel` uses the official `openai` SDK (`AsyncOpenAI` Chat Completions). `OpenAICompatibleModel.from_env()` reads the variables above and supports any OpenAI-compatible endpoint. The module is `loom.models.openai_compatible`.
+`OpenAICompatibleModel` uses the official `openai` SDK (`AsyncOpenAI` Chat Completions). `OpenAICompatibleModel.from_env()` reads the variables above and supports any OpenAI-compatible endpoint. The module is `loom.models.openai_compatible`. In the published 0.0.13 package the constructor requires explicit `base_url=` and `model=` arguments, so use `from_env()` for environment-based configuration; on `main` the constructor also accepts the parameter-based form below.
 
 Since 0.0.11 the adapter also survives malformed provider output: tool-call arguments that are not valid JSON raise `InvalidToolArguments` instead of aborting the run, and the loop re-asks the model within the step budget without ever executing the tool. Clients the adapter creates itself are closed after the request; an injected `AsyncOpenAI` client stays caller-owned.
+
+## Model configuration in code
+
+> **Release status:** parameter-based initialization is on `main` (commit `74cf17b`) and is not yet in a published PyPI release. With `loom-runtime==0.0.13`, configure the model through the environment variables above or pass a model instance such as `ScriptedModel` or `OpenAICompatibleModel.from_env()`.
+
+On `main`, the four assembly presets (`simple_agent`, `deep_agent`, `research_agent`, `coding_agent` in `loom.harness`) and `OpenAICompatibleModel` accept `api_key`, `base_url`, and `model` directly — no environment variables required:
+
+```python
+import os
+from loom.harness import simple_agent
+from loom.models import OpenAICompatibleModel
+
+agent = simple_agent(model="gpt-4o-mini", api_key="sk-your-key",
+                     base_url="https://api.openai.com/v1")
+
+os.environ["LOOM_MODEL_API_KEY"] = "sk-your-key"
+agent = simple_agent()  # env fallback, per field
+
+model = OpenAICompatibleModel(api_key="sk-your-key",
+                              base_url="https://api.deepseek.com/v1",
+                              model="deepseek-chat")
+```
+
+For the presets, `model=` may be a model instance (used as-is, unchanged), a model name string, or omitted; the latter two build an `OpenAICompatibleModel`. Explicit arguments win, and each omitted field falls back per field: `api_key` to `LOOM_MODEL_API_KEY` then `OPENAI_API_KEY`, `base_url` to `LOOM_MODEL_BASE_URL` then `https://api.openai.com/v1`, and `model` to `LOOM_MODEL` then `gpt-4o-mini`. Two misconfigurations raise a clear `ValueError` at construction time: building a provider-backed agent with no key anywhere, and combining a model instance with `api_key=`/`base_url=` (configure the instance itself instead). Keys are never written to the journal or logs. `OpenAICompatibleModel.from_env()` remains available and is equivalent to `OpenAICompatibleModel()`.
+
+The name-string shortcut applies only to the four assembly presets. The [paradigm presets](harness/paradigms.md) and `AgentSpec` in [multi-agent teams](extensions/multiagent.md) still take a model instance: pass `ScriptedModel(...)` or `OpenAICompatibleModel(api_key=..., base_url=..., model=...)`.
 
 ## 0.0.11 capabilities in code
 
