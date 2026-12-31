@@ -1,5 +1,5 @@
 site_name: LOOM
-site_description: LOOM tools for governed agents and hand-written LLM education — loom-runtime, loom-code, loom-agent, loomia, and loomia-train
+site_description: LOOM tools for governed agents and hand-written LLM education — loom-runtime, loom-code, loom-agent, loomia, loomia-train, loomia-infer, and loomia-eval
 site_url: https://loom-community.github.io/docs/
 repo_url: https://github.com/loom-community
 repo_name: loom-community
@@ -50,6 +50,8 @@ plugins:
             loom-agent: loom-agent
             loomia: loomia
             loomia-train: loomia-train
+            loomia-infer: loomia-infer
+            loomia-eval: loomia-eval
             Extensions: 扩展
             RSI and loom-evolve: RSI 与 loom-evolve
             MCP and Skills extensions: MCP 与 Skills 扩展
@@ -71,6 +73,8 @@ nav:
   - loom-agent: en/loom-agent.md
   - loomia: en/loomia.md
   - loomia-train: en/loomia-train.md
+  - loomia-infer: en/loomia-infer.md
+  - loomia-eval: en/loomia-eval.md
   - Extensions:
       - MCP and Skills extensions: en/extensions/mcp-skills.md
       - Multi-agent teams: en/extensions/multiagent.md
