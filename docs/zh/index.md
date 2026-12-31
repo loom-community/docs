@@ -12,6 +12,8 @@ LOOM 是一个极简、可扩展的 Agent 运行时，把 Agent 编织进确定�
 - [`loom-evolve`](extensions/rsi.md)（[仓库](https://github.com/loom-community/loom-evolve)）——RSI 实验用的受治理 scaffold 进化引擎；实验性质，从源码安装，真实模型的阴性结果如实保留。
 - [`loomia`](loomia.md)（[仓库](https://github.com/loom-community/loomia)）——手写 LLM 教学项目。三个源码文件实现 byte tokenizer、Transformer、生成和权重 IO，核心代码不到 400 行，约 3.2M 参数。
 - [`loomia-train`](loomia-train.md)（[仓库](https://github.com/loom-community/loomia-train)）——训练配套仓，负责数据下载、预训练、SFT、PEFT、RL 和权重流程。训练 01–05（预训练、SFT、LoRA、Adapter/Prefix、REINFORCE）均已实现，并有 `chat.py` 权重对比与 SFT 数据过滤脚本；数据包与权重尚未发布。
+- [`loomia-infer`](loomia-infer.md)（[仓库](https://github.com/loom-community/loomia-infer)）——教学规模推理引擎，包含 KV cache、prefill/decode、确定性采样、流式输出、调度和最小 `/v1/completions` 端点。不提供真实 checkpoint，也不宣称质量或性能。
+- [`loomia-eval`](loomia-eval.md)（[仓库](https://github.com/loom-community/loomia-eval)）——本地确定性评测框架，包含 task manifest、adapter capability、scorer 以及 JSON/Markdown report。tiny fixture 只验证机制，不代表模型质量或性能。
 
 从 [loom-runtime 快速开始](quickstart.md)入手。已发布的 `0.0.13` 包包含 [MCP 与 Skills 扩展](extensions/mcp-skills.md)、[多智能体团队](extensions/multiagent.md)、[四种 harness 范式](harness/paradigms.md)、[Studio 二期控件与 Workflow 恢复](workflow-studio.md)、[运行时强制的自修改边界](extensions/rsi.md)、真实模型配置示例和 sell outreach 应用；[源码路径](quickstart.md#main)仅用于从 `main` 开发。
 

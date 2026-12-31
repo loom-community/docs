@@ -14,6 +14,7 @@ The published site is available at <https://loom-community.github.io/docs/>. The
 | loom-code | Governed Rust coding agent: install, configuration, governance |
 | loom-agent | Multi-endpoint personal agent and its governance kernel |
 | loomia / loomia-train | Hand-written tiny LLM and its training companion |
+| loomia-infer / loomia-eval | Teaching-scale inference engine and local deterministic evaluation framework |
 | Extensions | MCP and Skills, multi-agent teams, RSI and loom-evolve |
 | Harness paradigms | ReAct, plan-execute, reflexion, debate presets |
 | Workflow engine and Studio | WorkflowSpec, Runner, and the visual canvas |
@@ -21,13 +22,13 @@ The published site is available at <https://loom-community.github.io/docs/>. The
 Every page exists in both languages: `docs/en/` and `docs/zh/` mirror each other, and the
 navigation is defined once in `mkdocs.yml` with Chinese nav translations.
 
-Each language currently has 15 pages with identical relative paths:
+Each language currently has 17 pages with identical relative paths:
 
 | Area | Pages (relative to `docs/en/` or `docs/zh/`) |
 | --- | --- |
 | Home | `index.md` |
 | loom-runtime | `quickstart.md`, `concepts.md`, `reference/modules.md`, `reference/gates.md`, `examples.md` |
-| Projects | `loom-code.md`, `loom-agent.md`, `loomia.md`, `loomia-train.md` |
+| Projects | `loom-code.md`, `loom-agent.md`, `loomia.md`, `loomia-train.md`, `loomia-infer.md`, `loomia-eval.md` |
 | Extensions | `extensions/mcp-skills.md`, `extensions/multiagent.md`, `extensions/rsi.md` |
 | Harness and workflow | `harness/paradigms.md`, `workflow-studio.md` |
 
@@ -78,6 +79,8 @@ must come from a real run; label exploratory results as such.
 - [`loom-evolve`](https://github.com/loom-community/loom-evolve) — governed evolution experiments
 - [`loomia`](https://github.com/loom-community/loomia) and
   [`loomia-train`](https://github.com/loom-community/loomia-train) — hand-written LLM teaching pair
+- [`loomia-infer`](https://github.com/loom-community/loomia-infer) and
+  [`loomia-eval`](https://github.com/loom-community/loomia-eval) — teaching-scale inference and local evaluation
 - [`.github`](https://github.com/loom-community/.github) — the organization profile
 
 ## License

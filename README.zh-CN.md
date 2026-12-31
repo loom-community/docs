@@ -14,6 +14,7 @@
 | loom-code | 治理型 Rust coding agent：安装、配置、治理 |
 | loom-agent | 多端 personal agent 及其治理内核 |
 | loomia / loomia-train | 手写微型 LLM 与训练配套 |
+| loomia-infer / loomia-eval | 教学规模推理引擎与本地确定性评测框架 |
 | 扩展 | MCP 与 Skills、多智能体团队、RSI 与 loom-evolve |
 | Harness 范式 | ReAct、plan-execute、reflexion、debate 预设 |
 | Workflow 引擎与 Studio | WorkflowSpec、Runner 与可视化画布 |
@@ -21,13 +22,13 @@
 每个页面都有两种语言：`docs/en/` 与 `docs/zh/` 一一对应，导航只在 `mkdocs.yml` 里定义一次，
 中文导航用 `nav_translations` 提供。
 
-目前每种语言各 15 个页面，相对路径完全一致：
+目前每种语言各 17 个页面，相对路径完全一致：
 
 | 栏目 | 页面（相对 `docs/en/` 或 `docs/zh/`） |
 | --- | --- |
 | 首页 | `index.md` |
 | loom-runtime | `quickstart.md`、`concepts.md`、`reference/modules.md`、`reference/gates.md`、`examples.md` |
-| 各项目 | `loom-code.md`、`loom-agent.md`、`loomia.md`、`loomia-train.md` |
+| 各项目 | `loom-code.md`、`loom-agent.md`、`loomia.md`、`loomia-train.md`、`loomia-infer.md`、`loomia-eval.md` |
 | 扩展 | `extensions/mcp-skills.md`、`extensions/multiagent.md`、`extensions/rsi.md` |
 | Harness 与 workflow | `harness/paradigms.md`、`workflow-studio.md` |
 
@@ -77,6 +78,8 @@ mkdocs build --strict
 - [`loom-evolve`](https://github.com/loom-community/loom-evolve) —— 受治理的进化实验
 - [`loomia`](https://github.com/loom-community/loomia) 与
   [`loomia-train`](https://github.com/loom-community/loomia-train) —— 手写 LLM 教学双仓
+- [`loomia-infer`](https://github.com/loom-community/loomia-infer) 与
+  [`loomia-eval`](https://github.com/loom-community/loomia-eval) —— 教学规模推理与本地评测
 - [`.github`](https://github.com/loom-community/.github) —— 组织简介
 
 ## 许可证
